@@ -239,6 +239,12 @@ ELI5_PHASE3_KEY_ORDER = [
     "hidden thoughts", "target",
     "Bottom line:",
 ]
+WOFT_WORDMARK = "W.O.F.T."
+WOFT_VERDICT = "NOT A WASTE OF FUCKING TIME"
+WOFT_MICRO = "Verdict · Phase 1–3 evidence"
+WOFT_ARIA = "W.O.F.T. verdict: NOT A WASTE OF FUCKING TIME — view the claim scorecard"
+WOFT_HREF = "#table-scorecard"
+WOFT_TEXT = "W.O.F.T. NOT A WASTE OF FUCKING TIME Verdict · Phase 1–3 evidence"
 
 
 def _norm_ws(value: str) -> str:
@@ -761,6 +767,51 @@ def static_audit(html: str) -> dict[str, Any]:
         and all(x in eli5_p3_text for x in ("89,985 of 89,986", "1.3–1.5", "4–8", "1.3–2.4", "93%"))
         and not eli5_p3.select("script, style"),
         f"body_children={[c.name + ('#' + c.get('id') if c.get('id') else '') for c in eli5_body_children]}, items={len(eli5_p3_items)}, title={_panel_html_text(eli5_p3_heading) if eli5_p3_heading else None!r}",
+    )
+
+    # ---- Additive W.O.F.T. hero verdict badge + emblem integrity (static DOM) ----
+    hero_el = soup.select_one("header.hero")
+    hero_grid_el = hero_el.select_one(".hero-grid") if hero_el is not None else None
+    hero_grid_children = [c for c in hero_grid_el.find_all(recursive=False) if getattr(c, "name", None)] if hero_grid_el is not None else []
+    hero_title_block = next((c for c in hero_grid_children if "hero-title-block" in (c.get("class") or [])), None)
+    emblem_wrap_el = next((c for c in hero_grid_children if "emblem-wrap" in (c.get("class") or [])), None)
+    wrap_children = [c for c in emblem_wrap_el.find_all(recursive=False) if getattr(c, "name", None)] if emblem_wrap_el is not None else []
+    emblem_svg_el = wrap_children[0] if len(wrap_children) == 3 and wrap_children[0].name == "svg" and "emblem" in (wrap_children[0].get("class") or []) else None
+    emblem_caption_el = wrap_children[1] if len(wrap_children) == 3 and wrap_children[1].name == "div" and "emblem-caption" in (wrap_children[1].get("class") or []) else None
+    badge_el = wrap_children[2] if len(wrap_children) == 3 and wrap_children[2].name == "a" and "woft-badge" in (wrap_children[2].get("class") or []) else None
+    scorecard_el = soup.find(id=WOFT_HREF[1:])
+    emblem_grid_el = emblem_svg_el.select_one(".em-grid") if emblem_svg_el is not None else None
+    REC.check(
+        "static hero: existing looping-lattice emblem and caption intact (SVG 260×260, 4 arcs, 3 dots, 5×5 grid, ONE BLOCK · R PASSES, A : B :: C : D on a 5×5 lattice); wrapper exposed and decorative SVG aria-hidden",
+        hero_el is not None and hero_grid_el is not None
+        and len(hero_grid_children) == 2 and hero_grid_children[0] is hero_title_block and hero_grid_children[1] is emblem_wrap_el
+        and emblem_wrap_el.get("aria-hidden") is None and emblem_wrap_el.get("hidden") is None
+        and emblem_svg_el is not None and emblem_svg_el.get("aria-hidden") == "true"
+        and (emblem_svg_el.get("viewBox") or emblem_svg_el.get("viewbox")) == "0 0 260 260"
+        and len(emblem_svg_el.select(".em-arc")) == 4 and len(emblem_svg_el.select(".em-dot")) == 3
+        and emblem_grid_el is not None and len(emblem_grid_el.find_all("line")) == 12
+        and "ONE BLOCK · R PASSES" in _panel_html_text(emblem_svg_el)
+        and emblem_caption_el is not None and _panel_html_text(emblem_caption_el) == "A : B :: C : D on a 5×5 lattice"
+        and not emblem_wrap_el.select("script, style"),
+        f"grid_children={[c.name + '.' + '.'.join(c.get('class') or []) for c in hero_grid_children]}, wrap_children={[c.name for c in wrap_children]}, arcs={len(emblem_svg_el.select('.em-arc')) if emblem_svg_el is not None else None}, dots={len(emblem_svg_el.select('.em-dot')) if emblem_svg_el is not None else None}",
+    )
+    REC.check(
+        "static hero W.O.F.T. badge: exact wordmark → divider → verdict → microcopy directly after emblem + caption inside .emblem-wrap; href #table-scorecard resolves to claim scorecard; accessible label/title set; visible by default (not hidden/aria-hidden/details)",
+        badge_el is not None and emblem_svg_el is not None and emblem_caption_el is not None
+        and len(wrap_children) == 3 and wrap_children[0] is emblem_svg_el and wrap_children[1] is emblem_caption_el and wrap_children[2] is badge_el
+        and badge_el.get("id") == "woft-badge" and badge_el.get("href") == WOFT_HREF
+        and scorecard_el is not None and scorecard_el.name == "figure" and scorecard_el.get("id") == "table-scorecard"
+        and scorecard_el.select_one("table") is not None and "Claim-by-claim scorecard" in _panel_html_text(scorecard_el)
+        and badge_el.get("aria-label") == WOFT_ARIA and badge_el.get("title") == WOFT_ARIA
+        and badge_el.get("hidden") is None and badge_el.get("aria-hidden") is None and _element_not_hidden(badge_el)
+        and emblem_wrap_el is not None and emblem_wrap_el.get("aria-hidden") is None
+        and badge_el.select_one(".woft-wordmark") is not None and _panel_html_text(badge_el.select_one(".woft-wordmark")) == WOFT_WORDMARK
+        and badge_el.select_one(".woft-rule") is not None
+        and badge_el.select_one(".woft-verdict") is not None and _panel_html_text(badge_el.select_one(".woft-verdict")) == WOFT_VERDICT
+        and badge_el.select_one(".woft-micro") is not None and _panel_html_text(badge_el.select_one(".woft-micro")) == WOFT_MICRO
+        and _ordered_positions(_panel_html_text(badge_el), [WOFT_WORDMARK, WOFT_VERDICT, WOFT_MICRO])
+        and "?" not in _panel_html_text(badge_el) and "**" not in _panel_html_text(badge_el) and "`" not in _panel_html_text(badge_el),
+        f"badge_tag={badge_el.name if badge_el is not None else None}, href={badge_el.get('href') if badge_el is not None else None}, target={scorecard_el.name if scorecard_el is not None else None}, text={_panel_html_text(badge_el)!r}",
     )
 
     # ---- Phase 3 prep structure, theory, cost, monitoring, implicit, official pending ----
@@ -1802,6 +1853,157 @@ def test_shell(page: Page) -> None:
     )
     REC.check("load: no unrendered TeX delimiters in visible prose", not leftover, f"leftover={leftover[:3]}")
     REC.check("load: no unresolved markdown/math placeholder tokens", page.evaluate("!document.body.innerText.includes('ZQMATH') && !document.body.innerHTML.includes('ZQMATH')"), "ZQMATH tokens absent")
+
+
+def test_hero_badge(page: Page) -> None:
+    hero = page.evaluate(
+        r"""() => {
+            const hero = document.querySelector('header.hero');
+            const grid = hero ? hero.querySelector('.hero-grid') : null;
+            const wrap = grid ? grid.querySelector(':scope > .emblem-wrap') : null;
+            const titleBlock = grid ? grid.querySelector(':scope > .hero-title-block') : null;
+            const svg = wrap ? wrap.querySelector('svg.emblem') : null;
+            const caption = wrap ? wrap.querySelector('.emblem-caption') : null;
+            const badge = document.querySelector('#woft-badge');
+            if (!hero || !grid || !wrap || !titleBlock || !svg || !caption || !badge) return null;
+            const rect = (el) => { const r = el.getBoundingClientRect(); return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}; };
+            const overlap = (a,b) => a.left < b.right - 0.5 && a.right > b.left + 0.5 && a.top < b.bottom - 0.5 && a.bottom > b.top + 0.5;
+            const norm = (s) => (s || '').replace(/\s+/g, ' ').trim();
+            const cs = getComputedStyle(badge);
+            const r = rect(badge), wr = rect(wrap), gr = rect(grid), tr = rect(titleBlock), hr = rect(hero), er = rect(svg), cr = rect(caption);
+            const meta = document.querySelector('.hero-meta');
+            const h1 = document.querySelector('.hero h1');
+            const subtitle = document.querySelector('.hero-subtitle');
+            const mr = meta ? rect(meta) : null;
+            const h1r = h1 ? rect(h1) : null;
+            const sr = subtitle ? rect(subtitle) : null;
+            const direct = [...wrap.children];
+            const target = badge.getAttribute('href') && badge.getAttribute('href').startsWith('#') ? document.querySelector(badge.getAttribute('href')) : null;
+            const spans = ['.woft-wordmark', '.woft-verdict', '.woft-micro'].map(sel => {
+                const el = badge.querySelector(sel);
+                if (!el) return null;
+                const s = getComputedStyle(el);
+                const br = rect(el);
+                return {
+                    text: norm(el.textContent), display: s.display, visibility: s.visibility,
+                    fontSize: parseFloat(s.fontSize), textTransform: s.textTransform,
+                    width: br.width, height: br.height,
+                    inside: br.left >= r.left - 1.5 && br.right <= r.right + 1.5 && br.top >= r.top - 1.5 && br.bottom <= r.bottom + 1.5,
+                    overflow: el.scrollWidth > el.clientWidth + 1
+                };
+            });
+            return {
+                orderOk: direct.length === 3 && direct[0] === svg && direct[1] === caption && direct[2] === badge
+                    && !!(svg.compareDocumentPosition(caption) & Node.DOCUMENT_POSITION_FOLLOWING)
+                    && !!(caption.compareDocumentPosition(badge) & Node.DOCUMENT_POSITION_FOLLOWING),
+                gridColumnsOk: r.left >= tr.right - 0.5 && r.left > gr.left + gr.width * 0.5,
+                insideGrid: r.left >= gr.left - 0.5 && r.right <= gr.right + 0.5 && r.top >= gr.top - 0.5 && r.bottom <= gr.bottom + 0.5,
+                insideHero: r.left >= hr.left - 0.5 && r.right <= hr.right + 0.5,
+                insideWrap: r.left >= wr.left - 0.5 && r.right <= wr.right + 0.5 && r.top >= wr.top - 0.5 && r.bottom <= wr.bottom + 0.5,
+                underCaption: r.top >= cr.bottom - 0.5,
+                overlaps: {
+                    titleBlock: overlap(r, tr), meta: mr ? overlap(r, mr) : false,
+                    h1: h1r ? overlap(r, h1r) : false, subtitle: sr ? overlap(r, sr) : false,
+                    emblem: overlap(r, er), caption: overlap(r, cr)
+                },
+                display: cs.display, visibility: cs.visibility, opacity: cs.opacity,
+                width: r.width, height: r.height, bg: cs.backgroundColor, color: cs.color,
+                scrollW: badge.scrollWidth, clientW: badge.clientWidth,
+                wrapAriaHidden: wrap.getAttribute('aria-hidden'),
+                svgAriaHidden: svg.getAttribute('aria-hidden'),
+                badgeAriaHidden: badge.getAttribute('aria-hidden'),
+                hiddenAncestor: !!badge.closest('[aria-hidden="true"], [hidden], details'),
+                hiddenAttr: badge.hasAttribute('hidden'),
+                emblemVisible: getComputedStyle(svg).display !== 'none' && getComputedStyle(svg).visibility === 'visible' && er.width >= 200 && er.height >= 200,
+                captionVisible: getComputedStyle(caption).display !== 'none' && getComputedStyle(caption).visibility === 'visible' && cr.height > 0,
+                emblemLabelOk: norm(svg.textContent).includes('ONE BLOCK · R PASSES'),
+                captionText: norm(caption.textContent),
+                textContent: norm(badge.textContent),
+                ariaLabel: badge.getAttribute('aria-label'), title: badge.getAttribute('title'),
+                tag: badge.tagName, tabIndex: badge.tabIndex,
+                href: badge.getAttribute('href'), targetExists: !!target,
+                targetId: target ? target.id : null,
+                targetVisible: target ? !!(target.getClientRects().length) : false,
+                targetHasScorecardTable: target ? !!target.querySelector('table') : false,
+                spans
+            };
+        }"""
+    )
+    REC.check(
+        "hero W.O.F.T. badge runtime (desktop 1440px): visible by default inside .emblem-wrap directly below caption in right hero column; exact wordmark/verdict/microcopy; link resolves to #table-scorecard; no overlap with emblem/caption/title/meta; emblem intact/visible",
+        hero is not None
+        and hero["orderOk"] and hero["gridColumnsOk"] and hero["insideGrid"] and hero["insideHero"] and hero["insideWrap"]
+        and hero["underCaption"] and not any(hero["overlaps"].values())
+        and hero["display"] == "flex" and hero["visibility"] == "visible" and hero["opacity"] == "1"
+        and 220 <= hero["width"] <= 290 and hero["height"] >= 80
+        and hero["scrollW"] <= hero["clientW"] + 1
+        and hero["wrapAriaHidden"] is None and hero["svgAriaHidden"] == "true"
+        and hero["badgeAriaHidden"] is None and not hero["hiddenAttr"] and not hero["hiddenAncestor"]
+        and hero["emblemVisible"] and hero["emblemLabelOk"] and hero["captionVisible"]
+        and hero["captionText"] == "A : B :: C : D on a 5×5 lattice"
+        and hero["textContent"] == WOFT_TEXT
+        and all(
+            s is not None and s["display"] != "none" and s["visibility"] == "visible"
+            and s["width"] > 0 and s["height"] > 0 and s["inside"] and not s["overflow"]
+            and s["textTransform"] == "uppercase" and s["fontSize"] >= 8.5
+            for s in hero["spans"]
+        )
+        and [s["text"] for s in hero["spans"]] == [WOFT_WORDMARK, WOFT_VERDICT, WOFT_MICRO]
+        and hero["ariaLabel"] == WOFT_ARIA and hero["title"] == WOFT_ARIA
+        and hero["tag"] == "A" and hero["tabIndex"] >= 0 and hero["href"] == WOFT_HREF
+        and hero["targetExists"] and hero["targetId"] == "table-scorecard" and hero["targetVisible"] and hero["targetHasScorecardTable"],
+        f"rect={round(hero['width'], 1) if hero else None}x{round(hero['height'], 1) if hero else None}, order={hero['orderOk'] if hero else None}, insideWrap={hero['insideWrap'] if hero else None}, under={hero['underCaption'] if hero else None}, overlaps={hero['overlaps'] if hero else None}, target={hero['targetId'] if hero else None}",
+    )
+
+    page.locator("#theme-toggle").click()
+    page.wait_for_timeout(550)
+    dark = page.evaluate(
+        r"""() => {
+            const badge = document.querySelector('#woft-badge');
+            if (!badge) return null;
+            const parse = (s) => { const m = String(s).match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(',').map(x => parseFloat(x)); return [p[0], p[1], p[2]]; };
+            const lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+            const lum = (rgb) => 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2]);
+            const contrast = (a, b) => { if (!a || !b) return 0; const la = lum(a), lb = lum(b); return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05); };
+            const cs = getComputedStyle(badge);
+            const bg = parse(cs.backgroundColor);
+            const bodyBg = parse(getComputedStyle(document.body).backgroundColor);
+            const r = badge.getBoundingClientRect();
+            const spans = ['.woft-wordmark', '.woft-verdict', '.woft-micro'].map(sel => {
+                const el = badge.querySelector(sel);
+                const s = getComputedStyle(el);
+                const fg = parse(s.color);
+                return {sel, color: s.color, contrast: contrast(fg, bg), fontSize: parseFloat(s.fontSize)};
+            });
+            return {
+                theme: document.documentElement.getAttribute('data-theme'),
+                display: cs.display, visibility: cs.visibility, opacity: cs.opacity,
+                width: r.width, height: r.height,
+                bg: cs.backgroundColor, color: cs.color, border: cs.borderTopColor, bodyBg: getComputedStyle(document.body).backgroundColor,
+                textContrasts: spans, minTextContrast: Math.min(...spans.map(x => x.contrast)),
+                borderContrast: contrast(parse(cs.borderTopColor), bodyBg),
+                scrollOk: badge.scrollWidth <= badge.clientWidth + 1,
+                hiddenAncestor: !!badge.closest('[aria-hidden="true"], [hidden], details')
+            };
+        }"""
+    )
+    page.locator("#theme-toggle").click()
+    page.wait_for_timeout(450)
+    restored = page.evaluate("document.documentElement.getAttribute('data-theme')")
+    page.evaluate("window.scrollTo(0, 0)")
+    REC.check(
+        "hero W.O.F.T. badge dark theme: visible with readable computed contrast ≥4.5:1 for wordmark/verdict/microcopy and ≥3:1 for double border against page background; light theme restored",
+        dark is not None and hero is not None
+        and dark["theme"] == "dark"
+        and dark["display"] != "none" and dark["visibility"] == "visible" and dark["opacity"] == "1"
+        and dark["width"] >= 220 and dark["height"] >= 80 and dark["scrollOk"] and not dark["hiddenAncestor"]
+        and dark["bg"] != hero["bg"] and dark["color"] != hero["color"]
+        and len(dark["textContrasts"]) == 3
+        and all(x["contrast"] >= 4.5 for x in dark["textContrasts"])
+        and dark["borderContrast"] >= 3.0
+        and restored == "light",
+        f"dark={dark['bg'] if dark else None}/{dark['color'] if dark else None}, minTextContrast={round(dark['minTextContrast'], 2) if dark else None}, borderContrast={round(dark['borderContrast'], 2) if dark else None}, restored={restored}",
+    )
 
 
 def test_front_panels(page: Page) -> None:
@@ -3526,7 +3728,9 @@ def test_lab_notebook(page: Page) -> None:
         and "Phase 3 Lab Notebook" in nb3_text
         and "Validation and audit ledger" in nb3_text
         and "Final build status" in nb3_text
-        and "271/271" in nb3_text
+        and "277/277" in nb3_text
+        and "64 screenshots" in nb3_text
+        and "W.O.F.T." in nb3_text
         and "9,701,489" not in nb3_text
         and "b12e5c00" not in nb3_text
         and "Update this paragraph" not in nb3_text
@@ -3672,6 +3876,7 @@ def capture_screenshots(browser: Any) -> list[str]:
         saved.append(rel_to_paper(SHOTS / name))
 
     shot("01_desktop_top.png")
+    element_shot("#woft-badge", "63_desktop_woft_badge.png")
 
     # Paper results viewport (Figure 2 + caption)
     scroll_to("#fig-2")
@@ -3790,6 +3995,10 @@ def capture_screenshots(browser: Any) -> list[str]:
         loc.screenshot(path=str(SHOTS / name), timeout=60000)
         saved.append(rel_to_paper(SHOTS / name))
 
+    pm.evaluate("""() => { const st = document.createElement('style'); st.id = 'shot-hide-woft-mobile-chrome'; st.textContent = '.topbar,.read-progress,.mobile-toc{display:none !important}'; document.head.appendChild(st); }""")
+    mobile_element_shot("#woft-badge", "64_mobile_woft_badge.png")
+    pm.evaluate("document.getElementById('shot-hide-woft-mobile-chrome')?.remove()")
+
     pm.evaluate("""() => { const st = document.createElement('style'); st.id = 'shot-hide-tldr-eli5-chrome'; st.textContent = '.topbar,.read-progress,.mobile-toc{display:none !important}'; document.head.appendChild(st); }""")
     mobile_element_shot("#front-panels", "37_mobile_tldr_eli5.png")
     mobile_element_shot("#eli5-phase3", "62_mobile_eli5_phase3.png")
@@ -3825,6 +4034,82 @@ def test_mobile(browser: Any) -> None:
     page.evaluate("document.documentElement.style.scrollBehavior = 'auto'")
     overflow = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
     REC.check("mobile 390px: no horizontal page overflow", overflow <= 1, f"overflow={overflow}px")
+
+    woft_m = page.evaluate(
+        r"""() => {
+            const badge = document.querySelector('#woft-badge');
+            const wrap = badge ? badge.closest('.emblem-wrap') : null;
+            const grid = document.querySelector('.hero-grid');
+            const titleBlock = document.querySelector('.hero-title-block');
+            const hero = document.querySelector('header.hero');
+            const h1 = document.querySelector('.hero h1');
+            const meta = document.querySelector('.hero-meta');
+            if (!badge || !wrap || !grid || !titleBlock || !hero || !h1 || !meta) return null;
+            const rect = (el) => { const x = el.getBoundingClientRect(); return {left:x.left,right:x.right,top:x.top,bottom:x.bottom,width:x.width,height:x.height}; };
+            const overlap = (a,b) => a.left < b.right - 0.5 && a.right > b.left + 0.5 && a.top < b.bottom - 0.5 && a.bottom > b.top + 0.5;
+            const norm = (s) => (s || '').replace(/\s+/g, ' ').trim();
+            const r = rect(badge), wr = rect(wrap), gr = rect(grid), tr = rect(titleBlock), hr = rect(hero), h1r = rect(h1), mr = rect(meta);
+            const vw = window.innerWidth;
+            const bad = [];
+            const cs = getComputedStyle(badge);
+            if (cs.display === 'none' || cs.visibility !== 'visible' || cs.opacity !== '1' || r.width < 200 || r.height < 80) bad.push('hidden');
+            if (badge.closest('[aria-hidden="true"], [hidden], details') || badge.getAttribute('aria-hidden') === 'true' || wrap.getAttribute('aria-hidden') === 'true') bad.push('a11y-hidden');
+            if (r.left < -0.5 || r.right > vw + 0.5) bad.push('outside-viewport');
+            if (r.left < wr.left - 0.5 || r.right > wr.right + 0.5 || r.top < wr.top - 0.5 || r.bottom > wr.bottom + 0.5) bad.push('outside-wrap');
+            if (r.left < gr.left - 0.5 || r.right > gr.right + 0.5) bad.push('outside-grid');
+            if (r.top < tr.bottom - 1) bad.push('not-after-title');
+            if (overlap(r, h1r) || overlap(r, mr) || overlap(r, tr)) bad.push('overlap');
+            if (badge.scrollWidth > badge.clientWidth + 1 || wrap.scrollWidth > wrap.clientWidth + 1) bad.push('overflow');
+            if (document.documentElement.scrollWidth > vw + 1) bad.push('doc-overflow');
+            const childSelectors = ['.woft-wordmark', '.woft-rule', '.woft-verdict', '.woft-micro'];
+            const childInfo = {};
+            for (const sel of childSelectors) {
+                const el = badge.querySelector(sel);
+                if (!el) { bad.push('missing:' + sel); continue; }
+                const s = getComputedStyle(el);
+                const cr = rect(el);
+                if (s.display === 'none' || s.visibility === 'hidden' || s.opacity === '0' || cr.height === 0) bad.push('child-hidden:' + sel);
+                if (cr.left < r.left - 1.5 || cr.right > r.right + 1.5 || cr.top < r.top - 1.5 || cr.bottom > r.bottom + 1.5) bad.push('child-clipped:' + sel);
+                if (el.scrollWidth > el.clientWidth + 1) bad.push('child-overflow:' + sel);
+                childInfo[sel] = {width: cr.width, height: cr.height, fontSize: parseFloat(s.fontSize), display: s.display, visibility: s.visibility};
+            }
+            const target = badge.getAttribute('href') && badge.getAttribute('href').startsWith('#') ? document.querySelector(badge.getAttribute('href')) : null;
+            const svg = document.querySelector('svg.emblem');
+            return {
+                bad, width: r.width, height: r.height,
+                insideHero: r.left >= hr.left - 0.5 && r.right <= hr.right + 0.5 && r.top >= hr.top - 0.5 && r.bottom <= hr.bottom + 0.5,
+                afterTitleBlock: r.top >= tr.bottom - 1,
+                gridDisplay: getComputedStyle(grid).display,
+                wrapDisplay: getComputedStyle(wrap).display,
+                emblemHidden: svg ? getComputedStyle(svg).display === 'none' : null,
+                textContent: norm(badge.textContent),
+                href: badge.getAttribute('href'), targetExists: !!target,
+                targetId: target ? target.id : null, targetVisible: target ? !!target.getClientRects().length : false,
+                tabIndex: badge.tabIndex, childInfo,
+                docOverflow: document.documentElement.scrollWidth - vw
+            };
+        }"""
+    )
+    REC.check(
+        "mobile 390px: W.O.F.T. hero badge visible/right-aligned after hero meta in .emblem-wrap; wordmark/divider/verdict/microcopy all visible, unclipped and legible (≥20/11/8.5px); link resolves to #table-scorecard; no overflow/overlap",
+        woft_m is not None and not woft_m["bad"]
+        and woft_m["gridDisplay"] == "block" and woft_m["wrapDisplay"] != "none"
+        and woft_m["emblemHidden"] is True
+        and woft_m["insideHero"] and woft_m["afterTitleBlock"]
+        and woft_m["docOverflow"] <= 1
+        and woft_m["width"] >= 220 and woft_m["height"] >= 80
+        and woft_m["textContent"] == WOFT_TEXT
+        and woft_m["href"] == WOFT_HREF and woft_m["targetExists"]
+        and woft_m["targetId"] == "table-scorecard" and woft_m["targetVisible"] and woft_m["tabIndex"] >= 0
+        and set(woft_m["childInfo"]) == {".woft-wordmark", ".woft-rule", ".woft-verdict", ".woft-micro"}
+        and woft_m["childInfo"][".woft-wordmark"]["fontSize"] >= 20
+        and woft_m["childInfo"][".woft-verdict"]["fontSize"] >= 11
+        and woft_m["childInfo"][".woft-micro"]["fontSize"] >= 8.5
+        and woft_m["childInfo"][".woft-wordmark"]["display"] != "none"
+        and woft_m["childInfo"][".woft-verdict"]["display"] != "none"
+        and woft_m["childInfo"][".woft-micro"]["display"] != "none",
+        f"bad={woft_m['bad'][:6] if woft_m else None}, size={round(woft_m['width'], 1) if woft_m else None}x{round(woft_m['height'], 1) if woft_m else None}, afterTitle={woft_m['afterTitleBlock'] if woft_m else None}, docOverflow={woft_m['docOverflow'] if woft_m else None}",
+    )
 
     front_m = page.evaluate(
         """() => {
@@ -4180,6 +4465,37 @@ def test_print(browser: Any) -> dict[str, Any]:
                         scrollW: el.scrollWidth, clientW: el.clientWidth
                     };
                 })(),
+                woftPrint: (() => {
+                    const el = document.querySelector('#woft-badge');
+                    const wrap = el ? el.closest('.emblem-wrap') : null;
+                    const hero = document.querySelector('header.hero');
+                    const emblem = document.querySelector('svg.emblem');
+                    if (!el || !wrap || !hero) return null;
+                    const cs = getComputedStyle(el);
+                    const r = el.getBoundingClientRect();
+                    const hr = hero.getBoundingClientRect();
+                    const norm = (s) => (s || '').replace(/\\s+/g, ' ').trim();
+                    const spans = [...el.querySelectorAll('.woft-wordmark, .woft-rule, .woft-verdict, .woft-micro')].map(x => {
+                        const s = getComputedStyle(x);
+                        const xr = x.getBoundingClientRect();
+                        return {cls: x.className, display: s.display, visibility: s.visibility, opacity: s.opacity, height: xr.height, width: xr.width};
+                    });
+                    return {
+                        display: cs.display, visibility: cs.visibility, opacity: cs.opacity,
+                        width: r.width, height: r.height, left: r.left, right: r.right, top: r.top, bottom: r.bottom,
+                        fitsViewport: r.left >= -1 && r.right <= window.innerWidth + 1,
+                        withinHero: r.left >= hr.left - 1 && r.right <= hr.right + 1 && r.top >= hr.top - 1 && r.bottom <= hr.bottom + 1,
+                        breakInside: cs.breakInside, pageBreakInside: cs.pageBreakInside,
+                        printColorAdjust: cs.printColorAdjust || cs.getPropertyValue('print-color-adjust'),
+                        webkitPrintColorAdjust: cs.webkitPrintColorAdjust || cs.getPropertyValue('-webkit-print-color-adjust'),
+                        transform: cs.transform, color: cs.color, backgroundColor: cs.backgroundColor, borderTopColor: cs.borderTopColor,
+                        scrollW: el.scrollWidth, clientW: el.clientWidth,
+                        scrollH: el.scrollHeight, clientH: el.clientHeight,
+                        text: norm(el.textContent), href: el.getAttribute('href'), target: !!document.querySelector(el.getAttribute('href') || '#'),
+                        wrapDisplay: getComputedStyle(wrap).display, emblemDisplay: emblem ? getComputedStyle(emblem).display : null,
+                        spans
+                    };
+                })(),
                 tablist: d('.tablist'), tabPanelHidden: (() => { const el = document.querySelector('#panel-hook-results'); return el ? el.hidden : null; })(),
                 tabPanelDisplay: (() => { const el = document.querySelector('#panel-hook-results'); return el ? getComputedStyle(el).display : 'missing'; })(),
                 plotDisplay: d('#unroll-params-chart'), exhibitDisplay: d('#exhibit-unroll'),
@@ -4235,6 +4551,29 @@ def test_print(browser: Any) -> dict[str, Any]:
         and eli5_p3_print["breakInside"] == "avoid"
         and eli5_p3_print["panelBreakInside"] == "auto",
         f"eli5P3Print={eli5_p3_print}",
+    )
+    woft_print = styles.get("woftPrint")
+    REC.check(
+        "print: W.O.F.T. hero badge visible/expanded right-aligned in hero with exact wordmark/verdict/microcopy; double-border teal styling, print-color-adjust exact, stamp rotation preserved and break-inside avoid (not split); link target resolves",
+        woft_print is not None
+        and woft_print["display"] not in ("none", "missing") and woft_print["visibility"] == "visible" and woft_print["opacity"] == "1"
+        and woft_print["width"] >= 180 and woft_print["height"] >= 50
+        and woft_print["fitsViewport"] and woft_print["withinHero"]
+        and woft_print["scrollW"] <= woft_print["clientW"] + 1 and woft_print["scrollH"] <= woft_print["clientH"] + 1
+        and woft_print["text"] == WOFT_TEXT
+        and woft_print["href"] == WOFT_HREF and woft_print["target"] is True
+        and woft_print["wrapDisplay"] != "none" and woft_print["emblemDisplay"] == "none"
+        and woft_print["breakInside"] == "avoid"
+        and woft_print["printColorAdjust"] == "exact" and woft_print["webkitPrintColorAdjust"] == "exact"
+        and woft_print["transform"] != "none"
+        and woft_print["color"] != woft_print["backgroundColor"]
+        and len(woft_print["spans"]) == 4
+        and all(
+            s["display"] != "none" and s["visibility"] == "visible" and s["opacity"] != "0"
+            and s["height"] > 0 and s["width"] > 0
+            for s in woft_print["spans"]
+        ),
+        f"woftPrint={woft_print}",
     )
     REC.check("print: all tab panels are expanded for static reading", styles["tabPanelDisplay"] == "block", f"panel display={styles['tabPanelDisplay']} (hidden attribute={styles['tabPanelHidden']}; CSS overrides display in print)")
     REC.check(
@@ -4338,6 +4677,7 @@ def main(argv: list[str] | None = None) -> int:
 
             wait_ready(page)
             test_shell(page)
+            test_hero_badge(page)
             test_front_panels(page)
             test_theory(page)
             test_phase3_theory(page)

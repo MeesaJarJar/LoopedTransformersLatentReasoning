@@ -898,7 +898,7 @@ mjx-container[jax="SVG"] > svg {
 }
 
 .emblem-wrap {
-  padding-top: 6px;
+  padding: 6px 3px 4px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -982,6 +982,97 @@ mjx-container[jax="SVG"] > svg {
   text-transform: uppercase;
   color: var(--muted);
   text-align: center;
+}
+
+.hero .woft-badge {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 252px;
+  margin: 4px 0 0;
+  padding: 11px 13px 10px;
+  color: var(--ok);
+  text-align: center;
+  text-decoration: none;
+  background: var(--ok-soft);
+  border: 2px solid var(--ok);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--ok-soft), 0 3px 10px -7px rgba(45, 34, 20, 0.5);
+  transform: rotate(-1.5deg);
+  transform-origin: 50% 50%;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.hero .woft-badge::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--ok);
+  border-radius: 1px;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.hero .woft-badge > span {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+.hero .woft-badge .woft-wordmark {
+  padding-left: 0.15em;
+  font-family: var(--sans);
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.hero .woft-badge .woft-rule {
+  width: 100%;
+  height: 0;
+  margin: 7px 0 6px;
+  border-top: 1px solid currentColor;
+  opacity: 0.55;
+}
+
+.hero .woft-badge .woft-verdict {
+  max-width: 196px;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  line-height: 1.28;
+  text-wrap: balance;
+  text-transform: uppercase;
+}
+
+.hero .woft-badge .woft-micro {
+  margin-top: 6px;
+  font-family: var(--sans);
+  font-size: 8.8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.hero .woft-badge:hover {
+  color: var(--ok);
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--ok-soft), 0 6px 14px -8px rgba(45, 34, 20, 0.6);
+  transform: rotate(-1.5deg) translateY(-1px);
+}
+
+.hero .woft-badge:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 /* --------------------------------------------------------------------------
@@ -5922,8 +6013,21 @@ details.ref-details p {
     display: block;
   }
 
-  .emblem-wrap {
+  .hero .emblem-wrap {
+    display: flex;
+    align-items: flex-end;
+    padding: 4px 4px 4px 0;
+    margin-top: 14px;
+  }
+
+  .hero .emblem-wrap .emblem,
+  .hero .emblem-wrap .emblem-caption {
     display: none;
+  }
+
+  .hero .emblem-wrap .woft-badge {
+    max-width: 272px;
+    margin-top: 0;
   }
 
   .hero-meta {
@@ -6163,6 +6267,27 @@ details.ref-details p {
   .hero-kicker {
     font-size: 10px;
     letter-spacing: 0.13em;
+  }
+
+  .hero .emblem-wrap {
+    padding-right: 3px;
+  }
+
+  .hero .emblem-wrap .woft-badge {
+    max-width: 268px;
+    padding: 10px 12px 9px;
+  }
+
+  .hero .woft-badge .woft-wordmark {
+    font-size: 24px;
+  }
+
+  .hero .woft-badge .woft-verdict {
+    font-size: 12px;
+  }
+
+  .hero .woft-badge .woft-micro {
+    font-size: 9px;
   }
 
   .hero-meta {
@@ -6500,7 +6625,55 @@ details.ref-details p {
   }
 
   .emblem-wrap {
+    display: block !important;
+    padding: 0 !important;
+    margin: 7pt 0 0 !important;
+  }
+
+  .emblem-wrap .emblem,
+  .emblem-wrap .emblem-caption {
     display: none !important;
+  }
+
+  .hero .woft-badge {
+    width: 68mm !important;
+    max-width: 100% !important;
+    margin: 0 3mm 0 auto !important;
+    padding: 7pt 9pt 6pt !important;
+    color: #1f5c3f !important;
+    background: #e3efe6 !important;
+    border: 2pt solid #2c6e49 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: rotate(-1.5deg) !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .hero .woft-badge::before {
+    border-color: #2c6e49 !important;
+    opacity: 0.65 !important;
+  }
+
+  .hero .woft-badge .woft-wordmark {
+    font-size: 16pt !important;
+  }
+
+  .hero .woft-badge .woft-rule {
+    margin: 4pt 0 3.5pt !important;
+  }
+
+  .hero .woft-badge .woft-verdict {
+    max-width: 52mm !important;
+    font-size: 8.2pt !important;
+    line-height: 1.25 !important;
+  }
+
+  .hero .woft-badge .woft-micro {
+    margin-top: 3.5pt !important;
+    font-size: 6.4pt !important;
   }
 
   .hero h1 {

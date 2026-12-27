@@ -1,6 +1,6 @@
 # Phase 3 — Full Atlas: Clean Table-Disjoint Benchmark & Explicit-k Learned Halting
 
-**Final atlas deliverable:** [`../LATENT_REASONING_ATLAS.html`](../LATENT_REASONING_ATLAS.html) — 9,735,014 bytes (9.25 MiB), SHA-256 `f071e296cbe47277ed688863d45f435e62b059b2525233c4c2f0559a25ef2757` — validated with **271/271** offline checks, 62 screenshots and a 106-page PDF. Official results are integrated in §7.2; this package README describes the research implementation and artifacts.
+**Final atlas deliverable:** [`../LATENT_REASONING_ATLAS.html`](../LATENT_REASONING_ATLAS.html) — 9,739,553 bytes (9.29 MiB), SHA-256 `5cf7e85a0e3ec7024da6771b82ac2e66ddcdd3ffb5733ecafa36b688957a9ea8` — validated with **277/277** offline checks, 64 screenshots and a 106-page PDF. Official results are integrated in §7.2; this package README describes the research implementation and artifacts.
 
 Self-contained Phase 3 package (ownership: `phase3/__init__.py`, `phase3/core/`, `phase3/experiments/`, `phase3/configs/`, `phase3/tests/`, `phase3/README.md`, `phase3/PILOT_NOTES.md`, `phase3/OFFICIAL_NOTES.md`, `phase3/LAB_NOTEBOOK_PHASE3.md`, `results/phase3/`). It reuses Phase 2 code via imports and does **not** modify Phase 1/2 research results or other Phase 3 subfolders (`implicit/`, `cost/`, `monitoring/`, `theory/`).
 

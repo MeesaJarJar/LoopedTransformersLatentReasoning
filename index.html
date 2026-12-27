@@ -915,7 +915,7 @@ mjx-container[jax="SVG"] > svg {
 }
 
 .emblem-wrap {
-  padding-top: 6px;
+  padding: 6px 3px 4px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -999,6 +999,97 @@ mjx-container[jax="SVG"] > svg {
   text-transform: uppercase;
   color: var(--muted);
   text-align: center;
+}
+
+.hero .woft-badge {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 252px;
+  margin: 4px 0 0;
+  padding: 11px 13px 10px;
+  color: var(--ok);
+  text-align: center;
+  text-decoration: none;
+  background: var(--ok-soft);
+  border: 2px solid var(--ok);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--ok-soft), 0 3px 10px -7px rgba(45, 34, 20, 0.5);
+  transform: rotate(-1.5deg);
+  transform-origin: 50% 50%;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.hero .woft-badge::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--ok);
+  border-radius: 1px;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.hero .woft-badge > span {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+.hero .woft-badge .woft-wordmark {
+  padding-left: 0.15em;
+  font-family: var(--sans);
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.hero .woft-badge .woft-rule {
+  width: 100%;
+  height: 0;
+  margin: 7px 0 6px;
+  border-top: 1px solid currentColor;
+  opacity: 0.55;
+}
+
+.hero .woft-badge .woft-verdict {
+  max-width: 196px;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  line-height: 1.28;
+  text-wrap: balance;
+  text-transform: uppercase;
+}
+
+.hero .woft-badge .woft-micro {
+  margin-top: 6px;
+  font-family: var(--sans);
+  font-size: 8.8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.hero .woft-badge:hover {
+  color: var(--ok);
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--ok-soft), 0 6px 14px -8px rgba(45, 34, 20, 0.6);
+  transform: rotate(-1.5deg) translateY(-1px);
+}
+
+.hero .woft-badge:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 /* --------------------------------------------------------------------------
@@ -5939,8 +6030,21 @@ details.ref-details p {
     display: block;
   }
 
-  .emblem-wrap {
+  .hero .emblem-wrap {
+    display: flex;
+    align-items: flex-end;
+    padding: 4px 4px 4px 0;
+    margin-top: 14px;
+  }
+
+  .hero .emblem-wrap .emblem,
+  .hero .emblem-wrap .emblem-caption {
     display: none;
+  }
+
+  .hero .emblem-wrap .woft-badge {
+    max-width: 272px;
+    margin-top: 0;
   }
 
   .hero-meta {
@@ -6180,6 +6284,27 @@ details.ref-details p {
   .hero-kicker {
     font-size: 10px;
     letter-spacing: 0.13em;
+  }
+
+  .hero .emblem-wrap {
+    padding-right: 3px;
+  }
+
+  .hero .emblem-wrap .woft-badge {
+    max-width: 268px;
+    padding: 10px 12px 9px;
+  }
+
+  .hero .woft-badge .woft-wordmark {
+    font-size: 24px;
+  }
+
+  .hero .woft-badge .woft-verdict {
+    font-size: 12px;
+  }
+
+  .hero .woft-badge .woft-micro {
+    font-size: 9px;
   }
 
   .hero-meta {
@@ -6517,7 +6642,55 @@ details.ref-details p {
   }
 
   .emblem-wrap {
+    display: block !important;
+    padding: 0 !important;
+    margin: 7pt 0 0 !important;
+  }
+
+  .emblem-wrap .emblem,
+  .emblem-wrap .emblem-caption {
     display: none !important;
+  }
+
+  .hero .woft-badge {
+    width: 68mm !important;
+    max-width: 100% !important;
+    margin: 0 3mm 0 auto !important;
+    padding: 7pt 9pt 6pt !important;
+    color: #1f5c3f !important;
+    background: #e3efe6 !important;
+    border: 2pt solid #2c6e49 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: rotate(-1.5deg) !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .hero .woft-badge::before {
+    border-color: #2c6e49 !important;
+    opacity: 0.65 !important;
+  }
+
+  .hero .woft-badge .woft-wordmark {
+    font-size: 16pt !important;
+  }
+
+  .hero .woft-badge .woft-rule {
+    margin: 4pt 0 3.5pt !important;
+  }
+
+  .hero .woft-badge .woft-verdict {
+    max-width: 52mm !important;
+    font-size: 8.2pt !important;
+    line-height: 1.25 !important;
+  }
+
+  .hero .woft-badge .woft-micro {
+    margin-top: 3.5pt !important;
+    font-size: 6.4pt !important;
   }
 
   .hero h1 {
@@ -9057,8 +9230,8 @@ Phase 1 is a single-seed official run; Phase 2 adds three-seed pointer-chasing r
               </dl>
             </div>
 
-            <div class="emblem-wrap" aria-hidden="true">
-              <svg class="emblem" viewBox="0 0 260 260" role="img" aria-label="Emblem: three coloured points on a five-by-five lattice inside four looping arcs">
+            <div class="emblem-wrap">
+              <svg class="emblem" viewBox="0 0 260 260" aria-hidden="true" focusable="false">
                 <defs>
                   <marker id="em-arr-a" viewBox="0 0 8 8" refX="6.4" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3d5a98"/></marker>
                   <marker id="em-arr-b" viewBox="0 0 8 8" refX="6.4" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#117873"/></marker>
@@ -9099,6 +9272,12 @@ Phase 1 is a single-seed official run; Phase 2 adds three-seed pointer-chasing r
                 <text class="em-label" x="130" y="226" text-anchor="middle">ONE BLOCK · R PASSES</text>
               </svg>
               <div class="emblem-caption">A : B :: C : D on a 5×5 lattice</div>
+              <a class="woft-badge" id="woft-badge" href="#table-scorecard" aria-label="W.O.F.T. verdict: NOT A WASTE OF FUCKING TIME — view the claim scorecard" title="W.O.F.T. verdict: NOT A WASTE OF FUCKING TIME — view the claim scorecard">
+                <span class="woft-wordmark">W.O.F.T.</span>
+                <span class="woft-rule" aria-hidden="true"></span>
+                <span class="woft-verdict">NOT A WASTE OF FUCKING TIME</span>
+                <span class="woft-micro">Verdict · Phase 1–3 evidence</span>
+              </a>
             </div>
           </div>
         </header>
@@ -16382,7 +16561,7 @@ g_{M_1,t_1}\big(g_{M_2,t_2}(p)\big)
       <dt>Manifest</dt>
       <dd><span class="mono">phase2/paper/phase2_manifest.json</span> · SHA-256 <span class="mono">888246824799…</span> · supplied sections: theory + literature + results + diagnostics + replication + stretch + lab_notebook + phase3 (theory, cost, monitoring, implicit, official, lab_notebook); absent optional keys: none (all supplied)</dd>
       <dt>Generator / build</dt>
-      <dd><span class="mono">phase2/paper/build_paper.py</span> + <span class="mono">phase2/paper/phase2_data.py</span> + <span class="mono">phase2/paper/phase3_data.py</span> + <span class="mono">phase2/paper/static/phase3.js</span> · built 2026-12-27 19:28 UTC · single-file offline HTML; vendor JS/CSS inlined</dd>
+      <dd><span class="mono">phase2/paper/build_paper.py</span> + <span class="mono">phase2/paper/phase2_data.py</span> + <span class="mono">phase2/paper/phase3_data.py</span> + <span class="mono">phase2/paper/static/phase3.js</span> · built 2026-12-27 20:33 UTC · single-file offline HTML; vendor JS/CSS inlined</dd>
       <dt>Vendored runtime</dt>
       <dd>Plotly Python 6.9.0 with plotly.js v3.7.0 (MIT) · MathJax 3.2.2 tex-svg.js (Apache-2.0) · system serif/sans/mono fonts only</dd>
     </dl>
@@ -16425,7 +16604,7 @@ g_{M_1,t_1}\big(g_{M_2,t_2}(p)\big)
         <h4>Lab notebook hooks</h4>
         <p><strong>Manifest keys:</strong> <span class="mono">lab_notebook</span> → <span class="mono">{"markdown": "../LAB_NOTEBOOK.md"}</span> (Phase 2) and <span class="mono">phase3.lab_notebook</span> → <span class="mono">{"markdown": "../../phase3/LAB_NOTEBOOK_PHASE3.md"}</span> (Phase 3). Paths are resolved relative to the manifest.</p>
         <p><strong>Rendering:</strong> both Markdown+TeX notebooks are rendered at build time in §10.3, preserving headings, tables, code blocks, dated chronology and notes on failed/pilot attempts; repository-relative links are normalised to root-relative source artifacts. Raw build metadata remains in the appendix tables, separate from notebook narratives.</p>
-        <p><strong>State:</strong> <span class="chip done">Integrated</span> — Phase 2 handout build notebook: 3534 words, 15 section headings, 26383 bytes from <span class="mono">LAB_NOTEBOOK.md</span>. Phase 3 continuation notebook: 3757 words, 14 section headings, 28552 bytes from <span class="mono">LAB_NOTEBOOK_PHASE3.md</span> with final build status. Both are rendered in §10.3; no provisional placeholder remains.</p>
+        <p><strong>State:</strong> <span class="chip done">Integrated</span> — Phase 2 handout build notebook: 3534 words, 15 section headings, 26383 bytes from <span class="mono">LAB_NOTEBOOK.md</span>. Phase 3 continuation notebook: 3797 words, 14 section headings, 28858 bytes from <span class="mono">LAB_NOTEBOOK_PHASE3.md</span> with final build status. Both are rendered in §10.3; no provisional placeholder remains.</p>
       </div>
     </div>
 
@@ -16819,7 +16998,7 @@ D:\python312\python.exe phase2\paper\validate_preview.py --target phase2\paper\p
 <p>Next experiments mirror the paper: learn horizon selection instead of supplying <span class="math-inline">\(k\)</span>; seek a consistent per-FLOP looping win across seeds and schedules; test composition and length extrapolation beyond the same function distribution; compare CoT with an implemented KV cache, wall-clock timing, matched depth/supervision, and scored trace faithfulness; test validity-matched diversity on larger solution spaces; run causal multi-seed diagnostics; scale to independent datasets and more seeds. Stretch needs multi-seed replication with a pre-registered schedule and balanced feasible length split.</p>
     </article>
     <div class="lab-notebook-meta" id="lab-notebook-phase3-meta">
-      <p><strong>Phase 3 continuation notebook source:</strong> <span class="mono">phase3/LAB_NOTEBOOK_PHASE3.md</span> &middot; 3757 words &middot; 28552 bytes &middot; SHA-256 <span class="mono">c0317a9dbeb2&hellip;</span> &middot; rendered at build time.</p>
+      <p><strong>Phase 3 continuation notebook source:</strong> <span class="mono">phase3/LAB_NOTEBOOK_PHASE3.md</span> &middot; 3797 words &middot; 28858 bytes &middot; SHA-256 <span class="mono">5a8bd34ccf4d&hellip;</span> &middot; rendered at build time.</p>
     </div>
     <article class="lab-notebook lab-notebook--phase3" id="lab-notebook-phase3" data-notebook-source="phase3/LAB_NOTEBOOK_PHASE3.md" data-notebook-phase="3">
       <h1>Phase 3 Lab Notebook — Learned Halting, Real Costs, and Causal Monitoring</h1>
@@ -16953,7 +17132,7 @@ D:\python312\python.exe phase2\paper\validate_preview.py --target phase2\paper\p
 <p><strong>State-only baseline:</strong> patched states are literally clean donor states and donor indices are a permutation, so clean/patched state multisets are identical. Across 18 configs supervised binary probe test AUROC is <strong>0.5 exactly</strong>, clean-only density AUROC 0.5 (TPR=FPR), and the semantic probe reads patched states as donor iterates with the same accuracy as clean states while disagreeing with the recipient prompt's iterate 82–87% of the time. State-only identity; prompt-aware monitors are outside the baseline.</p>
 <p><strong>Experiment 2 — CoT trace corruption vs verifier.</strong> Official <code>cot_l2</code> seeds 0/1/2, IID k=4..8 (1,250 examples): 31,250 single-token substitution contexts per seed per variant (full trace and truncated prefix), plus 6,250 clean truncated controls/seed. The transition-based stepwise verifier detected <strong>31,250/31,250 (100%)</strong> in both variants with <strong>0/1,250</strong> and <strong>0/6,250</strong> clean false positives—by construction for substitutions, not an empirical noisy-trace estimate. <strong>34.08%</strong> (10,650/31,250) were answer-preserving. Full-trace corruption changed the final answer on 14.6 ± 1.2% overall (85.0 ± 1.7% remained oracle); late positions mattered for seeds 0/2 (j=7 changed 66.5%/65.3%) but not seed 1 (12.2%). Truncated corruption changed 47.9 ± 5.1% versus clean full (43.3 ± 6.6% vs clean truncated same-j; corrupted-chain 53.8 ± 3.8%; oracle 52.0 ± 5.1%), partly because clean truncated prefixes are only <strong>73.2–81.3%</strong> accurate and often one-step (68.9–75.4%). An exploratory 64-d <code>ANSWER_MARK</code> probe reached test AUROC <strong>0.635 / 0.648 / 0.558</strong> by seed, not a validated detector. Audit fixes were wording/scope: state-only AUROC is an identity; patching finds context-blended states; verifier results are corruption-class-specific; no real safety, deception, or hidden-goal evidence.</p>
 <h3>2.7 Atlas Part III preparation and final integration</h3>
-<p>The Phase 3 prep pass wired the theory addendum, real-cost lab, causal-monitoring explorer, implicit-depth pilot and pending official hook; the official 3-seed clean-split run was pending in that prep-only build. The final integration pass activates the audited official summary, renders the baseline/CoT-trace/halting/comparison tables and interactive halting/compute explorer, adds the Phase 3 continuation notebook alongside the Phase 2 notebook, and refreshes the front matter/TL;DR/ELI5. Exact final root validation facts are recorded in <code>## Final build status</code> below.</p>
+<p>The Phase 3 prep pass wired the theory addendum, real-cost lab, causal-monitoring explorer, implicit-depth pilot and pending official hook; the official 3-seed clean-split run was pending in that prep-only build. The final integration pass activates the audited official summary, renders the baseline/CoT-trace/halting/comparison tables and interactive halting/compute explorer, adds the Phase 3 continuation notebook alongside the Phase 2 notebook, refreshes the front matter/TL;DR/ELI5, and adds the additive <strong>W.O.F.T.</strong> hero verdict badge linked to the claim scorecard under the looping-lattice emblem. Exact final root validation facts are recorded in <code>## Final build status</code> below.</p>
 <h2>3. Validation and audit ledger</h2>
 <div class="theory-table-wrap"><div class="lab-table-wrap"><table>
 <thead>
@@ -17003,8 +17182,8 @@ D:\python312\python.exe phase2\paper\validate_preview.py --target phase2\paper\p
 </tr>
 <tr>
 <td>Atlas Part III</td>
-<td>Final root atlas offline Playwright/static/loader (first validated integration build)</td>
-<td>271/271 passed; 0 console/page errors; 0 warnings; 0 failed/non-file requests; 26 theory cards (19+7); 33 Plotly charts; 2,089 MathJax containers / 0 errors; 25 fallback tables; 62 screenshots; 106-page PDF; 12/3/6/15 official tables + active halting explorer; both notebooks; all-pair CSV reconciliation + first/mid/last pair inspector checks; additive 5-point Phase 3 ELI5 sub-block checks</td>
+<td>Final root atlas offline Playwright/static/loader</td>
+<td>277/277 passed; 0 console/page errors; 0 warnings; 0 failed/non-file requests; 26 theory cards (19+7); 33 Plotly charts; 2,089 MathJax containers / 0 errors; 25 fallback tables; 64 screenshots; 106-page PDF; 12/3/6/15 official tables + active halting explorer; both notebooks; all-pair CSV reconciliation + first/mid/last pair inspector checks; additive 5-point Phase 3 ELI5 sub-block + additive W.O.F.T. hero verdict badge checks</td>
 <td>Automated validator</td>
 </tr>
 </tbody>
@@ -17055,13 +17234,13 @@ D:\python312\python.exe phase2\paper\validate_preview.py --target LATENT_REASONI
 # In-paper preview build (validation target during development)
 D:\python312\python.exe phase2\paper\build_paper.py --phase2-manifest phase2\paper\phase2_manifest.json
 </code></pre>
-<p><strong>Artifact map.</strong> Clean benchmark + halting: <code>results/phase3/pilot/</code>, <code>results/phase3/official/</code> (21 checkpoints/condition JSON+NPZ, summaries, CSVs), <code>phase3/configs/official.json</code>, <code>phase3/OFFICIAL_NOTES.md</code>/<code>PILOT_NOTES.md</code>. Theory: <code>phase3/theory/</code>. Implicit: <code>results/phase3/implicit/</code>. Cost: <code>results/phase3/cost/</code> (<code>latency_summary.json/.md</code>, <code>benchmark_raw_quiet.json</code> primary + run1/run2, <code>verification.json</code>, CSVs). Monitoring: <code>results/phase3/monitoring/</code>. Atlas: <code>phase2/paper/</code> (<code>build_paper.py</code>, <code>phase2_data.py</code>, <code>phase3_data.py</code>, manifest, validation harness, <code>validation_report.json</code>, <code>screenshots/</code> with 62 PNGs + 106-page PDF) and final root <code>LATENT_REASONING_ATLAS.html</code>; both notebooks rendered in §10.3.</p>
+<p><strong>Artifact map.</strong> Clean benchmark + halting: <code>results/phase3/pilot/</code>, <code>results/phase3/official/</code> (21 checkpoints/condition JSON+NPZ, summaries, CSVs), <code>phase3/configs/official.json</code>, <code>phase3/OFFICIAL_NOTES.md</code>/<code>PILOT_NOTES.md</code>. Theory: <code>phase3/theory/</code>. Implicit: <code>results/phase3/implicit/</code>. Cost: <code>results/phase3/cost/</code> (<code>latency_summary.json/.md</code>, <code>benchmark_raw_quiet.json</code> primary + run1/run2, <code>verification.json</code>, CSVs). Monitoring: <code>results/phase3/monitoring/</code>. Atlas: <code>phase2/paper/</code> (<code>build_paper.py</code>, <code>phase2_data.py</code>, <code>phase3_data.py</code>, manifest, validation harness, <code>validation_report.json</code>, <code>screenshots/</code> with 64 PNGs + 106-page PDF) and final root <code>LATENT_REASONING_ATLAS.html</code>; both notebooks rendered in §10.3.</p>
 <h2>6. Open limitations and next steps</h2>
 <p>Everything remains toy-scale: 40k/44k/73k/274k-parameter models, synthetic pointer chasing over six values, three seeds (one for implicit-depth), CPU runs, and no hidden-goal, deception, or frontier-scale claim. Halting arms use oracle iterates/hold targets during training; the Ponder arm is not canonical PonderNet; BCE is one supervised parameterisation. Cost results are single-stream CPU microbenchmarks with mismatched timing scopes. Monitoring uses deterministic oracle traces and substitution corruptions only; state-only probes are structurally blind to clean donor transplants.</p>
 <p>Next steps: test canonical Ponder-style objectives (prior KL, reconstruction, delay/penalty annealing, initialisation and threshold sweeps) and alternative halting heads with multiple seeds; test learned horizon selection without supplying k; test larger m (≥9) for K up to 8 or redefine target-stop semantics; add <code>std_c_r12</code>/CoT baselines and multi-seed implicit-depth runs; implement <code>oracleK_no_time_feature</code>; benchmark batched/GPU and production-style timing with separate decode/forward scopes; and extend monitoring to prompt-aware probes, insertion/deletion/multi-token and adversarial corruptions, richer tasks, and hidden-goal/deception scenarios before any safety claim.</p>
 <h2>Final build status</h2>
 <blockquote>
-<p><strong>Final Phase 3 root atlas validated.</strong> The final validation run passed <strong>271/271</strong> offline Playwright/static/loader checks against <code>LATENT_REASONING_ATLAS.html</code> with <strong>0</strong> console errors, <strong>0</strong> page errors, <strong>0</strong> warnings, <strong>0</strong> failed requests and <strong>0</strong> non-file requests (one local <code>file://</code> request). Counts: <strong>26 theory cards</strong> (19 Phase 2, C01–C19 19/19 + 7 Phase 3, D01–D08 8/8; independent re-audit PASS), <strong>20 references</strong>, <strong>2,089 MathJax containers / 0 errors</strong>, <strong>33 Plotly charts</strong>, <strong>25 fallback tables</strong>, <strong>12/3/6/15 official Phase 3 baseline/CoT-T=8/halting/comparison table rows</strong>, <strong>27 cost rows / 72 matched-validity rows</strong>, <strong>9 patching aggregates / 3,926 seed-0 informative pairs</strong> (all 3,926 reconciled field-by-field against the CSV; pair inspector first/mid/last checks), <strong>7 implicit-depth conditions</strong>, <strong>two lab notebooks</strong> (Phase 2: 8 entries/4 tables; Phase 3: 7 entries/3 tables), <strong>11 TL;DR bullets</strong>, <strong>5 existing ELI5 paragraphs plus the additive five-point Phase 3 ELI5 sub-block</strong>, <strong>62 screenshots</strong>, and a <strong>106-page PDF</strong>. Code tests: Phase 3 core 19 passed; Phase 3 implicit-depth, monitoring and cost tests passed per ledger above; Phase 2 tests 53 passed. <strong>Hash/self-reference note:</strong> embedding a file's own SHA-256 changes its bytes/hash, so the final atlas and PDF byte sizes/SHA-256 live in <code>phase2/paper/validation_report.json</code>, <code>README.md</code>, <code>phase2/paper/README.md</code> and <code>phase2/paper/SOURCES.md</code>; this notebook records the stable counts and validation facts. This status note was refreshed after the first validation, then the root was rebuilt and revalidated so the embedded metadata/facts match the final report.</p>
+<p><strong>Final Phase 3 root atlas validated.</strong> The final validation run passed <strong>277/277</strong> offline Playwright/static/loader checks against <code>LATENT_REASONING_ATLAS.html</code> with <strong>0</strong> console errors, <strong>0</strong> page errors, <strong>0</strong> warnings, <strong>0</strong> failed requests and <strong>0</strong> non-file requests (one local <code>file://</code> request). Counts: <strong>26 theory cards</strong> (19 Phase 2, C01–C19 19/19 + 7 Phase 3, D01–D08 8/8; independent re-audit PASS), <strong>20 references</strong>, <strong>2,089 MathJax containers / 0 errors</strong>, <strong>33 Plotly charts</strong>, <strong>25 fallback tables</strong>, <strong>12/3/6/15 official Phase 3 baseline/CoT-T=8/halting/comparison table rows</strong>, <strong>27 cost rows / 72 matched-validity rows</strong>, <strong>9 patching aggregates / 3,926 seed-0 informative pairs</strong> (all 3,926 reconciled field-by-field against the CSV; pair inspector first/mid/last checks), <strong>7 implicit-depth conditions</strong>, <strong>two lab notebooks</strong> (Phase 2: 8 entries/4 tables; Phase 3: 7 entries/3 tables), <strong>11 TL;DR bullets</strong>, <strong>5 existing ELI5 paragraphs plus the additive five-point Phase 3 ELI5 sub-block</strong> (all unchanged by this pass), an <strong>additive W.O.F.T. hero verdict badge</strong> linked to the claim scorecard under the looping-lattice emblem (desktop/mobile/dark/print/emblem-integrity checks), <strong>64 screenshots</strong>, and a <strong>106-page PDF</strong>. Code tests: Phase 3 core 19 passed; Phase 3 implicit-depth, monitoring and cost tests passed per ledger above; Phase 2 tests 53 passed. <strong>Hash/self-reference note:</strong> embedding a file's own SHA-256 changes its bytes/hash, so the final atlas and PDF byte sizes/SHA-256 live in <code>phase2/paper/validation_report.json</code>, <code>README.md</code>, <code>phase2/paper/README.md</code> and <code>phase2/paper/SOURCES.md</code>; this notebook records the stable counts and validation facts. This status note was refreshed after the first validation, then the root was rebuilt and revalidated so the embedded metadata/facts match the final report.</p>
 </blockquote>
     </article>
   </div>
@@ -17069,10 +17248,10 @@ D:\python312\python.exe phase2\paper\build_paper.py --phase2-manifest phase2\pap
 
       <footer class="site-footer">
         <div class="footer-row">
-          <p><strong>Latent Loops, Written Thoughts, and the Geometry of Reasoning: A Mathematical &amp; Mechanistic Atlas</strong> — Phase 3 Final Atlas, generated 2026-12-27 19:28 UTC from verified Phase 1 official artifacts, the finalized 19-item Phase 2 proof atlas plus the 7-item Phase 3 addendum (26 proof cards total) and 20 verified references, official Phase 2 pointer-chasing results, seed-0 diagnostics and the three-seed colouring replication, an exploratory single-seed D4 stretch, the audited official Phase 3 clean-split + learned-halting 3-seed results (21 runs), the real-cost lab, causal monitoring and exploratory implicit-depth pilot, and the integrated chronological lab notebooks. All planned Phase 1–3 workstreams are integrated; the official Phase 3 clean-split + learned-halting run is loaded and validated, with no pending placeholder remaining.</p>
+          <p><strong>Latent Loops, Written Thoughts, and the Geometry of Reasoning: A Mathematical &amp; Mechanistic Atlas</strong> — Phase 3 Final Atlas, generated 2026-12-27 20:33 UTC from verified Phase 1 official artifacts, the finalized 19-item Phase 2 proof atlas plus the 7-item Phase 3 addendum (26 proof cards total) and 20 verified references, official Phase 2 pointer-chasing results, seed-0 diagnostics and the three-seed colouring replication, an exploratory single-seed D4 stretch, the audited official Phase 3 clean-split + learned-halting 3-seed results (21 runs), the real-cost lab, causal monitoring and exploratory implicit-depth pilot, and the integrated chronological lab notebooks. All planned Phase 1–3 workstreams are integrated; the official Phase 3 clean-split + learned-halting run is loaded and validated, with no pending placeholder remaining.</p>
           <p><a href="#top">Back to top ↑</a></p>
         </div>
-        <p>Single-file offline HTML: Plotly 6.9.0 (plotly.js v3.7.0) and MathJax 3.2.2 are inlined; no network requests are needed. Data lineage: <span class="mono">results/default/summary.json</span> (6fe32a4a6354…) · <span class="mono">phase2/theory/proofs.json</span> (8c185d28bc8c…) · <span class="mono">phase2/literature/references.json</span> (30001b165c4f…) · <span class="mono">results/phase2/official/summary.json</span> · <span class="mono">replication_summary.json</span> + <span class="mono">kv_sensitivity.json</span> · <span class="mono">results/phase2/official/diagnostics/</span> · <span class="mono">results/phase2/stretch/summary.json</span> (exploratory) · <span class="mono">phase2/LAB_NOTEBOOK.md</span> (4b8c8485b031…) · <span class="mono">phase3/theory/proofs_phase3.json</span> · <span class="mono">results/phase3/cost/latency_summary.json</span> · <span class="mono">results/phase3/monitoring/monitoring_summary.json</span> · <span class="mono">results/phase3/implicit/summary.json</span> · <span class="mono">results/phase3/official/summary.json</span> (478b2409a1ca…) · <span class="mono">phase3/LAB_NOTEBOOK_PHASE3.md</span> (c0317a9dbeb2…).</p>
+        <p>Single-file offline HTML: Plotly 6.9.0 (plotly.js v3.7.0) and MathJax 3.2.2 are inlined; no network requests are needed. Data lineage: <span class="mono">results/default/summary.json</span> (6fe32a4a6354…) · <span class="mono">phase2/theory/proofs.json</span> (8c185d28bc8c…) · <span class="mono">phase2/literature/references.json</span> (30001b165c4f…) · <span class="mono">results/phase2/official/summary.json</span> · <span class="mono">replication_summary.json</span> + <span class="mono">kv_sensitivity.json</span> · <span class="mono">results/phase2/official/diagnostics/</span> · <span class="mono">results/phase2/stretch/summary.json</span> (exploratory) · <span class="mono">phase2/LAB_NOTEBOOK.md</span> (4b8c8485b031…) · <span class="mono">phase3/theory/proofs_phase3.json</span> · <span class="mono">results/phase3/cost/latency_summary.json</span> · <span class="mono">results/phase3/monitoring/monitoring_summary.json</span> · <span class="mono">results/phase3/implicit/summary.json</span> · <span class="mono">results/phase3/official/summary.json</span> (478b2409a1ca…) · <span class="mono">phase3/LAB_NOTEBOOK_PHASE3.md</span> (5a8bd34ccf4d…).</p>
       </footer>
     </main>
   </div>

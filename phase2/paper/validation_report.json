@@ -1,16 +1,16 @@
 {
-  "started_utc": "2026-12-27T19:28:21+00:00",
+  "started_utc": "2026-12-27T20:33:24+00:00",
   "target": "D:\\repos\\NovelAI\\looped-latent-poc\\LATENT_REASONING_ATLAS.html",
   "preview": "D:\\repos\\NovelAI\\looped-latent-poc\\phase2\\paper\\preview.html",
   "status": "passed",
   "checks": [
     {
       "name": "static: all element ids are unique",
-      "detail": "437 ids; duplicates=[]"
+      "detail": "438 ids; duplicates=[]"
     },
     {
       "name": "static: every in-page anchor resolves",
-      "detail": "121 anchors; missing=[]"
+      "detail": "122 anchors; missing=[]"
     },
     {
       "name": "static: no external or file-based resource tags",
@@ -138,7 +138,7 @@
     },
     {
       "name": "static lab notebook metadata (both notebooks): middle-dot/ellipsis separators, SHA-256, rendered at build time",
-      "detail": "p2='Phase 2 notebook source: phase2/LAB_NOTEBOOK.md · 3534 words · 26383 bytes · SHA-256 4b8c8485b031… ·'; p3='Phase 3 continuation notebook source: phase3/LAB_NOTEBOOK_PHASE3.md · 3757 words · 28552 bytes · SHA'"
+      "detail": "p2='Phase 2 notebook source: phase2/LAB_NOTEBOOK.md · 3534 words · 26383 bytes · SHA-256 4b8c8485b031… ·'; p3='Phase 3 continuation notebook source: phase3/LAB_NOTEBOOK_PHASE3.md · 3797 words · 28858 bytes · SHA'"
     },
     {
       "name": "static framing: topbar reads 'Phase 3 Atlas' while official Phase 3 is pending (otherwise 'Final Atlas'); no visible 'preview' leftovers outside historical lab-notebook text",
@@ -175,6 +175,14 @@
     {
       "name": "static front matter Phase 3 ELI5: additive sub-block inside #eli5-main directly after the existing 5 paragraphs; heading/intro/5 exact bold-lead-in points/closing line in order, visible (not collapsed/details), key numbers 93%, 89,985/89,986, 1.3–1.5, 4–8, 1.3–2.4",
       "detail": "body_children=['p', 'p', 'p', 'p', 'p', 'section#eli5-phase3'], items=5, title='ELI5 — the latest Phase 3 findings in plain words'"
+    },
+    {
+      "name": "static hero: existing looping-lattice emblem and caption intact (SVG 260×260, 4 arcs, 3 dots, 5×5 grid, ONE BLOCK · R PASSES, A : B :: C : D on a 5×5 lattice); wrapper exposed and decorative SVG aria-hidden",
+      "detail": "grid_children=['div.hero-title-block', 'div.emblem-wrap'], wrap_children=['svg', 'div', 'a'], arcs=4, dots=3"
+    },
+    {
+      "name": "static hero W.O.F.T. badge: exact wordmark → divider → verdict → microcopy directly after emblem + caption inside .emblem-wrap; href #table-scorecard resolves to claim scorecard; accessible label/title set; visible by default (not hidden/aria-hidden/details)",
+      "detail": "badge_tag=a, href=#table-scorecard, target=figure, text='W.O.F.T. NOT A WASTE OF FUCKING TIME Verdict · Phase 1–3 evidence'"
     },
     {
       "name": "static structure: Phase 3 §7 precedes Discussion §8, References §9 and Appendix §10; 7.1–7.5 anchors present; old sec-9-3 anchor gone",
@@ -282,7 +290,7 @@
     },
     {
       "name": "manifest: Phase 3 continuation notebook is phase3/LAB_NOTEBOOK_PHASE3.md (~3,500 words, 7 chronological entries, ledger, final build status)",
-      "detail": "notebook bytes=28552, words=3757"
+      "detail": "notebook bytes=28858, words=3797"
     },
     {
       "name": "manifest: full empirical payloads reconcile with raw artifact counts",
@@ -338,15 +346,15 @@
     },
     {
       "name": "manifest: a provided but missing optional path fails visibly",
-      "detail": "manifest 'results': manifest 'results.summary_json': file not found: C:\\Users\\meesa\\AppData\\Local\\Temp\\opencode\\tmp4e310"
+      "detail": "manifest 'results': manifest 'results.summary_json': file not found: C:\\Users\\meesa\\AppData\\Local\\Temp\\opencode\\tmpidj2k"
     },
     {
       "name": "manifest: missing diagnostics directory fails visibly",
-      "detail": "manifest 'diagnostics': manifest 'diagnostics.dir': directory not found: C:\\Users\\meesa\\AppData\\Local\\Temp\\opencode\\tmp4"
+      "detail": "manifest 'diagnostics': manifest 'diagnostics.dir': directory not found: C:\\Users\\meesa\\AppData\\Local\\Temp\\opencode\\tmpi"
     },
     {
       "name": "manifest: malformed provided JSON fails visibly",
-      "detail": "theory: invalid JSON in C:\\Users\\meesa\\AppData\\Local\\Temp\\opencode\\tmp4e310lnq\\bad.json: Expecting property name enclose"
+      "detail": "theory: invalid JSON in C:\\Users\\meesa\\AppData\\Local\\Temp\\opencode\\tmpidj2ky7m\\bad.json: Expecting property name enclose"
     },
     {
       "name": "manifest: references schema violation fails visibly",
@@ -358,7 +366,7 @@
     },
     {
       "name": "manifest: nonexistent manifest fails visibly",
-      "detail": "Phase 2 manifest not found: C:\\Users\\meesa\\AppData\\Local\\Temp\\opencode\\tmp4e310lnq\\no_such_manifest."
+      "detail": "Phase 2 manifest not found: C:\\Users\\meesa\\AppData\\Local\\Temp\\opencode\\tmpidj2ky7m\\no_such_manifest."
     },
     {
       "name": "manifest: legacy no-manifest build still succeeds with Phase 1 + exhibits and pending Phase 2 placeholders",
@@ -415,6 +423,14 @@
     {
       "name": "load: no unresolved markdown/math placeholder tokens",
       "detail": "ZQMATH tokens absent"
+    },
+    {
+      "name": "hero W.O.F.T. badge runtime (desktop 1440px): visible by default inside .emblem-wrap directly below caption in right hero column; exact wordmark/verdict/microcopy; link resolves to #table-scorecard; no overlap with emblem/caption/title/meta; emblem intact/visible",
+      "detail": "rect=244.8x114.7, order=True, insideWrap=True, under=True, overlaps={'titleBlock': False, 'meta': False, 'h1': False, 'subtitle': False, 'emblem': False, 'caption': False}, target=table-scorecard"
+    },
+    {
+      "name": "hero W.O.F.T. badge dark theme: visible with readable computed contrast ≥4.5:1 for wordmark/verdict/microcopy and ≥3:1 for double border against page background; light theme restored",
+      "detail": "dark=rgb(23, 48, 36)/rgb(122, 198, 155), minTextContrast=6.99, borderContrast=8.74, restored=light"
     },
     {
       "name": "front matter: TL;DR and ELI5 panels are visible by default (not collapsed/hidden) and sit after the Abstract before the next front-matter block",
@@ -981,6 +997,10 @@
       "detail": "overflow=0px"
     },
     {
+      "name": "mobile 390px: W.O.F.T. hero badge visible/right-aligned after hero meta in .emblem-wrap; wordmark/divider/verdict/microcopy all visible, unclipped and legible (≥20/11/8.5px); link resolves to #table-scorecard; no overflow/overlap",
+      "detail": "bad=[], size=270.8x115.9, afterTitle=True, docOverflow=0"
+    },
+    {
       "name": "mobile 390px: TL;DR (11 bullets) and ELI5 (5 paragraphs) panels are visible, wrap inside the viewport with no clipping/overflow, and stay in order",
       "detail": "bad=[], panels=[('#tldr-main', 354, 2298, 11, 0), ('#eli5-main', 354, 3321, 0, 5)]"
     },
@@ -1069,6 +1089,10 @@
       "detail": "eli5P3Print={'display': 'block', 'visibility': 'visible', 'opacity': '1', 'breakInside': 'avoid', 'panelBreakInside': 'auto', 'height': 348, 'width': 1404, 'items': 5, 'title': 'ELI5 — the latest Phase 3 findings in plain words', 'intro': 'Think of the model as a tiny brain solvi"
     },
     {
+      "name": "print: W.O.F.T. hero badge visible/expanded right-aligned in hero with exact wordmark/verdict/microcopy; double-border teal styling, print-color-adjust exact, stamp rotation preserved and break-inside avoid (not split); link target resolves",
+      "detail": "woftPrint={'display': 'flex', 'visibility': 'visible', 'opacity': '1', 'width': 259.4326171875, 'height': 102.9913330078125, 'left': 1170.45556640625, 'right': 1429.88818359375, 'top': 669.5746459960938, 'bottom': 772.5659790039062, 'fitsViewport': True, 'withinHero': True, 'brea"
+    },
+    {
       "name": "print: all tab panels are expanded for static reading",
       "detail": "panel display=block (hidden attribute=True; CSS overrides display in print)"
     },
@@ -1082,7 +1106,7 @@
     },
     {
       "name": "print: Chromium produced a non-empty PDF",
-      "detail": "6852 KiB"
+      "detail": "6861 KiB"
     },
     {
       "name": "print: PDF contains the expanded monograph (theory + references)",
@@ -1095,11 +1119,11 @@
   "failed_requests": [],
   "non_file_requests": [],
   "bad_responses": [],
-  "target_bytes": 9735014,
-  "preview_bytes": 9735014,
+  "target_bytes": 9739553,
+  "preview_bytes": 9739553,
   "static_audit": {
-    "ids": 437,
-    "anchors": 121,
+    "ids": 438,
+    "anchors": 122,
     "ranges": 23,
     "inline_scripts": 17,
     "theory_cards": 19,
@@ -1159,8 +1183,8 @@
     "lab_notebook_bytes": 26383,
     "lab_notebook_words": 3534,
     "phase3_lab_notebook_loaded": true,
-    "phase3_lab_notebook_bytes": 28552,
-    "phase3_lab_notebook_words": 3757,
+    "phase3_lab_notebook_bytes": 28858,
+    "phase3_lab_notebook_words": 3797,
     "phase3_official_loaded": true,
     "phase3_official_runs": 21,
     "trajectory_payload_bytes": 822758
@@ -1200,11 +1224,12 @@
   "mobile": null,
   "print": {
     "pdf": "screenshots\\print_preview.pdf",
-    "bytes": 7016783,
+    "bytes": 7026002,
     "pages": 106
   },
   "screenshots": [
     "screenshots\\01_desktop_top.png",
+    "screenshots\\63_desktop_woft_badge.png",
     "screenshots\\02_desktop_results_colouring.png",
     "screenshots\\12_desktop_related_work.png",
     "screenshots\\17_desktop_references.png",
@@ -1247,6 +1272,7 @@
     "screenshots\\08_exhibit2_d4_dark.png",
     "screenshots\\27_trajectory_explorer_dark.png",
     "screenshots\\09_mobile_top.png",
+    "screenshots\\64_mobile_woft_badge.png",
     "screenshots\\37_mobile_tldr_eli5.png",
     "screenshots\\62_mobile_eli5_phase3.png",
     "screenshots\\10_mobile_exhibit1.png",
@@ -1267,7 +1293,7 @@
     "screenshots\\59_mobile_phase3_clean_vs_p2_chart.png",
     "screenshots\\60_mobile_phase3_official_caveats.png"
   ],
-  "checks_total": 271,
-  "checks_passed": 271,
-  "finished_utc": "2026-12-27T19:31:07+00:00"
+  "checks_total": 277,
+  "checks_passed": 277,
+  "finished_utc": "2026-12-27T20:36:40+00:00"
 }
