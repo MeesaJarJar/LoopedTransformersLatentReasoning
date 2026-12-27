@@ -1,0 +1,51 @@
+<section class="paper-section" id="sec-9" data-toc-section>
+  <div class="section-head prose">
+    <div class="section-num">Section 9</div>
+    <h2>References</h2>
+    <p class="section-dek">{% if literature.loaded %}{{ facts.reference_count }} verified references, grouped by the five themes of Section 2. In-text citations are linked to the numbered entries below.{% else %}Reference list pending. Build with the stage-2 manifest to load the verified bibliography.{% endif %}</p>
+    <div class="section-rule"></div>
+  </div>
+
+  {% if literature.loaded %}
+  <div class="prose">
+    <p class="small" style="margin-bottom:10px"><strong>Verification snapshot · {{ literature.verified_date }}.</strong> All {{ facts.reference_count }} core entries were checked against arXiv API metadata and their arXiv abstract pages, and venue claims were cross-checked against at least one proceedings or venue record by the literature workstream. Disclosed metadata caveats are preserved in each entry's verification record. Excluded or unverified works are not cited anywhere in this paper.</p>
+  </div>
+
+  <div class="prose references-body">
+    {% for group in literature.groups %}
+    <section class="ref-group" aria-labelledby="ref-group-{{ group.key }}">
+      <h3 id="ref-group-{{ group.key }}"><span class="ref-group-letter">{{ group.letter }}</span><span class="ref-group-title-text">{{ group.title }}</span><span class="ref-count">{{ group.entries|length }} {{ 'entry' if group.entries|length == 1 else 'entries' }}</span></h3>
+      <ol class="reference-list">
+        {% for e in group.entries %}
+        <li class="reference" id="ref-{{ e.key }}" data-ref-key="{{ e.key }}" data-ref-number="{{ e.number }}">
+          <div class="reference-number" aria-hidden="true">[{{ e.number }}]</div>
+          <div class="reference-content">
+            <p class="reference-cite"><span class="ref-authors">{{ e.authors }}</span> <span class="ref-year">({{ e.year }})</span>. <span class="ref-title">{{ e.title }}</span>. <span class="ref-venue">{{ e.venue }}</span>.</p>
+            <p class="reference-links">
+              <a class="ref-link ref-link-arxiv" href="{{ e.url }}" target="_blank" rel="noopener noreferrer">{{ e.arxiv }}</a>
+              <span class="ref-sep" aria-hidden="true">·</span>
+              <a class="ref-link ref-link-url" href="{{ e.url }}" target="_blank" rel="noopener noreferrer">{{ e.url }}</a>
+              <span class="ref-key" title="Citation key used in the source">key: <code>{{ e.key }}</code></span>
+            </p>
+            <p class="reference-relevance"><span class="ref-relevance-label">Relevance.</span> {{ e.relevance }}</p>
+            <details class="ref-details">
+              <summary>Verification record · checked {{ literature.verified_date }}</summary>
+              <p>{{ e.verified }}</p>
+            </details>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endfor %}
+    <p class="small" style="margin-top:22px"><strong>Source.</strong> <span class="mono">phase2/literature/references.json</span> (SHA-256 {{ facts.literature_sha }}…) and its companion <span class="mono">REFERENCES.md</span>. External links open only when a reader clicks them; the single-file paper makes no network requests on load.</p>
+  </div>
+  {% else %}
+  <div class="prose">
+    <div class="callout callout--pending">
+      <span class="callout-label">References pending <span class="chip pending">Pending</span></span>
+      <p>No verified bibliography is loaded in this legacy build. Run <span class="mono">build_paper.py --phase2-manifest phase2/paper/phase2_static_manifest.json</span> to render the {{ facts.reference_count or 20 }}-entry reference list and resolve in-text citations.</p>
+    </div>
+  </div>
+  {% endif %}
+</section>

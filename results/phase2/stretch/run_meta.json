@@ -1,0 +1,100 @@
+{
+  "timestamp": "2026-12-26T23:06:48Z",
+  "task": "d4_word_reduction (exploratory stretch probe)",
+  "single_seed": true,
+  "seed": 20261226,
+  "data_seed": 20261226,
+  "device_requested": "auto",
+  "device_selected": "cpu",
+  "device_info": {
+    "requested": "auto",
+    "torch_cuda_available": true,
+    "torch_version": "2.11.0+cu128",
+    "cuda_device_name": "NVIDIA GeForce RTX 4070",
+    "cuda_free_gb": 6.536,
+    "cuda_total_gb": 11.994,
+    "cuda_utilization_pct": 75.0,
+    "min_free_gb": 8.0,
+    "max_utilization_pct": 10.0,
+    "speed_check": true,
+    "tiny_speed_check": null,
+    "reason": "CUDA free memory 6.54 GiB < threshold 8.00 GiB; using CPU"
+  },
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "torch_version": "2.11.0+cu128",
+  "torch_num_threads": 8,
+  "out_dir": "results\\phase2\\stretch",
+  "config": {
+    "name": "d4_word_stretch",
+    "seed": 20261226,
+    "data_seed": 20261226,
+    "model": {
+      "d_model": 64,
+      "n_heads": 4,
+      "d_ff": 128,
+      "dropout": 0.0,
+      "max_seq_len": 48,
+      "loop_enc_scale": 0.1
+    },
+    "training": {
+      "direct_epochs": 200,
+      "cot_epochs": 250,
+      "batch_size": 128,
+      "lr": 0.002,
+      "weight_decay": 0.01,
+      "warmup_frac": 0.05,
+      "min_lr_frac": 0.05,
+      "grad_clip": 1.0,
+      "log_every": 25
+    },
+    "cot": {
+      "cutoff_budgets": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "truncation_fraction": 0.5,
+      "budgets": [
+        8,
+        16
+      ]
+    },
+    "eval": {
+      "batch_size": 256,
+      "cot_batch_size": 256,
+      "sweep_conditions": [
+        "looped_r8",
+        "std_c_r8"
+      ],
+      "sweep_t": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "readout_conditions": [
+        "looped_adaptive",
+        "looped_adaptive_aux"
+      ]
+    },
+    "data": {
+      "train_size": 3000,
+      "iid_size": 1500,
+      "ood_mid_size": 1500,
+      "ood_long_size": 1500
+    },
+    "conditions": [
+      "looped_adaptive",
+      "looped_adaptive_aux",
+      "looped_r8",
+      "std_c_r8",
+      "cot_l2"
+    ],
+    "device": "auto"
+  }
+}

@@ -1,0 +1,2555 @@
+{
+  "run_id": "looped_r8_aux__s1",
+  "condition_id": "looped_r8_aux",
+  "seed_index": 1,
+  "seed": 20271241,
+  "target_kind": "direct",
+  "cond": {
+    "id": "looped_r8_aux",
+    "arch": "looped_aux",
+    "target": "direct",
+    "seed_offset": 8,
+    "n_layers": 8,
+    "hrt": null,
+    "param_match": null,
+    "aux": {
+      "mode": "fixed_R",
+      "lambda": 1.0
+    },
+    "training_mode": "aux_fixed",
+    "eval_mode": "fixed_t",
+    "loop_sweep": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "raw": {
+      "id": "looped_r8_aux",
+      "arch": "looped_aux",
+      "n_layers": 8,
+      "aux_lambda": 1.0,
+      "target": "direct",
+      "seed_offset": 8,
+      "loop_sweep": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "variant": "looped",
+    "spec_dict": {
+      "task": "pointer_chasing",
+      "variant": "looped",
+      "vocab_size": 50,
+      "max_seq_len": 48,
+      "d_model": 64,
+      "n_heads": 4,
+      "d_ff": 128,
+      "n_layers": 8,
+      "dropout": 0.0,
+      "loop_enc_scale": 0.1
+    },
+    "spec": {
+      "task": "pointer_chasing",
+      "variant": "looped",
+      "vocab_size": 50,
+      "max_seq_len": 48,
+      "d_model": 64,
+      "n_heads": 4,
+      "d_ff": 128,
+      "n_layers": 8,
+      "dropout": 0.0,
+      "loop_enc_scale": 0.1
+    },
+    "params": 40000,
+    "d_model": 64,
+    "d_ff": 128,
+    "headline_t": 8,
+    "headline_mode": "fixed_t"
+  },
+  "model_spec": {
+    "task": "pointer_chasing",
+    "variant": "looped",
+    "vocab_size": 50,
+    "max_seq_len": 48,
+    "d_model": 64,
+    "n_heads": 4,
+    "d_ff": 128,
+    "n_layers": 8,
+    "dropout": 0.0,
+    "loop_enc_scale": 0.1
+  },
+  "params": 40000,
+  "train_device": "cpu",
+  "eval_device": "cpu",
+  "checkpoint_loaded": false,
+  "train": {
+    "epochs": 40,
+    "batch_size": 128,
+    "steps": 3760,
+    "steps_per_epoch": 94,
+    "n_samples": 12000,
+    "seed": 20271241,
+    "device": "cpu",
+    "lr": 0.002,
+    "weight_decay": 0.01,
+    "warmup_frac": 0.05,
+    "min_lr_frac": 0.05,
+    "grad_clip": 1.0,
+    "hrt": null,
+    "adaptive": false,
+    "aux": {
+      "mode": "fixed_R",
+      "lambda": 1.0
+    },
+    "train_seconds": 147.06747850000102,
+    "final_loss": 1.3467212712511103,
+    "loss_history": [
+      {
+        "epoch": 1,
+        "mean_loss": 5.3401233033931,
+        "lr": 0.0010106382978723404,
+        "epoch_seconds": 3.740611199998966,
+        "mean_final_loss": 2.65679998093463,
+        "mean_aux_loss": 2.6833232920220556
+      },
+      {
+        "epoch": 2,
+        "mean_loss": 3.6108272887290793,
+        "lr": 0.002,
+        "epoch_seconds": 3.5545099999981176,
+        "mean_final_loss": 1.8053697322277313,
+        "mean_aux_loss": 1.8054575450876926
+      },
+      {
+        "epoch": 3,
+        "mean_loss": 3.4605408323572036,
+        "lr": 0.0019967552683563365,
+        "epoch_seconds": 3.71588200000042,
+        "mean_final_loss": 1.729691284768125,
+        "mean_aux_loss": 1.7308495564663664
+      },
+      {
+        "epoch": 4,
+        "mean_loss": 3.066362644763703,
+        "lr": 0.0019870432382325864,
+        "epoch_seconds": 4.026456499999767,
+        "mean_final_loss": 1.5228948073184236,
+        "mean_aux_loss": 1.543467842518015
+      },
+      {
+        "epoch": 5,
+        "mean_loss": 2.959066776519126,
+        "lr": 0.0019709302526423637,
+        "epoch_seconds": 3.809981599999446,
+        "mean_final_loss": 1.4638294653689607,
+        "mean_aux_loss": 1.4952373098819813
+      },
+      {
+        "epoch": 6,
+        "mean_loss": 2.851834241380083,
+        "lr": 0.0019485263796156027,
+        "epoch_seconds": 4.766817699997773,
+        "mean_final_loss": 1.4061356110775725,
+        "mean_aux_loss": 1.4456986328388781
+      },
+      {
+        "epoch": 7,
+        "mean_loss": 2.765888493111793,
+        "lr": 0.0019199846603223047,
+        "epoch_seconds": 5.213457500001823,
+        "mean_final_loss": 1.3604232453285379,
+        "mean_aux_loss": 1.4054652439787032
+      },
+      {
+        "epoch": 8,
+        "mean_loss": 2.69484957989226,
+        "lr": 0.0018855000636461645,
+        "epoch_seconds": 4.3188339000007545,
+        "mean_final_loss": 1.3230958390743175,
+        "mean_aux_loss": 1.3717537370133908
+      },
+      {
+        "epoch": 9,
+        "mean_loss": 2.616200272073137,
+        "lr": 0.0018453081543494021,
+        "epoch_seconds": 4.261110699997516,
+        "mean_final_loss": 1.278364229709544,
+        "mean_aux_loss": 1.337836037290857
+      },
+      {
+        "epoch": 10,
+        "mean_loss": 2.5329288650066295,
+        "lr": 0.001799683483926574,
+        "epoch_seconds": 3.8851557999987563,
+        "mean_final_loss": 1.2336760023806959,
+        "mean_aux_loss": 1.2992528613577499
+      },
+      {
+        "epoch": 11,
+        "mean_loss": 2.4486427865129836,
+        "lr": 0.001748937715139475,
+        "epoch_seconds": 3.41377250000005,
+        "mean_final_loss": 1.1873510315063152,
+        "mean_aux_loss": 1.2612917651521398
+      },
+      {
+        "epoch": 12,
+        "mean_loss": 2.35212497761909,
+        "lr": 0.0016934174930444542,
+        "epoch_seconds": 3.5978071999998065,
+        "mean_final_loss": 1.1340628038061427,
+        "mean_aux_loss": 1.2180621763493151
+      },
+      {
+        "epoch": 13,
+        "mean_loss": 2.2711788415908813,
+        "lr": 0.0016335020770551845,
+        "epoch_seconds": 3.8426695999987714,
+        "mean_final_loss": 1.0910495025046327,
+        "mean_aux_loss": 1.1801293416226164
+      },
+      {
+        "epoch": 14,
+        "mean_loss": 2.210447371006012,
+        "lr": 0.0015696007502163057,
+        "epoch_seconds": 3.973617200001172,
+        "mean_final_loss": 1.0569615554302296,
+        "mean_aux_loss": 1.1534858003575752
+      },
+      {
+        "epoch": 15,
+        "mean_loss": 2.15926434511834,
+        "lr": 0.00150215002338522,
+        "epoch_seconds": 3.49142810000194,
+        "mean_final_loss": 1.0288308611575594,
+        "mean_aux_loss": 1.130433477619861
+      },
+      {
+        "epoch": 16,
+        "mean_loss": 2.092198833506158,
+        "lr": 0.0014316106534203214,
+        "epoch_seconds": 3.9262502000019595,
+        "mean_final_loss": 0.9923765817855267,
+        "mean_aux_loss": 1.0998222536229072
+      },
+      {
+        "epoch": 17,
+        "mean_loss": 2.0348959641253694,
+        "lr": 0.0013584644957444494,
+        "epoch_seconds": 4.23309529999824,
+        "mean_final_loss": 0.9592786012811864,
+        "mean_aux_loss": 1.0756173786964822
+      },
+      {
+        "epoch": 18,
+        "mean_loss": 1.9877769706097055,
+        "lr": 0.0012832112127837594,
+        "epoch_seconds": 5.115486699996836,
+        "mean_final_loss": 0.9338880802722688,
+        "mean_aux_loss": 1.0538888801919652
+      },
+      {
+        "epoch": 19,
+        "mean_loss": 1.933003766739622,
+        "lr": 0.0012063648607666972,
+        "epoch_seconds": 3.363846199998079,
+        "mean_final_loss": 0.9042876229641286,
+        "mean_aux_loss": 1.0287161437754935
+      },
+      {
+        "epoch": 20,
+        "mean_loss": 1.885880209029989,
+        "lr": 0.0011284503781987159,
+        "epoch_seconds": 3.343224399999599,
+        "mean_final_loss": 0.8766448681658887,
+        "mean_aux_loss": 1.0092353326209047
+      },
+      {
+        "epoch": 21,
+        "mean_loss": 1.8331006942911352,
+        "lr": 0.0010500000000000002,
+        "epoch_seconds": 3.3855139999977837,
+        "mean_final_loss": 0.8474517039796139,
+        "mean_aux_loss": 0.9856489827024176
+      },
+      {
+        "epoch": 22,
+        "mean_loss": 1.8033911141943424,
+        "lr": 0.0009715496218012843,
+        "epoch_seconds": 3.397840699999506,
+        "mean_final_loss": 0.8313173233194554,
+        "mean_aux_loss": 0.9720737896067031
+      },
+      {
+        "epoch": 23,
+        "mean_loss": 1.7575858209995514,
+        "lr": 0.0008936351392333026,
+        "epoch_seconds": 3.3461213000009593,
+        "mean_final_loss": 0.8053718291698618,
+        "mean_aux_loss": 0.9522139911955976
+      },
+      {
+        "epoch": 24,
+        "mean_loss": 1.7085461527743238,
+        "lr": 0.0008167887872162408,
+        "epoch_seconds": 3.4145548999986204,
+        "mean_final_loss": 0.777419517014889,
+        "mean_aux_loss": 0.9311266268821473
+      },
+      {
+        "epoch": 25,
+        "mean_loss": 1.6723741445135563,
+        "lr": 0.0007415355042555507,
+        "epoch_seconds": 3.3562955999987025,
+        "mean_final_loss": 0.7568547319858632,
+        "mean_aux_loss": 0.915519414429969
+      },
+      {
+        "epoch": 26,
+        "mean_loss": 1.633591465493466,
+        "lr": 0.0006683893465796792,
+        "epoch_seconds": 3.3305116000010457,
+        "mean_final_loss": 0.7347367982915107,
+        "mean_aux_loss": 0.8988546633974035
+      },
+      {
+        "epoch": 27,
+        "mean_loss": 1.5991394722715337,
+        "lr": 0.0005978499766147802,
+        "epoch_seconds": 3.342011700002331,
+        "mean_final_loss": 0.7138676706780779,
+        "mean_aux_loss": 0.88527179969118
+      },
+      {
+        "epoch": 28,
+        "mean_loss": 1.5594464908254908,
+        "lr": 0.0005303992497836946,
+        "epoch_seconds": 3.3147366999983205,
+        "mean_final_loss": 0.6916056180253942,
+        "mean_aux_loss": 0.8678408804092002
+      },
+      {
+        "epoch": 29,
+        "mean_loss": 1.5373548396090244,
+        "lr": 0.00046649792294481553,
+        "epoch_seconds": 3.3026773999990837,
+        "mean_final_loss": 0.6780635911099454,
+        "mean_aux_loss": 0.859291246596803
+      },
+      {
+        "epoch": 30,
+        "mean_loss": 1.5056112484729036,
+        "lr": 0.00040658250695554623,
+        "epoch_seconds": 3.434371100000135,
+        "mean_final_loss": 0.6599740284554502,
+        "mean_aux_loss": 0.8456372193833614
+      },
+      {
+        "epoch": 31,
+        "mean_loss": 1.4802066468177957,
+        "lr": 0.00035106228486052495,
+        "epoch_seconds": 3.3961135999998078,
+        "mean_final_loss": 0.6442337308792357,
+        "mean_aux_loss": 0.8359729140362842
+      },
+      {
+        "epoch": 32,
+        "mean_loss": 1.4566570774037788,
+        "lr": 0.00030031651607342625,
+        "epoch_seconds": 3.337780699999712,
+        "mean_final_loss": 0.6301813946759447,
+        "mean_aux_loss": 0.8264756874835237
+      },
+      {
+        "epoch": 33,
+        "mean_loss": 1.4370536246198289,
+        "lr": 0.00025469184565059786,
+        "epoch_seconds": 3.4378405999996176,
+        "mean_final_loss": 0.6176683534967139,
+        "mean_aux_loss": 0.8193852768299428
+      },
+      {
+        "epoch": 34,
+        "mean_loss": 1.4147575687854848,
+        "lr": 0.0002144999363538355,
+        "epoch_seconds": 3.3156643000002077,
+        "mean_final_loss": 0.6034178391416022,
+        "mean_aux_loss": 0.8113397239370549
+      },
+      {
+        "epoch": 35,
+        "mean_loss": 1.397897185163295,
+        "lr": 0.00018001533967769537,
+        "epoch_seconds": 3.3676952999994683,
+        "mean_final_loss": 0.5925732480084642,
+        "mean_aux_loss": 0.8053239393741527
+      },
+      {
+        "epoch": 36,
+        "mean_loss": 1.3841355443000793,
+        "lr": 0.0001514736203843971,
+        "epoch_seconds": 3.412310499999876,
+        "mean_final_loss": 0.584061824260874,
+        "mean_aux_loss": 0.800073707357366
+      },
+      {
+        "epoch": 37,
+        "mean_loss": 1.3727465119767697,
+        "lr": 0.00012906974735763617,
+        "epoch_seconds": 3.378532599999744,
+        "mean_final_loss": 0.5772298707606944,
+        "mean_aux_loss": 0.7955166488251788
+      },
+      {
+        "epoch": 38,
+        "mean_loss": 1.360886038617885,
+        "lr": 0.0001129567617674138,
+        "epoch_seconds": 3.3351975999976275,
+        "mean_final_loss": 0.5691623335823099,
+        "mean_aux_loss": 0.791723701548069
+      },
+      {
+        "epoch": 39,
+        "mean_loss": 1.3563089028317878,
+        "lr": 0.00010324473164366365,
+        "epoch_seconds": 3.294319099997665,
+        "mean_final_loss": 0.5663507168597364,
+        "mean_aux_loss": 0.7899581891425113
+      },
+      {
+        "epoch": 40,
+        "mean_loss": 1.3467212712511103,
+        "lr": 0.0001,
+        "epoch_seconds": 3.5585160000009637,
+        "mean_final_loss": 0.5601037293672562,
+        "mean_aux_loss": 0.7866175434690841
+      }
+    ]
+  },
+  "sample_stats": {
+    "n_examples": 12000,
+    "n_samples": 12000,
+    "n_full": 12000,
+    "n_truncated": 0
+  },
+  "train_seconds": 147.06747850000102,
+  "eval_seconds": 2.4363014999980805,
+  "total_seconds": 149.5037799999991,
+  "checkpoint": "D:\\repos\\NovelAI\\looped-latent-poc\\results\\phase2\\official\\checkpoints\\looped_r8_aux__s1.pt",
+  "data_seed": 20261226,
+  "evaluation": {
+    "direct": {
+      "eval_mode": "fixed_t",
+      "headline_mode": "fixed_t",
+      "loop_sweep": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "headline_t": 8,
+      "splits": {
+        "iid": {
+          "n": 2000,
+          "by_t": {
+            "1": {
+              "t": 1,
+              "n": 2000,
+              "n_correct": 849,
+              "overall": 0.4245,
+              "by_k": {
+                "1": {
+                  "n": 250,
+                  "accuracy": 0.312,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.312
+                },
+                "2": {
+                  "n": 250,
+                  "accuracy": 0.336,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.316,
+                  "n_noncoincident": 171,
+                  "noncoincident_accuracy": 0.26900584795321636
+                },
+                "3": {
+                  "n": 250,
+                  "accuracy": 0.408,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.496,
+                  "n_noncoincident": 126,
+                  "noncoincident_accuracy": 0.3492063492063492
+                },
+                "4": {
+                  "n": 250,
+                  "accuracy": 0.48,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.432,
+                  "n_noncoincident": 142,
+                  "noncoincident_accuracy": 0.4154929577464789
+                },
+                "5": {
+                  "n": 250,
+                  "accuracy": 0.464,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.64,
+                  "n_noncoincident": 90,
+                  "noncoincident_accuracy": 0.4666666666666667
+                },
+                "6": {
+                  "n": 250,
+                  "accuracy": 0.468,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.304,
+                  "n_noncoincident": 174,
+                  "noncoincident_accuracy": 0.39080459770114945
+                },
+                "7": {
+                  "n": 250,
+                  "accuracy": 0.488,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.668,
+                  "n_noncoincident": 83,
+                  "noncoincident_accuracy": 0.5662650602409639
+                },
+                "8": {
+                  "n": 250,
+                  "accuracy": 0.44,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.296,
+                  "n_noncoincident": 176,
+                  "noncoincident_accuracy": 0.3693181818181818
+                }
+              },
+              "is_headline": false,
+              "cycle_shortcut": {
+                "t": 1,
+                "n_examples_t_lt_k": 1750,
+                "n_coincident_t_lt_k": 788,
+                "coincidence_rate_among_t_lt_k": 0.4502857142857143,
+                "coincidence_rate_overall": 0.394,
+                "n_noncoincident": 1212,
+                "noncoincident_accuracy": 0.3704620462046205,
+                "oracle_shortcut_accuracy": 0.519
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 1257984.0,
+                "mean_kv_cache_flops": 1158784.0,
+                "total_no_cache_flops": 2515968000.0,
+                "total_kv_cache_flops": 2317568000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "2": {
+              "t": 2,
+              "n": 2000,
+              "n_correct": 1135,
+              "overall": 0.5675,
+              "by_k": {
+                "1": {
+                  "n": 250,
+                  "accuracy": 0.508,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.508
+                },
+                "2": {
+                  "n": 250,
+                  "accuracy": 0.504,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.504
+                },
+                "3": {
+                  "n": 250,
+                  "accuracy": 0.496,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.38,
+                  "n_noncoincident": 155,
+                  "noncoincident_accuracy": 0.3548387096774194
+                },
+                "4": {
+                  "n": 250,
+                  "accuracy": 0.6,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.664,
+                  "n_noncoincident": 84,
+                  "noncoincident_accuracy": 0.4166666666666667
+                },
+                "5": {
+                  "n": 250,
+                  "accuracy": 0.6,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.544,
+                  "n_noncoincident": 114,
+                  "noncoincident_accuracy": 0.40350877192982454
+                },
+                "6": {
+                  "n": 250,
+                  "accuracy": 0.592,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.72,
+                  "n_noncoincident": 70,
+                  "noncoincident_accuracy": 0.38571428571428573
+                },
+                "7": {
+                  "n": 250,
+                  "accuracy": 0.644,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.404,
+                  "n_noncoincident": 149,
+                  "noncoincident_accuracy": 0.47651006711409394
+                },
+                "8": {
+                  "n": 250,
+                  "accuracy": 0.596,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.824,
+                  "n_noncoincident": 44,
+                  "noncoincident_accuracy": 0.45454545454545453
+                }
+              },
+              "is_headline": false,
+              "cycle_shortcut": {
+                "t": 2,
+                "n_examples_t_lt_k": 1500,
+                "n_coincident_t_lt_k": 884,
+                "coincidence_rate_among_t_lt_k": 0.5893333333333334,
+                "coincidence_rate_overall": 0.442,
+                "n_noncoincident": 1116,
+                "noncoincident_accuracy": 0.4543010752688172,
+                "oracle_shortcut_accuracy": 0.692
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 2410368.0,
+                "mean_kv_cache_flops": 2311168.0,
+                "total_no_cache_flops": 4820736000.0,
+                "total_kv_cache_flops": 4622336000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "3": {
+              "t": 3,
+              "n": 2000,
+              "n_correct": 1239,
+              "overall": 0.6195,
+              "by_k": {
+                "1": {
+                  "n": 250,
+                  "accuracy": 0.58,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.58
+                },
+                "2": {
+                  "n": 250,
+                  "accuracy": 0.552,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.552
+                },
+                "3": {
+                  "n": 250,
+                  "accuracy": 0.576,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.576
+                },
+                "4": {
+                  "n": 250,
+                  "accuracy": 0.676,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.472,
+                  "n_noncoincident": 132,
+                  "noncoincident_accuracy": 0.45454545454545453
+                },
+                "5": {
+                  "n": 250,
+                  "accuracy": 0.616,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.732,
+                  "n_noncoincident": 67,
+                  "noncoincident_accuracy": 0.3283582089552239
+                },
+                "6": {
+                  "n": 250,
+                  "accuracy": 0.632,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.612,
+                  "n_noncoincident": 97,
+                  "noncoincident_accuracy": 0.44329896907216493
+                },
+                "7": {
+                  "n": 250,
+                  "accuracy": 0.704,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.832,
+                  "n_noncoincident": 42,
+                  "noncoincident_accuracy": 0.5
+                },
+                "8": {
+                  "n": 250,
+                  "accuracy": 0.62,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.468,
+                  "n_noncoincident": 133,
+                  "noncoincident_accuracy": 0.38345864661654133
+                }
+              },
+              "is_headline": false,
+              "cycle_shortcut": {
+                "t": 3,
+                "n_examples_t_lt_k": 1250,
+                "n_coincident_t_lt_k": 779,
+                "coincidence_rate_among_t_lt_k": 0.6232,
+                "coincidence_rate_overall": 0.3895,
+                "n_noncoincident": 1221,
+                "noncoincident_accuracy": 0.5110565110565111,
+                "oracle_shortcut_accuracy": 0.7645
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 3562752.0,
+                "mean_kv_cache_flops": 3463552.0,
+                "total_no_cache_flops": 7125504000.0,
+                "total_kv_cache_flops": 6927104000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "4": {
+              "t": 4,
+              "n": 2000,
+              "n_correct": 1255,
+              "overall": 0.6275,
+              "by_k": {
+                "1": {
+                  "n": 250,
+                  "accuracy": 0.604,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.604
+                },
+                "2": {
+                  "n": 250,
+                  "accuracy": 0.552,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.552
+                },
+                "3": {
+                  "n": 250,
+                  "accuracy": 0.592,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.592
+                },
+                "4": {
+                  "n": 250,
+                  "accuracy": 0.684,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.684
+                },
+                "5": {
+                  "n": 250,
+                  "accuracy": 0.644,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.452,
+                  "n_noncoincident": 137,
+                  "noncoincident_accuracy": 0.38686131386861317
+                },
+                "6": {
+                  "n": 250,
+                  "accuracy": 0.62,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.748,
+                  "n_noncoincident": 63,
+                  "noncoincident_accuracy": 0.31746031746031744
+                },
+                "7": {
+                  "n": 250,
+                  "accuracy": 0.684,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.6,
+                  "n_noncoincident": 100,
+                  "noncoincident_accuracy": 0.47
+                },
+                "8": {
+                  "n": 250,
+                  "accuracy": 0.64,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.852,
+                  "n_noncoincident": 37,
+                  "noncoincident_accuracy": 0.24324324324324326
+                }
+              },
+              "is_headline": false,
+              "cycle_shortcut": {
+                "t": 4,
+                "n_examples_t_lt_k": 1000,
+                "n_coincident_t_lt_k": 663,
+                "coincidence_rate_among_t_lt_k": 0.663,
+                "coincidence_rate_overall": 0.3315,
+                "n_noncoincident": 1337,
+                "noncoincident_accuracy": 0.5512341062079282,
+                "oracle_shortcut_accuracy": 0.8315
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 4715136.0,
+                "mean_kv_cache_flops": 4615936.0,
+                "total_no_cache_flops": 9430272000.0,
+                "total_kv_cache_flops": 9231872000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "5": {
+              "t": 5,
+              "n": 2000,
+              "n_correct": 1266,
+              "overall": 0.633,
+              "by_k": {
+                "1": {
+                  "n": 250,
+                  "accuracy": 0.576,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.576
+                },
+                "2": {
+                  "n": 250,
+                  "accuracy": 0.544,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.544
+                },
+                "3": {
+                  "n": 250,
+                  "accuracy": 0.616,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.616
+                },
+                "4": {
+                  "n": 250,
+                  "accuracy": 0.676,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.676
+                },
+                "5": {
+                  "n": 250,
+                  "accuracy": 0.656,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.656
+                },
+                "6": {
+                  "n": 250,
+                  "accuracy": 0.628,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.48,
+                  "n_noncoincident": 130,
+                  "noncoincident_accuracy": 0.34615384615384615
+                },
+                "7": {
+                  "n": 250,
+                  "accuracy": 0.712,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.784,
+                  "n_noncoincident": 54,
+                  "noncoincident_accuracy": 0.4444444444444444
+                },
+                "8": {
+                  "n": 250,
+                  "accuracy": 0.656,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.588,
+                  "n_noncoincident": 103,
+                  "noncoincident_accuracy": 0.42718446601941745
+                }
+              },
+              "is_headline": false,
+              "cycle_shortcut": {
+                "t": 5,
+                "n_examples_t_lt_k": 750,
+                "n_coincident_t_lt_k": 463,
+                "coincidence_rate_among_t_lt_k": 0.6173333333333333,
+                "coincidence_rate_overall": 0.2315,
+                "n_noncoincident": 1537,
+                "noncoincident_accuracy": 0.5725439167208849,
+                "oracle_shortcut_accuracy": 0.8565
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 5867520.0,
+                "mean_kv_cache_flops": 5768320.0,
+                "total_no_cache_flops": 11735040000.0,
+                "total_kv_cache_flops": 11536640000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "6": {
+              "t": 6,
+              "n": 2000,
+              "n_correct": 1278,
+              "overall": 0.639,
+              "by_k": {
+                "1": {
+                  "n": 250,
+                  "accuracy": 0.572,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.572
+                },
+                "2": {
+                  "n": 250,
+                  "accuracy": 0.556,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.556
+                },
+                "3": {
+                  "n": 250,
+                  "accuracy": 0.632,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.632
+                },
+                "4": {
+                  "n": 250,
+                  "accuracy": 0.676,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.676
+                },
+                "5": {
+                  "n": 250,
+                  "accuracy": 0.652,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.652
+                },
+                "6": {
+                  "n": 250,
+                  "accuracy": 0.636,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.636
+                },
+                "7": {
+                  "n": 250,
+                  "accuracy": 0.704,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.456,
+                  "n_noncoincident": 136,
+                  "noncoincident_accuracy": 0.4852941176470588
+                },
+                "8": {
+                  "n": 250,
+                  "accuracy": 0.684,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.792,
+                  "n_noncoincident": 52,
+                  "noncoincident_accuracy": 0.3076923076923077
+                }
+              },
+              "is_headline": false,
+              "cycle_shortcut": {
+                "t": 6,
+                "n_examples_t_lt_k": 500,
+                "n_coincident_t_lt_k": 312,
+                "coincidence_rate_among_t_lt_k": 0.624,
+                "coincidence_rate_overall": 0.156,
+                "n_noncoincident": 1688,
+                "noncoincident_accuracy": 0.6001184834123223,
+                "oracle_shortcut_accuracy": 0.906
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 7019904.0,
+                "mean_kv_cache_flops": 6920704.0,
+                "total_no_cache_flops": 14039808000.0,
+                "total_kv_cache_flops": 13841408000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "7": {
+              "t": 7,
+              "n": 2000,
+              "n_correct": 1276,
+              "overall": 0.638,
+              "by_k": {
+                "1": {
+                  "n": 250,
+                  "accuracy": 0.584,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.584
+                },
+                "2": {
+                  "n": 250,
+                  "accuracy": 0.568,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.568
+                },
+                "3": {
+                  "n": 250,
+                  "accuracy": 0.616,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.616
+                },
+                "4": {
+                  "n": 250,
+                  "accuracy": 0.672,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.672
+                },
+                "5": {
+                  "n": 250,
+                  "accuracy": 0.656,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.656
+                },
+                "6": {
+                  "n": 250,
+                  "accuracy": 0.644,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.644
+                },
+                "7": {
+                  "n": 250,
+                  "accuracy": 0.692,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.692
+                },
+                "8": {
+                  "n": 250,
+                  "accuracy": 0.672,
+                  "n_t_lt_k": 250,
+                  "coincidence_rate": 0.468,
+                  "n_noncoincident": 133,
+                  "noncoincident_accuracy": 0.43609022556390975
+                }
+              },
+              "is_headline": false,
+              "cycle_shortcut": {
+                "t": 7,
+                "n_examples_t_lt_k": 250,
+                "n_coincident_t_lt_k": 117,
+                "coincidence_rate_among_t_lt_k": 0.468,
+                "coincidence_rate_overall": 0.0585,
+                "n_noncoincident": 1883,
+                "noncoincident_accuracy": 0.6192246415294742,
+                "oracle_shortcut_accuracy": 0.9335
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 8172288.0,
+                "mean_kv_cache_flops": 8073088.0,
+                "total_no_cache_flops": 16344576000.0,
+                "total_kv_cache_flops": 16146176000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "8": {
+              "t": 8,
+              "n": 2000,
+              "n_correct": 1272,
+              "overall": 0.636,
+              "by_k": {
+                "1": {
+                  "n": 250,
+                  "accuracy": 0.58,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.58
+                },
+                "2": {
+                  "n": 250,
+                  "accuracy": 0.572,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.572
+                },
+                "3": {
+                  "n": 250,
+                  "accuracy": 0.612,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.612
+                },
+                "4": {
+                  "n": 250,
+                  "accuracy": 0.672,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.672
+                },
+                "5": {
+                  "n": 250,
+                  "accuracy": 0.652,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.652
+                },
+                "6": {
+                  "n": 250,
+                  "accuracy": 0.644,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.644
+                },
+                "7": {
+                  "n": 250,
+                  "accuracy": 0.684,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.684
+                },
+                "8": {
+                  "n": 250,
+                  "accuracy": 0.672,
+                  "n_t_lt_k": 0,
+                  "coincidence_rate": 0.0,
+                  "n_noncoincident": 250,
+                  "noncoincident_accuracy": 0.672
+                }
+              },
+              "is_headline": true,
+              "cycle_shortcut": {
+                "t": 8,
+                "n_examples_t_lt_k": 0,
+                "n_coincident_t_lt_k": 0,
+                "coincidence_rate_among_t_lt_k": 0.0,
+                "coincidence_rate_overall": 0.0,
+                "n_noncoincident": 2000,
+                "noncoincident_accuracy": 0.636,
+                "oracle_shortcut_accuracy": 1.0
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 9324672.0,
+                "mean_kv_cache_flops": 9225472.0,
+                "total_no_cache_flops": 18649344000.0,
+                "total_kv_cache_flops": 18450944000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            }
+          },
+          "headline": {
+            "t": 8,
+            "n": 2000,
+            "n_correct": 1272,
+            "overall": 0.636,
+            "by_k": {
+              "1": {
+                "n": 250,
+                "accuracy": 0.58,
+                "n_t_lt_k": 0,
+                "coincidence_rate": 0.0,
+                "n_noncoincident": 250,
+                "noncoincident_accuracy": 0.58
+              },
+              "2": {
+                "n": 250,
+                "accuracy": 0.572,
+                "n_t_lt_k": 0,
+                "coincidence_rate": 0.0,
+                "n_noncoincident": 250,
+                "noncoincident_accuracy": 0.572
+              },
+              "3": {
+                "n": 250,
+                "accuracy": 0.612,
+                "n_t_lt_k": 0,
+                "coincidence_rate": 0.0,
+                "n_noncoincident": 250,
+                "noncoincident_accuracy": 0.612
+              },
+              "4": {
+                "n": 250,
+                "accuracy": 0.672,
+                "n_t_lt_k": 0,
+                "coincidence_rate": 0.0,
+                "n_noncoincident": 250,
+                "noncoincident_accuracy": 0.672
+              },
+              "5": {
+                "n": 250,
+                "accuracy": 0.652,
+                "n_t_lt_k": 0,
+                "coincidence_rate": 0.0,
+                "n_noncoincident": 250,
+                "noncoincident_accuracy": 0.652
+              },
+              "6": {
+                "n": 250,
+                "accuracy": 0.644,
+                "n_t_lt_k": 0,
+                "coincidence_rate": 0.0,
+                "n_noncoincident": 250,
+                "noncoincident_accuracy": 0.644
+              },
+              "7": {
+                "n": 250,
+                "accuracy": 0.684,
+                "n_t_lt_k": 0,
+                "coincidence_rate": 0.0,
+                "n_noncoincident": 250,
+                "noncoincident_accuracy": 0.684
+              },
+              "8": {
+                "n": 250,
+                "accuracy": 0.672,
+                "n_t_lt_k": 0,
+                "coincidence_rate": 0.0,
+                "n_noncoincident": 250,
+                "noncoincident_accuracy": 0.672
+              }
+            },
+            "is_headline": true,
+            "cycle_shortcut": {
+              "t": 8,
+              "n_examples_t_lt_k": 0,
+              "n_coincident_t_lt_k": 0,
+              "coincidence_rate_among_t_lt_k": 0.0,
+              "coincidence_rate_overall": 0.0,
+              "n_noncoincident": 2000,
+              "noncoincident_accuracy": 0.636,
+              "oracle_shortcut_accuracy": 1.0
+            },
+            "cost": {
+              "cost_kind_no_cache": "no_kv_cache_actual",
+              "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+              "mean_no_cache_flops": 9324672.0,
+              "mean_kv_cache_flops": 9225472.0,
+              "total_no_cache_flops": 18649344000.0,
+              "total_kv_cache_flops": 18450944000.0
+            },
+            "cost_conventions": {
+              "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+              "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+              "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+              "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+              "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+            }
+          }
+        },
+        "ood_mid": {
+          "n": 2000,
+          "by_t": {
+            "1": {
+              "t": 1,
+              "n": 2000,
+              "n_correct": 836,
+              "overall": 0.418,
+              "by_k": {
+                "9": {
+                  "n": 500,
+                  "accuracy": 0.462,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.602,
+                  "n_noncoincident": 199,
+                  "noncoincident_accuracy": 0.4221105527638191
+                },
+                "10": {
+                  "n": 500,
+                  "accuracy": 0.41,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.424,
+                  "n_noncoincident": 288,
+                  "noncoincident_accuracy": 0.3888888888888889
+                },
+                "11": {
+                  "n": 500,
+                  "accuracy": 0.414,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.538,
+                  "n_noncoincident": 231,
+                  "noncoincident_accuracy": 0.3593073593073593
+                },
+                "12": {
+                  "n": 500,
+                  "accuracy": 0.386,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.298,
+                  "n_noncoincident": 351,
+                  "noncoincident_accuracy": 0.301994301994302
+                }
+              },
+              "is_headline": false,
+              "cycle_shortcut": {
+                "t": 1,
+                "n_examples_t_lt_k": 2000,
+                "n_coincident_t_lt_k": 931,
+                "coincidence_rate_among_t_lt_k": 0.4655,
+                "coincidence_rate_overall": 0.4655,
+                "n_noncoincident": 1069,
+                "noncoincident_accuracy": 0.3601496725912067,
+                "oracle_shortcut_accuracy": 0.4655
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 1748480.0,
+                "mean_kv_cache_flops": 1610880.0,
+                "total_no_cache_flops": 3496960000.0,
+                "total_kv_cache_flops": 3221760000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "2": {
+              "t": 2,
+              "n": 2000,
+              "n_correct": 1152,
+              "overall": 0.576,
+              "by_k": {
+                "9": {
+                  "n": 500,
+                  "accuracy": 0.632,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.404,
+                  "n_noncoincident": 298,
+                  "noncoincident_accuracy": 0.4395973154362416
+                },
+                "10": {
+                  "n": 500,
+                  "accuracy": 0.572,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.748,
+                  "n_noncoincident": 126,
+                  "noncoincident_accuracy": 0.4444444444444444
+                },
+                "11": {
+                  "n": 500,
+                  "accuracy": 0.54,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.536,
+                  "n_noncoincident": 232,
+                  "noncoincident_accuracy": 0.40086206896551724
+                },
+                "12": {
+                  "n": 500,
+                  "accuracy": 0.56,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.69,
+                  "n_noncoincident": 155,
+                  "noncoincident_accuracy": 0.36129032258064514
+                }
+              },
+              "is_headline": false,
+              "cycle_shortcut": {
+                "t": 2,
+                "n_examples_t_lt_k": 2000,
+                "n_coincident_t_lt_k": 1189,
+                "coincidence_rate_among_t_lt_k": 0.5945,
+                "coincidence_rate_overall": 0.5945,
+                "n_noncoincident": 811,
+                "noncoincident_accuracy": 0.41430332922318125,
+                "oracle_shortcut_accuracy": 0.5945
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 3352960.0,
+                "mean_kv_cache_flops": 3215360.0,
+                "total_no_cache_flops": 6705920000.0,
+                "total_kv_cache_flops": 6430720000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "3": {
+              "t": 3,
+              "n": 2000,
+              "n_correct": 1229,
+              "overall": 0.6145,
+              "by_k": {
+                "9": {
+                  "n": 500,
+                  "accuracy": 0.662,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.884,
+                  "n_noncoincident": 58,
+                  "noncoincident_accuracy": 0.41379310344827586
+                },
+                "10": {
+                  "n": 500,
+                  "accuracy": 0.604,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.456,
+                  "n_noncoincident": 272,
+                  "noncoincident_accuracy": 0.3382352941176471
+                },
+                "11": {
+                  "n": 500,
+                  "accuracy": 0.59,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.78,
+                  "n_noncoincident": 110,
+                  "noncoincident_accuracy": 0.3181818181818182
+                },
+                "12": {
+                  "n": 500,
+                  "accuracy": 0.602,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.582,
+                  "n_noncoincident": 209,
+                  "noncoincident_accuracy": 0.3875598086124402
+                }
+              },
+              "is_headline": false,
+              "cycle_shortcut": {
+                "t": 3,
+                "n_examples_t_lt_k": 2000,
+                "n_coincident_t_lt_k": 1351,
+                "coincidence_rate_among_t_lt_k": 0.6755,
+                "coincidence_rate_overall": 0.6755,
+                "n_noncoincident": 649,
+                "noncoincident_accuracy": 0.3574730354391371,
+                "oracle_shortcut_accuracy": 0.6755
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 4957440.0,
+                "mean_kv_cache_flops": 4819840.0,
+                "total_no_cache_flops": 9914880000.0,
+                "total_kv_cache_flops": 9639680000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "4": {
+              "t": 4,
+              "n": 2000,
+              "n_correct": 1256,
+              "overall": 0.628,
+              "by_k": {
+                "9": {
+                  "n": 500,
+                  "accuracy": 0.676,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.49,
+                  "n_noncoincident": 255,
+                  "noncoincident_accuracy": 0.44313725490196076
+                },
+                "10": {
+                  "n": 500,
+                  "accuracy": 0.63,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.914,
+                  "n_noncoincident": 43,
+                  "noncoincident_accuracy": 0.20930232558139536
+                },
+                "11": {
+                  "n": 500,
+                  "accuracy": 0.616,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.432,
+                  "n_noncoincident": 284,
+                  "noncoincident_accuracy": 0.38028169014084506
+                },
+                "12": {
+                  "n": 500,
+                  "accuracy": 0.59,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.814,
+                  "n_noncoincident": 93,
+                  "noncoincident_accuracy": 0.3118279569892473
+                }
+              },
+              "is_headline": false,
+              "cycle_shortcut": {
+                "t": 4,
+                "n_examples_t_lt_k": 2000,
+                "n_coincident_t_lt_k": 1325,
+                "coincidence_rate_among_t_lt_k": 0.6625,
+                "coincidence_rate_overall": 0.6625,
+                "n_noncoincident": 675,
+                "noncoincident_accuracy": 0.3837037037037037,
+                "oracle_shortcut_accuracy": 0.6625
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 6561920.0,
+                "mean_kv_cache_flops": 6424320.0,
+                "total_no_cache_flops": 13123840000.0,
+                "total_kv_cache_flops": 12848640000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "5": {
+              "t": 5,
+              "n": 2000,
+              "n_correct": 1275,
+              "overall": 0.6375,
+              "by_k": {
+                "9": {
+                  "n": 500,
+                  "accuracy": 0.674,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.828,
+                  "n_noncoincident": 86,
+                  "noncoincident_accuracy": 0.4069767441860465
+                },
+                "10": {
+                  "n": 500,
+                  "accuracy": 0.634,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.494,
+                  "n_noncoincident": 253,
+                  "noncoincident_accuracy": 0.37549407114624506
+                },
+                "11": {
+                  "n": 500,
+                  "accuracy": 0.63,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.93,
+                  "n_noncoincident": 35,
+                  "noncoincident_accuracy": 0.2571428571428571
+                },
+                "12": {
+                  "n": 500,
+                  "accuracy": 0.612,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.45,
+                  "n_noncoincident": 275,
+                  "noncoincident_accuracy": 0.34545454545454546
+                }
+              },
+              "is_headline": false,
+              "cycle_shortcut": {
+                "t": 5,
+                "n_examples_t_lt_k": 2000,
+                "n_coincident_t_lt_k": 1351,
+                "coincidence_rate_among_t_lt_k": 0.6755,
+                "coincidence_rate_overall": 0.6755,
+                "n_noncoincident": 649,
+                "noncoincident_accuracy": 0.3605546995377504,
+                "oracle_shortcut_accuracy": 0.6755
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 8166400.0,
+                "mean_kv_cache_flops": 8028800.0,
+                "total_no_cache_flops": 16332800000.0,
+                "total_kv_cache_flops": 16057600000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "6": {
+              "t": 6,
+              "n": 2000,
+              "n_correct": 1282,
+              "overall": 0.641,
+              "by_k": {
+                "9": {
+                  "n": 500,
+                  "accuracy": 0.688,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.626,
+                  "n_noncoincident": 187,
+                  "noncoincident_accuracy": 0.4919786096256685
+                },
+                "10": {
+                  "n": 500,
+                  "accuracy": 0.636,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.832,
+                  "n_noncoincident": 84,
+                  "noncoincident_accuracy": 0.34523809523809523
+                },
+                "11": {
+                  "n": 500,
+                  "accuracy": 0.638,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.452,
+                  "n_noncoincident": 274,
+                  "noncoincident_accuracy": 0.40875912408759124
+                },
+                "12": {
+                  "n": 500,
+                  "accuracy": 0.602,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.918,
+                  "n_noncoincident": 41,
+                  "noncoincident_accuracy": 0.21951219512195122
+                }
+              },
+              "is_headline": false,
+              "cycle_shortcut": {
+                "t": 6,
+                "n_examples_t_lt_k": 2000,
+                "n_coincident_t_lt_k": 1414,
+                "coincidence_rate_among_t_lt_k": 0.707,
+                "coincidence_rate_overall": 0.707,
+                "n_noncoincident": 586,
+                "noncoincident_accuracy": 0.4129692832764505,
+                "oracle_shortcut_accuracy": 0.707
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 9770880.0,
+                "mean_kv_cache_flops": 9633280.0,
+                "total_no_cache_flops": 19541760000.0,
+                "total_kv_cache_flops": 19266560000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "7": {
+              "t": 7,
+              "n": 2000,
+              "n_correct": 1284,
+              "overall": 0.642,
+              "by_k": {
+                "9": {
+                  "n": 500,
+                  "accuracy": 0.68,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.756,
+                  "n_noncoincident": 122,
+                  "noncoincident_accuracy": 0.32786885245901637
+                },
+                "10": {
+                  "n": 500,
+                  "accuracy": 0.64,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.612,
+                  "n_noncoincident": 194,
+                  "noncoincident_accuracy": 0.36082474226804123
+                },
+                "11": {
+                  "n": 500,
+                  "accuracy": 0.64,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.81,
+                  "n_noncoincident": 95,
+                  "noncoincident_accuracy": 0.2736842105263158
+                },
+                "12": {
+                  "n": 500,
+                  "accuracy": 0.608,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.474,
+                  "n_noncoincident": 263,
+                  "noncoincident_accuracy": 0.3231939163498099
+                }
+              },
+              "is_headline": false,
+              "cycle_shortcut": {
+                "t": 7,
+                "n_examples_t_lt_k": 2000,
+                "n_coincident_t_lt_k": 1326,
+                "coincidence_rate_among_t_lt_k": 0.663,
+                "coincidence_rate_overall": 0.663,
+                "n_noncoincident": 674,
+                "noncoincident_accuracy": 0.327893175074184,
+                "oracle_shortcut_accuracy": 0.663
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 11375360.0,
+                "mean_kv_cache_flops": 11237760.0,
+                "total_no_cache_flops": 22750720000.0,
+                "total_kv_cache_flops": 22475520000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "8": {
+              "t": 8,
+              "n": 2000,
+              "n_correct": 1282,
+              "overall": 0.641,
+              "by_k": {
+                "9": {
+                  "n": 500,
+                  "accuracy": 0.678,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.474,
+                  "n_noncoincident": 263,
+                  "noncoincident_accuracy": 0.4524714828897338
+                },
+                "10": {
+                  "n": 500,
+                  "accuracy": 0.634,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.77,
+                  "n_noncoincident": 115,
+                  "noncoincident_accuracy": 0.2956521739130435
+                },
+                "11": {
+                  "n": 500,
+                  "accuracy": 0.65,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.61,
+                  "n_noncoincident": 195,
+                  "noncoincident_accuracy": 0.49743589743589745
+                },
+                "12": {
+                  "n": 500,
+                  "accuracy": 0.602,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.818,
+                  "n_noncoincident": 91,
+                  "noncoincident_accuracy": 0.31868131868131866
+                }
+              },
+              "is_headline": true,
+              "cycle_shortcut": {
+                "t": 8,
+                "n_examples_t_lt_k": 2000,
+                "n_coincident_t_lt_k": 1336,
+                "coincidence_rate_among_t_lt_k": 0.668,
+                "coincidence_rate_overall": 0.668,
+                "n_noncoincident": 664,
+                "noncoincident_accuracy": 0.42018072289156627,
+                "oracle_shortcut_accuracy": 0.668
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 12979840.0,
+                "mean_kv_cache_flops": 12842240.0,
+                "total_no_cache_flops": 25959680000.0,
+                "total_kv_cache_flops": 25684480000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            }
+          },
+          "headline": {
+            "t": 8,
+            "n": 2000,
+            "n_correct": 1282,
+            "overall": 0.641,
+            "by_k": {
+              "9": {
+                "n": 500,
+                "accuracy": 0.678,
+                "n_t_lt_k": 500,
+                "coincidence_rate": 0.474,
+                "n_noncoincident": 263,
+                "noncoincident_accuracy": 0.4524714828897338
+              },
+              "10": {
+                "n": 500,
+                "accuracy": 0.634,
+                "n_t_lt_k": 500,
+                "coincidence_rate": 0.77,
+                "n_noncoincident": 115,
+                "noncoincident_accuracy": 0.2956521739130435
+              },
+              "11": {
+                "n": 500,
+                "accuracy": 0.65,
+                "n_t_lt_k": 500,
+                "coincidence_rate": 0.61,
+                "n_noncoincident": 195,
+                "noncoincident_accuracy": 0.49743589743589745
+              },
+              "12": {
+                "n": 500,
+                "accuracy": 0.602,
+                "n_t_lt_k": 500,
+                "coincidence_rate": 0.818,
+                "n_noncoincident": 91,
+                "noncoincident_accuracy": 0.31868131868131866
+              }
+            },
+            "is_headline": true,
+            "cycle_shortcut": {
+              "t": 8,
+              "n_examples_t_lt_k": 2000,
+              "n_coincident_t_lt_k": 1336,
+              "coincidence_rate_among_t_lt_k": 0.668,
+              "coincidence_rate_overall": 0.668,
+              "n_noncoincident": 664,
+              "noncoincident_accuracy": 0.42018072289156627,
+              "oracle_shortcut_accuracy": 0.668
+            },
+            "cost": {
+              "cost_kind_no_cache": "no_kv_cache_actual",
+              "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+              "mean_no_cache_flops": 12979840.0,
+              "mean_kv_cache_flops": 12842240.0,
+              "total_no_cache_flops": 25959680000.0,
+              "total_kv_cache_flops": 25684480000.0
+            },
+            "cost_conventions": {
+              "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+              "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+              "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+              "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+              "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+            }
+          }
+        },
+        "ood_long": {
+          "n": 2000,
+          "by_t": {
+            "1": {
+              "t": 1,
+              "n": 2000,
+              "n_correct": 715,
+              "overall": 0.3575,
+              "by_k": {
+                "13": {
+                  "n": 500,
+                  "accuracy": 0.382,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.738,
+                  "n_noncoincident": 131,
+                  "noncoincident_accuracy": 0.44274809160305345
+                },
+                "14": {
+                  "n": 500,
+                  "accuracy": 0.296,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.316,
+                  "n_noncoincident": 342,
+                  "noncoincident_accuracy": 0.22514619883040934
+                },
+                "15": {
+                  "n": 500,
+                  "accuracy": 0.356,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.568,
+                  "n_noncoincident": 216,
+                  "noncoincident_accuracy": 0.3287037037037037
+                },
+                "16": {
+                  "n": 500,
+                  "accuracy": 0.396,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.498,
+                  "n_noncoincident": 251,
+                  "noncoincident_accuracy": 0.3705179282868526
+                }
+              },
+              "is_headline": false,
+              "cycle_shortcut": {
+                "t": 1,
+                "n_examples_t_lt_k": 2000,
+                "n_coincident_t_lt_k": 1060,
+                "coincidence_rate_among_t_lt_k": 0.53,
+                "coincidence_rate_overall": 0.53,
+                "n_noncoincident": 940,
+                "noncoincident_accuracy": 0.3180851063829787,
+                "oracle_shortcut_accuracy": 0.53
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 2086400.0,
+                "mean_kv_cache_flops": 1923200.0,
+                "total_no_cache_flops": 4172800000.0,
+                "total_kv_cache_flops": 3846400000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "2": {
+              "t": 2,
+              "n": 2000,
+              "n_correct": 1182,
+              "overall": 0.591,
+              "by_k": {
+                "13": {
+                  "n": 500,
+                  "accuracy": 0.622,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.426,
+                  "n_noncoincident": 287,
+                  "noncoincident_accuracy": 0.4355400696864111
+                },
+                "14": {
+                  "n": 500,
+                  "accuracy": 0.542,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.91,
+                  "n_noncoincident": 45,
+                  "noncoincident_accuracy": 0.6
+                },
+                "15": {
+                  "n": 500,
+                  "accuracy": 0.592,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.436,
+                  "n_noncoincident": 282,
+                  "noncoincident_accuracy": 0.3829787234042553
+                },
+                "16": {
+                  "n": 500,
+                  "accuracy": 0.608,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.672,
+                  "n_noncoincident": 164,
+                  "noncoincident_accuracy": 0.42073170731707316
+                }
+              },
+              "is_headline": false,
+              "cycle_shortcut": {
+                "t": 2,
+                "n_examples_t_lt_k": 2000,
+                "n_coincident_t_lt_k": 1222,
+                "coincidence_rate_among_t_lt_k": 0.611,
+                "coincidence_rate_overall": 0.611,
+                "n_noncoincident": 778,
+                "noncoincident_accuracy": 0.42287917737789205,
+                "oracle_shortcut_accuracy": 0.611
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 4003200.0,
+                "mean_kv_cache_flops": 3840000.0,
+                "total_no_cache_flops": 8006400000.0,
+                "total_kv_cache_flops": 7680000000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "3": {
+              "t": 3,
+              "n": 2000,
+              "n_correct": 1246,
+              "overall": 0.623,
+              "by_k": {
+                "13": {
+                  "n": 500,
+                  "accuracy": 0.662,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.79,
+                  "n_noncoincident": 105,
+                  "noncoincident_accuracy": 0.45714285714285713
+                },
+                "14": {
+                  "n": 500,
+                  "accuracy": 0.564,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.428,
+                  "n_noncoincident": 286,
+                  "noncoincident_accuracy": 0.32167832167832167
+                },
+                "15": {
+                  "n": 500,
+                  "accuracy": 0.65,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.968,
+                  "n_noncoincident": 16,
+                  "noncoincident_accuracy": 0.375
+                },
+                "16": {
+                  "n": 500,
+                  "accuracy": 0.616,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.46,
+                  "n_noncoincident": 270,
+                  "noncoincident_accuracy": 0.36666666666666664
+                }
+              },
+              "is_headline": false,
+              "cycle_shortcut": {
+                "t": 3,
+                "n_examples_t_lt_k": 2000,
+                "n_coincident_t_lt_k": 1323,
+                "coincidence_rate_among_t_lt_k": 0.6615,
+                "coincidence_rate_overall": 0.6615,
+                "n_noncoincident": 677,
+                "noncoincident_accuracy": 0.361890694239291,
+                "oracle_shortcut_accuracy": 0.6615
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 5920000.0,
+                "mean_kv_cache_flops": 5756800.0,
+                "total_no_cache_flops": 11840000000.0,
+                "total_kv_cache_flops": 11513600000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "4": {
+              "t": 4,
+              "n": 2000,
+              "n_correct": 1273,
+              "overall": 0.6365,
+              "by_k": {
+                "13": {
+                  "n": 500,
+                  "accuracy": 0.678,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.612,
+                  "n_noncoincident": 194,
+                  "noncoincident_accuracy": 0.42783505154639173
+                },
+                "14": {
+                  "n": 500,
+                  "accuracy": 0.592,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.778,
+                  "n_noncoincident": 111,
+                  "noncoincident_accuracy": 0.3063063063063063
+                },
+                "15": {
+                  "n": 500,
+                  "accuracy": 0.644,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.492,
+                  "n_noncoincident": 254,
+                  "noncoincident_accuracy": 0.3779527559055118
+                },
+                "16": {
+                  "n": 500,
+                  "accuracy": 0.632,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.974,
+                  "n_noncoincident": 13,
+                  "noncoincident_accuracy": 0.23076923076923078
+                }
+              },
+              "is_headline": false,
+              "cycle_shortcut": {
+                "t": 4,
+                "n_examples_t_lt_k": 2000,
+                "n_coincident_t_lt_k": 1428,
+                "coincidence_rate_among_t_lt_k": 0.714,
+                "coincidence_rate_overall": 0.714,
+                "n_noncoincident": 572,
+                "noncoincident_accuracy": 0.3776223776223776,
+                "oracle_shortcut_accuracy": 0.714
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 7836800.0,
+                "mean_kv_cache_flops": 7673600.0,
+                "total_no_cache_flops": 15673600000.0,
+                "total_kv_cache_flops": 15347200000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "5": {
+              "t": 5,
+              "n": 2000,
+              "n_correct": 1280,
+              "overall": 0.64,
+              "by_k": {
+                "13": {
+                  "n": 500,
+                  "accuracy": 0.678,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.846,
+                  "n_noncoincident": 77,
+                  "noncoincident_accuracy": 0.4025974025974026
+                },
+                "14": {
+                  "n": 500,
+                  "accuracy": 0.602,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.582,
+                  "n_noncoincident": 209,
+                  "noncoincident_accuracy": 0.3875598086124402
+                },
+                "15": {
+                  "n": 500,
+                  "accuracy": 0.638,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.794,
+                  "n_noncoincident": 103,
+                  "noncoincident_accuracy": 0.2621359223300971
+                },
+                "16": {
+                  "n": 500,
+                  "accuracy": 0.642,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.478,
+                  "n_noncoincident": 261,
+                  "noncoincident_accuracy": 0.3831417624521073
+                }
+              },
+              "is_headline": false,
+              "cycle_shortcut": {
+                "t": 5,
+                "n_examples_t_lt_k": 2000,
+                "n_coincident_t_lt_k": 1350,
+                "coincidence_rate_among_t_lt_k": 0.675,
+                "coincidence_rate_overall": 0.675,
+                "n_noncoincident": 650,
+                "noncoincident_accuracy": 0.3676923076923077,
+                "oracle_shortcut_accuracy": 0.675
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 9753600.0,
+                "mean_kv_cache_flops": 9590400.0,
+                "total_no_cache_flops": 19507200000.0,
+                "total_kv_cache_flops": 19180800000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "6": {
+              "t": 6,
+              "n": 2000,
+              "n_correct": 1297,
+              "overall": 0.6485,
+              "by_k": {
+                "13": {
+                  "n": 500,
+                  "accuracy": 0.684,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.484,
+                  "n_noncoincident": 258,
+                  "noncoincident_accuracy": 0.4496124031007752
+                },
+                "14": {
+                  "n": 500,
+                  "accuracy": 0.61,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.832,
+                  "n_noncoincident": 84,
+                  "noncoincident_accuracy": 0.27380952380952384
+                },
+                "15": {
+                  "n": 500,
+                  "accuracy": 0.646,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.64,
+                  "n_noncoincident": 180,
+                  "noncoincident_accuracy": 0.42777777777777776
+                },
+                "16": {
+                  "n": 500,
+                  "accuracy": 0.654,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.77,
+                  "n_noncoincident": 115,
+                  "noncoincident_accuracy": 0.34782608695652173
+                }
+              },
+              "is_headline": false,
+              "cycle_shortcut": {
+                "t": 6,
+                "n_examples_t_lt_k": 2000,
+                "n_coincident_t_lt_k": 1363,
+                "coincidence_rate_among_t_lt_k": 0.6815,
+                "coincidence_rate_overall": 0.6815,
+                "n_noncoincident": 637,
+                "noncoincident_accuracy": 0.40188383045525905,
+                "oracle_shortcut_accuracy": 0.6815
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 11670400.0,
+                "mean_kv_cache_flops": 11507200.0,
+                "total_no_cache_flops": 23340800000.0,
+                "total_kv_cache_flops": 23014400000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "7": {
+              "t": 7,
+              "n": 2000,
+              "n_correct": 1295,
+              "overall": 0.6475,
+              "by_k": {
+                "13": {
+                  "n": 500,
+                  "accuracy": 0.682,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.92,
+                  "n_noncoincident": 40,
+                  "noncoincident_accuracy": 0.275
+                },
+                "14": {
+                  "n": 500,
+                  "accuracy": 0.616,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.442,
+                  "n_noncoincident": 279,
+                  "noncoincident_accuracy": 0.3835125448028674
+                },
+                "15": {
+                  "n": 500,
+                  "accuracy": 0.65,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.838,
+                  "n_noncoincident": 81,
+                  "noncoincident_accuracy": 0.24691358024691357
+                },
+                "16": {
+                  "n": 500,
+                  "accuracy": 0.642,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.648,
+                  "n_noncoincident": 176,
+                  "noncoincident_accuracy": 0.4090909090909091
+                }
+              },
+              "is_headline": false,
+              "cycle_shortcut": {
+                "t": 7,
+                "n_examples_t_lt_k": 2000,
+                "n_coincident_t_lt_k": 1424,
+                "coincidence_rate_among_t_lt_k": 0.712,
+                "coincidence_rate_overall": 0.712,
+                "n_noncoincident": 576,
+                "noncoincident_accuracy": 0.3645833333333333,
+                "oracle_shortcut_accuracy": 0.712
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 13587200.0,
+                "mean_kv_cache_flops": 13424000.0,
+                "total_no_cache_flops": 27174400000.0,
+                "total_kv_cache_flops": 26848000000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "8": {
+              "t": 8,
+              "n": 2000,
+              "n_correct": 1290,
+              "overall": 0.645,
+              "by_k": {
+                "13": {
+                  "n": 500,
+                  "accuracy": 0.67,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.508,
+                  "n_noncoincident": 246,
+                  "noncoincident_accuracy": 0.43902439024390244
+                },
+                "14": {
+                  "n": 500,
+                  "accuracy": 0.608,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.904,
+                  "n_noncoincident": 48,
+                  "noncoincident_accuracy": 0.2916666666666667
+                },
+                "15": {
+                  "n": 500,
+                  "accuracy": 0.654,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.494,
+                  "n_noncoincident": 253,
+                  "noncoincident_accuracy": 0.38735177865612647
+                },
+                "16": {
+                  "n": 500,
+                  "accuracy": 0.648,
+                  "n_t_lt_k": 500,
+                  "coincidence_rate": 0.81,
+                  "n_noncoincident": 95,
+                  "noncoincident_accuracy": 0.28421052631578947
+                }
+              },
+              "is_headline": true,
+              "cycle_shortcut": {
+                "t": 8,
+                "n_examples_t_lt_k": 2000,
+                "n_coincident_t_lt_k": 1358,
+                "coincidence_rate_among_t_lt_k": 0.679,
+                "coincidence_rate_overall": 0.679,
+                "n_noncoincident": 642,
+                "noncoincident_accuracy": 0.3847352024922118,
+                "oracle_shortcut_accuracy": 0.679
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 15504000.0,
+                "mean_kv_cache_flops": 15340800.0,
+                "total_no_cache_flops": 31008000000.0,
+                "total_kv_cache_flops": 30681600000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            }
+          },
+          "headline": {
+            "t": 8,
+            "n": 2000,
+            "n_correct": 1290,
+            "overall": 0.645,
+            "by_k": {
+              "13": {
+                "n": 500,
+                "accuracy": 0.67,
+                "n_t_lt_k": 500,
+                "coincidence_rate": 0.508,
+                "n_noncoincident": 246,
+                "noncoincident_accuracy": 0.43902439024390244
+              },
+              "14": {
+                "n": 500,
+                "accuracy": 0.608,
+                "n_t_lt_k": 500,
+                "coincidence_rate": 0.904,
+                "n_noncoincident": 48,
+                "noncoincident_accuracy": 0.2916666666666667
+              },
+              "15": {
+                "n": 500,
+                "accuracy": 0.654,
+                "n_t_lt_k": 500,
+                "coincidence_rate": 0.494,
+                "n_noncoincident": 253,
+                "noncoincident_accuracy": 0.38735177865612647
+              },
+              "16": {
+                "n": 500,
+                "accuracy": 0.648,
+                "n_t_lt_k": 500,
+                "coincidence_rate": 0.81,
+                "n_noncoincident": 95,
+                "noncoincident_accuracy": 0.28421052631578947
+              }
+            },
+            "is_headline": true,
+            "cycle_shortcut": {
+              "t": 8,
+              "n_examples_t_lt_k": 2000,
+              "n_coincident_t_lt_k": 1358,
+              "coincidence_rate_among_t_lt_k": 0.679,
+              "coincidence_rate_overall": 0.679,
+              "n_noncoincident": 642,
+              "noncoincident_accuracy": 0.3847352024922118,
+              "oracle_shortcut_accuracy": 0.679
+            },
+            "cost": {
+              "cost_kind_no_cache": "no_kv_cache_actual",
+              "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+              "mean_no_cache_flops": 15504000.0,
+              "mean_kv_cache_flops": 15340800.0,
+              "total_no_cache_flops": 31008000000.0,
+              "total_kv_cache_flops": 30681600000.0
+            },
+            "cost_conventions": {
+              "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+              "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+              "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+              "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+              "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+            }
+          }
+        }
+      }
+    }
+  }
+}

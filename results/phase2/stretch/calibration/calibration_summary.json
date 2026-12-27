@@ -1,0 +1,217 @@
+{
+  "note": "Calibration runs are exploratory single-seed (seed 20261226) diagnostics on the SAME training seed as the final run. The brief's initial schedule (30 direct / 20 CoT epochs) left every condition at chance; these runs established that the task/loss/eval code is learnable and motivated the calibrated final schedule (200 direct epochs / 250 CoT epochs; lr, wd, batch, warmup/cosine, clip unchanged). Not saved as full artifacts except s30; numbers below are recorded from their run logs.",
+  "initial_brief_schedule": {
+    "direct_epochs": 30,
+    "cot_epochs": 20,
+    "total_seconds": 51.37840249999863,
+    "artifacts": "calibration/s30/ (full run: data, checkpoints, condition JSON/NPZ, summary.*, run.log)",
+    "direct": {
+      "looped_adaptive": {
+        "final_train_loss": 2.0798158844312034,
+        "iid_overall": 0.11,
+        "iid_macro_by_L": 0.1423453021523179,
+        "ood_mid": 0.12666666666666668,
+        "ood_long": 0.12933333333333333,
+        "timings": {
+          "train_seconds": 6.98697170000014,
+          "eval_seconds": 0.39124789999914356,
+          "wall_seconds": 8.41769639999984
+        }
+      },
+      "looped_adaptive_aux": {
+        "final_train_loss": 3.010884036620458,
+        "iid_overall": 0.18933333333333333,
+        "iid_macro_by_L": 0.4903443191225165,
+        "ood_mid": 0.142,
+        "ood_long": 0.12266666666666666,
+        "timings": {
+          "train_seconds": 8.757424200000969,
+          "eval_seconds": 0.38736100000096485,
+          "wall_seconds": 9.155300000002171
+        }
+      },
+      "looped_r8": {
+        "final_train_loss": 2.07985250155131,
+        "iid_overall": 0.11,
+        "iid_macro_by_L": 0.1423453021523179,
+        "ood_mid": 0.12666666666666668,
+        "ood_long": 0.12933333333333333,
+        "timings": {
+          "train_seconds": 10.679607500002021,
+          "eval_seconds": 1.2223469000018667,
+          "wall_seconds": 11.910698300001968
+        }
+      },
+      "std_c_r8": {
+        "final_train_loss": 2.079810510079066,
+        "iid_overall": 0.11,
+        "iid_macro_by_L": 0.1423453021523179,
+        "ood_mid": 0.12666666666666668,
+        "ood_long": 0.12933333333333333,
+        "timings": {
+          "train_seconds": 12.980707799997617,
+          "eval_seconds": 1.22780849999981,
+          "wall_seconds": 14.225342499998078
+        }
+      }
+    },
+    "cot_l2": {
+      "final_train_loss": 1.694609757926729,
+      "timings": {
+        "train_seconds": 5.353778900000179,
+        "eval_seconds": 2.0557644000000437,
+        "wall_seconds": 7.423525099999097
+      },
+      "by_T_split_final_accuracy": {
+        "8": {
+          "iid": 0.11,
+          "ood_mid": 0.12666666666666668,
+          "ood_long": 0.11733333333333333
+        },
+        "16": {
+          "iid": 0.11,
+          "ood_mid": 0.11733333333333333,
+          "ood_long": 0.11733333333333333
+        }
+      },
+      "by_T_split_trace_prefix_exact": {
+        "8": {
+          "iid": 0.006,
+          "ood_mid": 0.0,
+          "ood_long": 0.0
+        },
+        "16": {
+          "iid": 0.006,
+          "ood_mid": 0.0,
+          "ood_long": 0.0
+        }
+      }
+    },
+    "reading": "All direct conditions converge to ~ln(8)=2.0794 CE (uniform over ELEM outputs; looped_r8 collapses to a constant class). looped_adaptive_aux shows only early partial structure (IID 18.9%, macro-by-L 49.0%, aux CE 1.15); cot_l2 learns the marker/trace-length format (marker 100% IID, mean trace len 2.78) but trace step accuracy is ~chance (11.8% IID)."
+  },
+  "overfit_diagnostic": {
+    "description": "looped_adaptive (d=64, 4 heads, ff=128), 128-word mixed train subset (L counts 4/8/16/100 for L=1..4), batch 64, 300 epochs (600 steps), seed 20261226, direct loss only. Diagnostic only; artifacts not saved.",
+    "train_loss_trace": {
+      "epoch_1": 2.6028,
+      "epoch_30": 2.0607,
+      "epoch_60": 2.0191,
+      "epoch_90": 1.6334,
+      "epoch_120": 1.0981,
+      "epoch_150": 0.5407,
+      "epoch_180": 0.2963,
+      "epoch_210": 0.0791,
+      "epoch_240": 0.0401,
+      "epoch_300": 0.022
+    },
+    "adaptive_train_accuracy": 1.0,
+    "fixed_t_train_accuracy": {
+      "t1": 0.1875,
+      "t2": 0.4766,
+      "t3": 0.7344,
+      "t4": 0.9453,
+      "t8": 0.6094
+    },
+    "reading": "Model/loss/eval code can fit the task; adaptive loop count t=L works (fixed t=L is high at t=4, t=8 degrades as untrained extra loops are applied). The 30-epoch full run was severely under-trained, not broken."
+  },
+  "calibration_runs": {
+    "looped_adaptive_aux_200ep": {
+      "epochs": 200,
+      "batch_size": 128,
+      "train_seconds": 60.2,
+      "train_loss_trace": {
+        "ep1_total": 5.0664,
+        "ep20_total": 3.338,
+        "ep20_final": 2.0063,
+        "ep20_aux": 1.3317,
+        "ep40_total": 2.2372,
+        "ep40_final": 1.4032,
+        "ep40_aux": 0.834,
+        "ep60_total": 0.1506,
+        "ep60_final": 0.1031,
+        "ep60_aux": 0.0475,
+        "ep80_total": 0.0005,
+        "ep200_total": 0.0001
+      },
+      "eval_adaptive": {
+        "iid": {
+          "overall": 1.0,
+          "macro_by_L": 1.0,
+          "by_L": {
+            "1": 1.0,
+            "2": 1.0,
+            "3": 1.0,
+            "4": 1.0
+          }
+        },
+        "ood_mid": {
+          "overall": 0.488,
+          "macro_by_L": 0.488,
+          "by_L": {
+            "5": 0.784,
+            "6": 0.192
+          }
+        },
+        "ood_long": {
+          "overall": 0.1167,
+          "macro_by_L": 0.1167,
+          "by_L": {
+            "7": 0.117,
+            "8": 0.116
+          }
+        }
+      },
+      "eval_matches_final_run": "Yes, metric-for-metric identical to the top-level final run's looped_adaptive_aux (same seed/config; confirms CPU determinism)."
+    },
+    "looped_adaptive_150ep": {
+      "epochs": 150,
+      "train_seconds": 36.9,
+      "final_train_loss": 2.0747,
+      "eval_adaptive": {
+        "iid": 0.098,
+        "ood_mid": 0.1213,
+        "ood_long": 0.124
+      },
+      "reading": "Still at chance through 150 epochs; in the 200-epoch final run it breaks through between epochs 150 and 175 (final loss 1.3915)."
+    },
+    "cot_l2_100ep": {
+      "epochs": 100,
+      "train_seconds": 26.8,
+      "final_train_loss": 0.8739,
+      "eval": {
+        "T8_iid": {
+          "final": 0.209,
+          "mean_trace_len": 2.78,
+          "marker": 1.0,
+          "prefix": 0.098,
+          "full": 0.098,
+          "step": 0.5014
+        },
+        "T8_ood_mid": {
+          "final": 0.123,
+          "mean_trace_len": 1.89,
+          "prefix": 0.066,
+          "step": 0.1574
+        },
+        "T8_ood_long": {
+          "final": 0.136,
+          "mean_trace_len": 0.79,
+          "prefix": 0.514,
+          "step": 0.1266
+        }
+      },
+      "reading": "Mid-training; extended to 250 epochs in the final run."
+    }
+  },
+  "chosen_final_schedule": {
+    "direct_epochs": 200,
+    "cot_epochs": 250,
+    "batch_size": 128,
+    "lr": 0.002,
+    "weight_decay": 0.01,
+    "warmup_frac": 0.05,
+    "min_lr_frac": 0.05,
+    "grad_clip": 1.0,
+    "seed": 20261226,
+    "rationale": "Aux converged by ~80-100 epochs in calibration; 200 direct epochs gives all direct conditions 4800 steps and was still only ~6 min CPU total for all 5 conditions (inside the 10-12 min box). CoT needs more steps than 100 to fit; 250 epochs gives 9000 steps. Single fixed schedule for all conditions; no per-condition tuning."
+  }
+}

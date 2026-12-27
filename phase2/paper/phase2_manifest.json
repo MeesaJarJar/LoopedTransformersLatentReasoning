@@ -1,0 +1,75 @@
+{
+  "version": "phase3-paper-manifest-v2",
+  "description": "Final Phase 3 paper manifest for the interactive atlas: Phase 2 finalized theory, literature, empirical results, diagnostics, replication, stretch and lab notebook plus the Phase 3 theory addendum, real-cost lab, causal monitoring, implicit-depth pilot, official 3-seed clean-split + learned-halting results and Phase 3 continuation lab notebook. All planned Phase 3 workstreams are integrated.",
+  "theory": {
+    "proofs_json": "../theory/proofs.json"
+  },
+  "literature": {
+    "references_json": "../literature/references.json"
+  },
+  "results": {
+    "summary_json": "../../results/phase2/official/summary.json",
+    "summary_md": "../../results/phase2/official/summary.md"
+  },
+  "diagnostics": {
+    "dir": "../../results/phase2/official/diagnostics",
+    "targets": [
+      "looped_r8",
+      "looped_adaptive",
+      "looped_r8_aux",
+      "looped_adaptive_aux",
+      "hrt"
+    ]
+  },
+  "replication": {
+    "summary_json": "../../results/phase2/replication/replication_summary.json",
+    "kv_sensitivity_json": "../../results/phase2/replication/kv_sensitivity.json",
+    "summary_md": "../../results/phase2/replication/replication_summary.md",
+    "kv_sensitivity_md": "../../results/phase2/replication/kv_sensitivity.md"
+  },
+  "stretch": {
+    "summary_json": "../../results/phase2/stretch/summary.json",
+    "summary_md": "../../results/phase2/stretch/summary.md",
+    "split_meta_json": "../../results/phase2/stretch/data/split_meta.json",
+    "calibration_json": "../../results/phase2/stretch/calibration/calibration_summary.json",
+    "notes_md": "../../phase2/STRETCH_NOTES.md"
+  },
+  "lab_notebook": {
+    "markdown": "../LAB_NOTEBOOK.md"
+  },
+  "phase3": {
+    "theory": {
+      "proofs_json": "../../phase3/theory/proofs_phase3.json",
+      "description": "7-item Phase 3 theory addendum; renders as a separate proof-card group under §7.1."
+    },
+    "cost": {
+      "latency_summary_json": "../../results/phase3/cost/latency_summary.json",
+      "verification_json": "../../results/phase3/cost/verification.json",
+      "summary_md": "../../results/phase3/cost/latency_summary.md"
+    },
+    "monitoring": {
+      "summary_json": "../../results/phase3/monitoring/monitoring_summary.json",
+      "pairs_csv": "../../results/phase3/monitoring/exp1_patching_pairs_s0.csv",
+      "summary_md": "../../results/phase3/monitoring/monitoring_summary.md"
+    },
+    "implicit": {
+      "summary_json": "../../results/phase3/implicit/summary.json",
+      "metrics_csv": "../../results/phase3/implicit/metrics.csv",
+      "by_k_csv": "../../results/phase3/implicit/by_k.csv",
+      "halt_timing_csv": "../../results/phase3/implicit/halt_timing.csv",
+      "notes_md": "../../phase3/IMPLICIT_NOTES.md"
+    },
+    "lab_notebook": {
+      "markdown": "../../phase3/LAB_NOTEBOOK_PHASE3.md"
+    },
+    "official": {
+      "status": "integrated",
+      "summary_json": "../../results/phase3/official/summary.json",
+      "summary_md": "../../results/phase3/official/summary.md",
+      "clean_split_meta_json": "../../results/phase3/official/data/split_meta.json",
+      "config_json": "../../phase3/configs/official.json",
+      "pilot_summary_json": "../../results/phase3/pilot/summary.json",
+      "description": "Official 3-seed clean-split + learned-halting run (7 conditions × 3 seeds; phase3-summary-v1; audited 0 issues). Loaded in the final Phase 3 atlas; the single-seed 6k pilot is retained only as a clearly labelled non-official provenance note."
+    }
+  }
+}

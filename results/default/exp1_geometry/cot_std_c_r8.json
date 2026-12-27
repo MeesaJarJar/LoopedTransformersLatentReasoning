@@ -1,0 +1,119 @@
+{
+  "experiment": "exp1_geometry",
+  "condition": "cot_std_c_r8",
+  "kind": "cot",
+  "mode": "cot",
+  "model_spec": {
+    "task": "geometry",
+    "variant": "standard",
+    "vocab_size": 131,
+    "max_seq_len": 24,
+    "d_model": 64,
+    "n_heads": 4,
+    "d_ff": 128,
+    "n_layers": 8,
+    "dropout": 0.0
+  },
+  "params": 286208,
+  "num_blocks": 8,
+  "loops": null,
+  "train_seed": 20261726,
+  "device": "cuda",
+  "train_seconds": 60.69299529999989,
+  "eval_seconds": 1.809675700000298,
+  "hist": {
+    "epochs": 10,
+    "batch_size": 128,
+    "steps": 1570,
+    "n_samples": 20000,
+    "seed": 20261726,
+    "device": "cuda",
+    "train_seconds": 60.69299529999989,
+    "final_loss": 0.001585635548653259,
+    "loss_history": [
+      {
+        "epoch": 1,
+        "mean_loss": 2.365422010421753,
+        "lr": 0.0019868868136432376,
+        "epoch_seconds": 5.841934199999741
+      },
+      {
+        "epoch": 2,
+        "mean_loss": 1.0639005648862025,
+        "lr": 0.0018850988686264741,
+        "epoch_seconds": 7.191170300000522
+      },
+      {
+        "epoch": 3,
+        "mean_loss": 0.4584315240762796,
+        "lr": 0.001692875093937759,
+        "epoch_seconds": 6.1614112999996
+      },
+      {
+        "epoch": 4,
+        "mean_loss": 0.18037877359967322,
+        "lr": 0.00143103208650919,
+        "epoch_seconds": 7.789537700000437
+      },
+      {
+        "epoch": 5,
+        "mean_loss": 0.04416012707623137,
+        "lr": 0.0011279257578504422,
+        "epoch_seconds": 8.766033199999583
+      },
+      {
+        "epoch": 6,
+        "mean_loss": 0.010249036647509903,
+        "lr": 0.0008163805714363103,
+        "epoch_seconds": 6.616600399998788
+      },
+      {
+        "epoch": 7,
+        "mean_loss": 0.005537662319957641,
+        "lr": 0.0005301348646926449,
+        "epoch_seconds": 6.751887099999294
+      },
+      {
+        "epoch": 8,
+        "mean_loss": 0.0025055561604713844,
+        "lr": 0.0003001872043184696,
+        "epoch_seconds": 4.920034599999781
+      },
+      {
+        "epoch": 9,
+        "mean_loss": 0.001783420529756339,
+        "lr": 0.00015143944113447372,
+        "epoch_seconds": 1.5892463000000134
+      },
+      {
+        "epoch": 10,
+        "mean_loss": 0.001585635548653259,
+        "lr": 0.0001,
+        "epoch_seconds": 5.061105099999622
+      }
+    ]
+  },
+  "metrics": {
+    "iid": {
+      "n": 2000,
+      "exact_match": 0.998,
+      "cell_accuracy": 0.9988333333333334,
+      "mean_inference_flops": 70448896.0,
+      "mean_forward_calls": 7.0,
+      "trace_accuracy": 0.998,
+      "family_exact_match": {
+        "d4_only": 0.997,
+        "translation": 0.999
+      }
+    },
+    "ood": {
+      "n": 2000,
+      "exact_match": 0.007,
+      "cell_accuracy": 0.09,
+      "mean_inference_flops": 70448896.0,
+      "mean_forward_calls": 7.0,
+      "trace_accuracy": 0.0
+    }
+  },
+  "param_match": null
+}

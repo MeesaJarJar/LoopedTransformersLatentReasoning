@@ -1,0 +1,104 @@
+[device] requested=auto selected=cpu reason=CUDA free memory 6.54 GiB < threshold 8.00 GiB; using CPU cuda_available=True free_gb=6.536 util=75.0
+[env] python=2.11.0+cu128 threads=8 seed=20261226 data_seed=20261226 out=results\phase2\stretch
+[d4] closure_pairs=64 assoc_triples=512 noncommuting={'word_[1,4]': 7, 'word_[4,1]': 6}
+[data] sizes={'train': 3000, 'iid': 1500, 'ood_mid': 1500, 'ood_long': 1500} L_histograms={'train': {'1': 4, '2': 32, '3': 256, '4': 2708}, 'iid': {'1': 4, '2': 32, '3': 256, '4': 1208}, 'ood_mid': {'5': 750, '6': 750}, 'ood_long': {'7': 750, '8': 750}} overlap_counts={'train__iid': 0, 'train__ood_mid': 0, 'train__ood_long': 0, 'iid__ood_mid': 0, 'iid__ood_long': 0, 'ood_mid__ood_long': 0} unused_L1_L4=180 (0.1s)
+[data] split_design: Infeasible literal request: unique words of length 1 and 2 in the L<=4 universe number only 8 and 64 (8+64+512+4096=4680), so train with L uniform over {1,2,3,4} and 3000 unique words, plus disjoint IID test 1500 from L1..4, cannot both have many L=1/L=2 words. Feasible split used: all L=1..3 words partitioned 50/50 train/IID (train 4/32/256; IID 4/32/256); train filled to 3000 with 2708 L=4 words; IID test filled to 1500 with 1208 L=4 words; 180 L=4 words unused. OOD_MID (750 L=5 + 750 L=6) and OOD_LONG (750 L=7 + 750 L=8) are exactly balanced and disjoint.
+========================================================================================
+[condition] looped_adaptive: looped adaptive (t=L), direct loss only
+[model] spec={'task': 'd4_word', 'variant': 'looped', 'vocab_size': 13, 'max_seq_len': 48, 'd_model': 64, 'n_heads': 4, 'd_ff': 128, 'n_layers': 8, 'dropout': 0.0, 'loop_enc_scale': 0.1} params=35264
+[samples] {'n_examples': 3000, 'n_samples': 3000} epochs=200 (direct_epochs)
+[train] looped_adaptive epoch 1/200 loss=2.5316 lr=2.08e-04 0.2s
+[train] looped_adaptive epoch 25/200 loss=2.0837 lr=1.97e-03 0.2s
+[train] looped_adaptive epoch 50/200 loss=2.0836 lr=1.80e-03 0.2s
+[train] looped_adaptive epoch 75/200 loss=2.0801 lr=1.50e-03 0.2s
+[train] looped_adaptive epoch 100/200 loss=2.1122 lr=1.13e-03 0.2s
+[train] looped_adaptive epoch 125/200 loss=2.0789 lr=7.42e-04 0.2s
+[train] looped_adaptive epoch 150/200 loss=2.0712 lr=4.07e-04 0.2s
+[train] looped_adaptive epoch 175/200 loss=1.3971 lr=1.80e-04 0.2s
+[train] looped_adaptive epoch 200/200 loss=1.3915 lr=1.00e-04 0.2s
+[train-done] looped_adaptive final_loss=1.3915 train_seconds=46.4s ckpt=results\phase2\stretch\checkpoints\looped_adaptive__s0.pt
+[eval] looped_adaptive iid: acc=21.8% macro_by_L=21.9% by_L=L1:25.0%,L2:18.8%,L3:21.9%,L4:21.9%
+[eval] looped_adaptive ood_mid: acc=13.7% macro_by_L=13.7% by_L=L5:14.9%,L6:12.4%
+[eval] looped_adaptive ood_long: acc=12.7% macro_by_L=12.7% by_L=L7:12.3%,L8:13.1%
+[condition-done] looped_adaptive train=46.4s eval=0.4s wall=47.8s
+========================================================================================
+[condition] looped_adaptive_aux: looped adaptive (t=L) + aux readout at every loop t=1..L (lambda=1.0)
+[model] spec={'task': 'd4_word', 'variant': 'looped', 'vocab_size': 13, 'max_seq_len': 48, 'd_model': 64, 'n_heads': 4, 'd_ff': 128, 'n_layers': 8, 'dropout': 0.0, 'loop_enc_scale': 0.1} params=35264
+[samples] {'n_examples': 3000, 'n_samples': 3000} epochs=200 (direct_epochs)
+[train] looped_adaptive_aux epoch 1/200 loss=5.0664 lr=2.08e-04 final_ce=2.5297 aux_ce=2.5367 0.3s
+[train] looped_adaptive_aux epoch 25/200 loss=3.1949 lr=1.97e-03 final_ce=1.9780 aux_ce=1.2169 0.3s
+[train] looped_adaptive_aux epoch 50/200 loss=1.0407 lr=1.80e-03 final_ce=0.6699 aux_ce=0.3709 0.3s
+[train] looped_adaptive_aux epoch 75/200 loss=0.0006 lr=1.50e-03 final_ce=0.0002 aux_ce=0.0004 0.3s
+[train] looped_adaptive_aux epoch 100/200 loss=0.0003 lr=1.13e-03 final_ce=0.0001 aux_ce=0.0002 0.3s
+[train] looped_adaptive_aux epoch 125/200 loss=0.0002 lr=7.42e-04 final_ce=0.0001 aux_ce=0.0001 0.3s
+[train] looped_adaptive_aux epoch 150/200 loss=0.0001 lr=4.07e-04 final_ce=0.0000 aux_ce=0.0001 0.3s
+[train] looped_adaptive_aux epoch 175/200 loss=0.0001 lr=1.80e-04 final_ce=0.0000 aux_ce=0.0001 0.3s
+[train] looped_adaptive_aux epoch 200/200 loss=0.0001 lr=1.00e-04 final_ce=0.0000 aux_ce=0.0001 0.3s
+[train-done] looped_adaptive_aux final_loss=0.0001 train_seconds=58.6s ckpt=results\phase2\stretch\checkpoints\looped_adaptive_aux__s0.pt
+[eval] looped_adaptive_aux iid: acc=100.0% macro_by_L=100.0% by_L=L1:100.0%,L2:100.0%,L3:100.0%,L4:100.0%
+[eval] looped_adaptive_aux ood_mid: acc=48.8% macro_by_L=48.8% by_L=L5:78.4%,L6:19.2%
+[eval] looped_adaptive_aux ood_long: acc=11.7% macro_by_L=11.7% by_L=L7:11.7%,L8:11.6%
+[condition-done] looped_adaptive_aux train=58.6s eval=0.4s wall=59.0s
+========================================================================================
+[condition] looped_r8: looped fixed 8 loops, direct loss only
+[model] spec={'task': 'd4_word', 'variant': 'looped', 'vocab_size': 13, 'max_seq_len': 48, 'd_model': 64, 'n_heads': 4, 'd_ff': 128, 'n_layers': 8, 'dropout': 0.0, 'loop_enc_scale': 0.1} params=35264
+[samples] {'n_examples': 3000, 'n_samples': 3000} epochs=200 (direct_epochs)
+[train] looped_r8 epoch 1/200 loss=2.5186 lr=2.08e-04 0.4s
+[train] looped_r8 epoch 25/200 loss=2.0838 lr=1.97e-03 0.4s
+[train] looped_r8 epoch 50/200 loss=2.0843 lr=1.80e-03 0.4s
+[train] looped_r8 epoch 75/200 loss=2.0805 lr=1.50e-03 0.4s
+[train] looped_r8 epoch 100/200 loss=2.0800 lr=1.13e-03 0.4s
+[train] looped_r8 epoch 125/200 loss=2.0800 lr=7.42e-04 0.4s
+[train] looped_r8 epoch 150/200 loss=2.0792 lr=4.07e-04 0.4s
+[train] looped_r8 epoch 175/200 loss=2.0790 lr=1.80e-04 0.4s
+[train] looped_r8 epoch 200/200 loss=2.0788 lr=1.00e-04 0.4s
+[train-done] looped_r8 final_loss=2.0788 train_seconds=71.5s ckpt=results\phase2\stretch\checkpoints\looped_r8__s0.pt
+[eval] looped_r8 iid: acc=11.0% macro_by_L=14.2% by_L=L1:25.0%,L2:9.4%,L3:11.7%,L4:10.8%
+[eval] looped_r8 ood_mid: acc=12.7% macro_by_L=12.7% by_L=L5:12.7%,L6:12.7%
+[eval] looped_r8 ood_long: acc=12.9% macro_by_L=12.9% by_L=L7:13.2%,L8:12.7%
+[condition-done] looped_r8 train=71.5s eval=1.2s wall=72.8s
+========================================================================================
+[condition] std_c_r8: standard 8 untied blocks, direct loss only
+[model] spec={'task': 'd4_word', 'variant': 'standard', 'vocab_size': 13, 'max_seq_len': 48, 'd_model': 64, 'n_heads': 4, 'd_ff': 128, 'n_layers': 8, 'dropout': 0.0, 'loop_enc_scale': 0.1} params=269568
+[samples] {'n_examples': 3000, 'n_samples': 3000} epochs=200 (direct_epochs)
+[train] std_c_r8 epoch 1/200 loss=2.4719 lr=2.08e-04 0.4s
+[train] std_c_r8 epoch 25/200 loss=2.0838 lr=1.97e-03 0.4s
+[train] std_c_r8 epoch 50/200 loss=2.0837 lr=1.80e-03 0.4s
+[train] std_c_r8 epoch 75/200 loss=2.0800 lr=1.50e-03 0.4s
+[train] std_c_r8 epoch 100/200 loss=2.0796 lr=1.13e-03 0.4s
+[train] std_c_r8 epoch 125/200 loss=2.0789 lr=7.42e-04 0.5s
+[train] std_c_r8 epoch 150/200 loss=1.3910 lr=4.07e-04 0.4s
+[train] std_c_r8 epoch 175/200 loss=1.3864 lr=1.80e-04 0.4s
+[train] std_c_r8 epoch 200/200 loss=1.3849 lr=1.00e-04 0.4s
+[train-done] std_c_r8 final_loss=1.3849 train_seconds=86.8s ckpt=results\phase2\stretch\checkpoints\std_c_r8__s0.pt
+[eval] std_c_r8 iid: acc=21.2% macro_by_L=20.5% by_L=L1:25.0%,L2:12.5%,L3:23.8%,L4:20.9%
+[eval] std_c_r8 ood_mid: acc=16.5% macro_by_L=16.5% by_L=L5:18.1%,L6:14.8%
+[eval] std_c_r8 ood_long: acc=13.3% macro_by_L=13.3% by_L=L7:14.1%,L8:12.4%
+[condition-done] std_c_r8 train=86.8s eval=1.2s wall=88.0s
+========================================================================================
+[condition] cot_l2: standard 2 untied blocks trained on CoT target
+[model] spec={'task': 'd4_word', 'variant': 'standard', 'vocab_size': 13, 'max_seq_len': 48, 'd_model': 64, 'n_heads': 4, 'd_ff': 128, 'n_layers': 2, 'dropout': 0.0, 'loop_enc_scale': 0.1} params=68736
+[samples] {'n_examples': 3000, 'n_samples': 4515, 'n_full': 3000, 'n_truncated': 1515, 'truncation_fraction': 0.5, 'cutoff_budgets': [0, 1, 2, 4], 'cutoff_histogram': {'0': 538, '1': 548, '2': 429}} epochs=250 (cot_epochs)
+[train] cot_l2 epoch 1/250 loss=2.5174 lr=1.64e-04 0.3s
+[train] cot_l2 epoch 25/250 loss=1.7560 lr=1.99e-03 0.3s
+[train] cot_l2 epoch 50/250 loss=1.1556 lr=1.89e-03 0.3s
+[train] cot_l2 epoch 75/250 loss=0.2507 lr=1.69e-03 0.3s
+[train] cot_l2 epoch 100/250 loss=0.1843 lr=1.43e-03 0.3s
+[train] cot_l2 epoch 125/250 loss=0.1393 lr=1.13e-03 0.3s
+[train] cot_l2 epoch 150/250 loss=0.1095 lr=8.17e-04 0.3s
+[train] cot_l2 epoch 175/250 loss=0.0780 lr=5.30e-04 0.3s
+[train] cot_l2 epoch 200/250 loss=0.0492 lr=3.00e-04 0.3s
+[train] cot_l2 epoch 225/250 loss=0.0314 lr=1.51e-04 0.3s
+[train] cot_l2 epoch 250/250 loss=0.0227 lr=1.00e-04 0.3s
+[train-done] cot_l2 final_loss=0.0227 train_seconds=67.5s ckpt=results\phase2\stretch\checkpoints\cot_l2__s0.pt
+[eval] cot_l2 T=8 iid: final=86.6% trace_len=2.78 marker=100.0% forced=0.0% prefix=99.5% full=99.5% step=99.8%
+[eval] cot_l2 T=8 ood_mid: final=15.3% trace_len=1.50 marker=100.0% forced=0.0% prefix=10.9% full=0.0% step=24.7%
+[eval] cot_l2 T=8 ood_long: final=12.9% trace_len=0.45 marker=99.7% forced=0.3% prefix=70.2% full=0.0% step=11.3%
+[eval] cot_l2 T=8 by_L final: iid[L1:0.0%/75.0%,L2:40.6%/100.0%,L3:32.4%/99.6%,L4:99.6%/99.6%]; ood_mid[L5:16.3%/7.9%,L6:14.3%/13.9%]; ood_long[L7:12.9%/93.1%,L8:12.9%/47.3%]
+[eval] cot_l2 T=16 iid: final=86.6% trace_len=2.78 marker=100.0% forced=0.0% prefix=99.5% full=99.5% step=99.8%
+[eval] cot_l2 T=16 ood_mid: final=15.3% trace_len=1.50 marker=100.0% forced=0.0% prefix=10.9% full=0.0% step=24.7%
+[eval] cot_l2 T=16 ood_long: final=12.9% trace_len=0.45 marker=100.0% forced=0.0% prefix=70.2% full=0.0% step=11.2%
+[eval] cot_l2 T=16 by_L final: iid[L1:0.0%/75.0%,L2:40.6%/100.0%,L3:32.4%/99.6%,L4:99.6%/99.6%]; ood_mid[L5:16.3%/7.9%,L6:14.3%/13.9%]; ood_long[L7:12.9%/93.1%,L8:12.9%/47.3%]
+[condition-done] cot_l2 train=67.5s eval=0.7s wall=68.3s
+[timing] {"cot_l2": {"eval_seconds": 0.7319251999979315, "train_seconds": 67.54300810000132, "wall_seconds": 68.28950450000048}, "data_seconds": 0.10939060000237077, "looped_adaptive": {"eval_seconds": 0.41018090000216034, "train_seconds": 46.39263889999711, "wall_seconds": 47.836449799997354}, "looped_adaptive_aux": {"eval_seconds": 0.39305400000012014, "train_seconds": 58.64179899999726, "wall_seconds": 59.0443821000008}, "looped_r8": {"eval_seconds": 1.2295882000034908, "train_seconds": 71.54223949999869, "wall_seconds": 72.78134090000094}, "std_c_r8": {"eval_seconds": 1.2352731999999378, "train_seconds": 86.78655770000114, "wall_seconds": 88.03712369999994}, "summary_seconds": 0.02738350000072387, "total_seconds": 336.2691947000021}
+[done] total=336.3s out=results\phase2\stretch

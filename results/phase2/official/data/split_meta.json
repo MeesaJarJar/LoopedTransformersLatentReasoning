@@ -1,0 +1,176 @@
+{
+  "task": "iterated_finite_function_m6",
+  "base_seed": 20261226,
+  "rng_offsets": {
+    "iid": 101,
+    "ood_mid": 102,
+    "ood_long": 103,
+    "train": 104
+  },
+  "m": 6,
+  "n_tables": 46656,
+  "vocab_size": 50,
+  "max_seq_len": 48,
+  "train_k": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "eval_k_ranges": {
+    "iid": [
+      1,
+      8
+    ],
+    "ood_mid": [
+      9,
+      12
+    ],
+    "ood_long": [
+      13,
+      16
+    ]
+  },
+  "requested_sizes": {
+    "train": 12000,
+    "iid": 2000,
+    "ood_mid": 2000,
+    "ood_long": 2000
+  },
+  "sizes": {
+    "train": 12000,
+    "iid": 2000,
+    "ood_mid": 2000,
+    "ood_long": 2000
+  },
+  "k_histograms": {
+    "train": {
+      "1": 1433,
+      "2": 1493,
+      "3": 1489,
+      "4": 1518,
+      "5": 1594,
+      "6": 1435,
+      "7": 1506,
+      "8": 1532
+    },
+    "iid": {
+      "1": 250,
+      "2": 250,
+      "3": 250,
+      "4": 250,
+      "5": 250,
+      "6": 250,
+      "7": 250,
+      "8": 250
+    },
+    "ood_mid": {
+      "9": 500,
+      "10": 500,
+      "11": 500,
+      "12": 500
+    },
+    "ood_long": {
+      "13": 500,
+      "14": 500,
+      "15": 500,
+      "16": 500
+    }
+  },
+  "cycle_class_histograms": {
+    "train": {
+      "c1": 5532,
+      "c2": 3528,
+      "c3": 1903,
+      "c4": 784,
+      "c5": 237,
+      "c6": 16
+    },
+    "iid": {
+      "c1": 931,
+      "c2": 584,
+      "c3": 305,
+      "c4": 135,
+      "c5": 39,
+      "c6": 6
+    },
+    "ood_mid": {
+      "c1": 917,
+      "c2": 604,
+      "c3": 307,
+      "c4": 123,
+      "c5": 40,
+      "c6": 9
+    },
+    "ood_long": {
+      "c1": 949,
+      "c2": 589,
+      "c3": 293,
+      "c4": 125,
+      "c5": 41,
+      "c6": 3
+    }
+  },
+  "unique_tables": {
+    "train": 10612,
+    "iid": 1963,
+    "ood_mid": 1966,
+    "ood_long": 1964
+  },
+  "prompt_key": [
+    "table_id",
+    "start",
+    "k"
+  ],
+  "split_key_sha256": {
+    "iid": "489e78c2cd6f1327e176d7fdaa1f5027c96eb8c15076bccb339af4cfb7b33548",
+    "ood_mid": "fd7db5471e31b597bf6ebdf08ef6e275f4f0c1d32abb645394bbbcc6b0a7ca23",
+    "ood_long": "a8228e32a66fbc8443018481a4c4230d14401f67c6f7d44d3280f5c4097fa9bc",
+    "train": "a2044f494fe834b71f599f7a1a761297916f3601efd527b9a8f1d8be4b2366a5"
+  },
+  "overlap_counts": {
+    "train__iid": 0,
+    "train__ood_mid": 0,
+    "train__ood_long": 0,
+    "iid__ood_mid": 0,
+    "iid__ood_long": 0,
+    "ood_mid__ood_long": 0
+  },
+  "config_signature": {
+    "train_size": 12000,
+    "train_k": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "eval_sizes": {
+      "iid": 2000,
+      "ood_mid": 2000,
+      "ood_long": 2000
+    },
+    "eval_k_ranges": {
+      "iid": [
+        1,
+        8
+      ],
+      "ood_mid": [
+        9,
+        12
+      ],
+      "ood_long": [
+        13,
+        16
+      ]
+    },
+    "base_seed": 20261226
+  }
+}

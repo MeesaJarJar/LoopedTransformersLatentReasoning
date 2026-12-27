@@ -1,0 +1,223 @@
+<section class="paper-section" id="sec-6" data-toc-section>
+  <div class="section-head prose">
+    <div class="section-num">Section 6</div>
+    <h2>Phase 2: Theory, Experiments, Diagnostics, Replication, and Stretch</h2>
+    <p class="section-dek">{% if p2.evidence.results and p2.evidence.replication and p2.evidence.diagnostics %}The finalized proof atlas, the three-seed pointer-chasing results, seed-0 loop-state diagnostics with an interactive trajectory explorer, and the three-seed graph-colouring replication with cache-aware cost sensitivity are all integrated here. Section 6.5 records the erratum, and Section 6.6 adds a compact exploratory single-seed D4 word-reduction stretch ({{ 'supplied' if p2.evidence.stretch else 'not supplied' }}) that is kept visibly separate from the official findings. Theory is kept separate from empirical evidence, and every number is read from artifacts.{% elif theory.loaded and literature.loaded %}The finalized proof atlas and verified literature are integrated here. Empirical Phase 2 results, replication, diagnostics and the full lab notebook remain pending.{% elif theory.loaded %}The finalized proof atlas is integrated here; literature and empirical Phase 2 evidence remain pending.{% else %}The scaffold for the research extension. No theory atlas is loaded in this legacy build; empirical Phase 2 evidence remains pending.{% endif %}</p>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="prose">
+    <h3 id="sec-6-1"><span class="subsec-num">6.1</span>Theory and proof atlas {% if theory.loaded %}<span class="chip done">Integrated</span>{% else %}<span class="chip pending">Pending</span>{% endif %}</h3>
+
+    {% if theory.loaded %}
+    <p class="lede">Nineteen results give the mathematical foundation for the loops, tasks and measurements in this atlas. They separate three questions that are easy to blur: what is proved on paper for all parameters, what a finite checker has actually enumerated or sampled, and what remains an architecture-level target or an empirical hypothesis about trained Transformers.</p>
+
+    <section class="theory-summary" id="theory-summary" aria-labelledby="theory-summary-title">
+      <div class="theory-summary-head">
+        <div>
+          <div class="theory-summary-kicker">Proof atlas · post-audit revision · {{ paper_date }}</div>
+          <h4 id="theory-summary-title">{{ theory.count }} proof cards, six themes, {{ theory.checker_ids|length }} / {{ theory.checker_ids|length }} checker checks passed</h4>
+        </div>
+        <div class="theory-summary-chips">
+          <span class="chip theorem">{{ theory.kind_counts.get('theorem', 0) }} theorems</span>
+          <span class="chip checked">{{ theory.kind_counts.get('lemma', 0) }} lemmas</span>
+          <span class="chip empirical">{{ theory.kind_counts.get('proposition', 0) }} propositions</span>
+          <span class="chip toy">{{ theory.kind_counts.get('corollary', 0) }} corollaries</span>
+        </div>
+      </div>
+      <p class="theory-summary-lede">The theory package in <span class="mono">phase2/theory/proofs.json</span> is finalized: it passed an independent audit and was revised before finalization. <span class="mono">check_theory.py</span> reports <strong>{{ theory.checker_ids|length }} / {{ theory.checker_ids|length }} checks passed</strong> ({{ theory.checker_ids[0] }}–{{ theory.checker_ids[-1] }}, 0 failed, 0 skipped; about 2–3 s) on the post-audit revision dated 26 December 2026. The audit-driven corrections were boundary-and-scope revisions—finite-check coverage, entropy-normalisation edge cases, extended-grid geometry bounds, KV-cache caveats for forced markers, and step-embedding/contraction assumptions—not a change to the high-level results.</p>
+      <p class="theory-summary-lede"><strong>Proof-only is not machine-checked.</strong> Every universal statement is proved on paper under its assumptions. The checker verifies finite instances, exact integer/rational counts and numerical spot samples; it does not verify the universal quantifier. Each card therefore shows the exact verification text and a separate scope label, and no card receives a generic “verified” badge.</p>
+
+      <div class="theory-overview-grid" role="list" aria-label="Theory atlas at a glance">
+        <div class="theory-overview-item" role="listitem">
+          <span class="to-k">Proof cards</span>
+          <span class="to-v">{{ theory.count }}</span>
+          <span class="to-s">{{ theory.kind_counts.get('theorem', 0) }} theorems · {{ theory.kind_counts.get('lemma', 0) }} lemmas · {{ theory.kind_counts.get('proposition', 0) }} propositions · {{ theory.kind_counts.get('corollary', 0) }} corollaries, in {{ theory.groups|length }} themes</span>
+        </div>
+        <div class="theory-overview-item" role="listitem">
+          <span class="to-k">Checker result</span>
+          <span class="to-v">{{ theory.checker_ids|length }} / {{ theory.checker_ids|length }}</span>
+          <span class="to-s">{{ theory.checker_ids[0] }}–{{ theory.checker_ids[-1] }} passed · 0 failed · 0 skipped · post-audit revision</span>
+        </div>
+        <div class="theory-overview-item" role="listitem">
+          <span class="to-k">Proof-only general claims</span>
+          <span class="to-v">{{ theory.scope_counts.get('proof-only', 0) }}</span>
+          <span class="to-s">Universal statements remain on paper; the one labelled proof-only item also has a finite-instance check (C02).</span>
+        </div>
+        <div class="theory-overview-item" role="listitem">
+          <span class="to-k">Finite-check mix</span>
+          <span class="to-v">{{ theory.scope_counts.get('exhaustive', 0) }} exhaustive</span>
+          <span class="to-s">{{ theory.scope_counts.get('exact', 0) }} exact/arithmetic · {{ theory.scope_counts.get('abstract', 0) }} abstract simulation · {{ theory.scope_counts.get('numerical', 0) }} numerical spot-checks (not proofs)</span>
+        </div>
+      </div>
+
+      <details class="fold theory-coverage">
+        <summary>Checker coverage and proof-only boundary · summary of CHECK_RESULTS.md</summary>
+        <div class="fold-body">
+          <p><strong>Source:</strong> <span class="mono">phase2/theory/CHECK_RESULTS.md</span> and <span class="mono">THEORY.md</span> (post-audit revision, 2026-12-26). Command: <span class="mono">D:\python312\python.exe phase2\theory\check_theory.py</span>, runnable from any directory.</p>
+          <div class="theory-coverage-grid">
+            <div>
+              <h5>Exhaustive finite claims</h5>
+              <ul>
+                <li>All 27 maps on \(m=3\) and 256 maps on \(m=4\): tail/cycle decomposition, closed form, bounds, periodicity and global lcm period (C05); abstract lookup simulation over all starts and \(t=0,\dots,8\) (C07). 600 random maps on \(m=5,6,7\) supplement C05 but are not exhaustive.</li>
+                <li>All 5,910 permutations on \(m=3,\dots,7\): pure cycles, cycle partition, order = lcm and minimality; Landau \(g(m)\) for \(m=1,\dots,10\) (C06).</li>
+                <li>All 283 maps on \(m=3,4\) with the discrete metric and all 27 on a non-uniform 3-point metric: strict contraction iff constant (C10).</li>
+                <li>All \(D_4\) tables: 64 products, 512 associativity triples, 1,024 affine-composition pairs, source matrix comparison (C17); all 2,311 non-identity relative transforms for fixed-set non-collinearity and all 648 grid transforms for isometry uniqueness (C18); all 648 in-box transforms, the extended formula on translations in \([-8,8]^2\), all 231 classes, 1,225 seen-class compositions and 196 OOD decompositions (C19).</li>
+                <li>All raw outcomes for four small protocol configurations (1,255 sequences) and 194 occupancy sequences with exact rational arithmetic (C14); 170 count vectors and 871 normalisation cases for entropy (C15); exact-rational diversity counterexample (C16).</li>
+              </ul>
+            </div>
+            <div>
+              <h5>Exact numbers &amp; numerical spot checks</h5>
+              <ul>
+                <li>Exact parameter counts: 26 formula cases, 18 PyTorch counts for geometry/colouring R=1,2,4,8 and Std_p widths, 48 finite-precision exponent cases (C03).</li>
+                <li>192 FLOP identities against <span class="mono">src/flops.py</span> (C04) and repository cost paths: geometry direct R2 6,999,424; geometry CoT R8 70,448,896; colouring direct R2 16,946,816; colouring CoT T=0 70,143,872 (C11–C13).</li>
+                <li><em>Numerical, not proofs:</em> 240 synthetic softmax trials plus sharp-gap/orthonormal checks (C08); 200 random affine contractions, 100 perturbed maps and tolerance-count checks (C09); 200 random toy cost settings each in C11 and C12; random maps on \(m=5,6,7\) (C05).</li>
+              </ul>
+              <h5>Proof-only for the universal quantifier</h5>
+              <p>All general-\(R\), general-\(m\), arbitrary-parameter, arbitrary-metric-space and arbitrary-distribution statements are proved on paper, not machine-checked. Architecture-level targets—pointer chasing by a real finite-weight Transformer, contraction of trained loopers, reasoning gains from looping, cached speed-ups, diversity as novelty—are explicitly not proved (THEORY.md §8.4).</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="theory-legend" aria-label="How to read theory cards">
+        <div class="theory-legend-row">
+          <span class="theory-legend-label">Card kind</span>
+          <span class="theory-kind kind-chip-theorem">Theorem</span>
+          <span class="theory-kind kind-chip-lemma">Lemma</span>
+          <span class="theory-kind kind-chip-proposition">Proposition</span>
+          <span class="theory-kind kind-chip-corollary">Corollary</span>
+          <span class="theory-legend-text">Proved on paper under the stated assumptions.</span>
+        </div>
+        <div class="theory-legend-row">
+          <span class="theory-legend-label">Verification scope</span>
+          <span class="scope-chip scope--proof-only">Proof-only general + finite instance</span>
+          <span class="scope-chip scope--exhaustive">Exhaustive finite check</span>
+          <span class="scope-chip scope--exact">Exact finite checks</span>
+          <span class="scope-chip scope--abstract">Abstract simulation</span>
+          <span class="scope-chip scope--numerical">Numerical spot checks</span>
+          <span class="theory-legend-text">What the checker actually did; read the exact text in each card.</span>
+        </div>
+      </div>
+
+      <nav class="theory-jump" aria-label="Jump to theory themes">
+        <span class="theory-jump-label">Themes</span>
+        {% for group in theory.groups %}
+        <a href="#{{ group.id }}"><span class="tj-num">{{ group.part }}</span>{{ group.title }} <span class="tj-count">{{ group.cards|length }}</span></a>
+        {% endfor %}
+      </nav>
+    </section>
+
+    <div class="theory-groups">
+      {% for group in theory.groups %}
+      <section class="theory-group" id="{{ group.id }}" aria-labelledby="{{ group.id }}-title">
+        <header class="theory-group-head">
+          <div class="theory-group-kicker">Part {{ group.part }} of {{ theory.groups|length }} · {{ group.cards|length }} items</div>
+          <h4 class="theory-group-title" id="{{ group.id }}-title">{{ group.title }}</h4>
+          <p class="theory-group-dek">{{ group.dek }}</p>
+        </header>
+
+        {% for item in group.cards %}
+        <article class="theory-card kind-{{ item.kind }}" id="theory-{{ item.id }}" data-theory-id="{{ item.id }}" data-theory-kind="{{ item.kind }}" data-theory-scope="{{ item.scope_key }}">
+          <header class="theory-card-head">
+            <div class="theory-tags">
+              <span class="theory-id">{{ item.id }}</span>
+              <span class="theory-kind kind-chip-{{ item.kind }}">{{ item.kind_label }}</span>
+              <span class="scope-chip scope--{{ item.scope_key }}">{{ item.scope_label }}</span>
+            </div>
+            <h5 class="theory-card-title">{{ item.title }}</h5>
+            <p class="theory-plain"><span class="theory-plain-label">In plain terms</span> {{ item.plain_summary }}</p>
+          </header>
+          <div class="theory-card-body">
+            <div class="theory-statement">
+              <div class="theory-label">Statement</div>
+              {{ item.statement_html|safe }}
+            </div>
+
+            <div class="theory-assumptions">
+              <div class="theory-label">Assumptions</div>
+              <ul>
+                {% for assumption in item.assumptions %}
+                <li>{{ assumption }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+
+            <details class="theory-proof"{% if item.proof_open %} open{% endif %}>
+              <summary>
+                <span class="proof-title">Proof</span>
+                <span class="proof-meta">{% if item.proof_open %}short proof · shown by default{% else %}{{ item.proof_chars }} characters · expand proof{% endif %}</span>
+              </summary>
+              <div class="theory-proof-body">{{ item.proof_html|safe }}</div>
+            </details>
+
+            <div class="theory-verification">
+              <div class="theory-verification-head">
+                <span class="theory-label">Verification scope</span>
+                <span class="scope-chip scope--{{ item.scope_key }}">{{ item.scope_label }}</span>
+              </div>
+              <p>{{ item.verification }}</p>
+            </div>
+
+            <div class="theory-caveat">
+              <span class="theory-caveat-label">Scope caveat</span>
+              <p>{{ item.caveat }}</p>
+            </div>
+
+            <div class="theory-widget-row">
+              <span class="theory-widget-label">Widget hint</span>
+              {% if item.widget.href %}
+              <a class="theory-widget" href="{{ item.widget.href }}" data-widget-hint="{{ item.widget.hint }}">{{ item.widget.title }} <span class="widget-hint-tag">{{ item.widget.hint }}</span></a>
+              {% else %}
+              <span class="theory-widget theory-widget--none" data-widget-hint="{{ item.widget.hint }}">Not built in this atlas <span class="widget-hint-tag">{{ item.widget.hint }}</span></span>
+              {% endif %}
+              <span class="theory-widget-note">{{ item.widget.note }}</span>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+      {% endfor %}
+    </div>
+
+    <div class="callout callout--warn theory-nonclaims">
+      <span class="callout-label">What the proof atlas does not claim</span>
+      <ul>
+        <li><strong>Pointer chasing by the real Transformer is not proved.</strong> PROP-LOOKUP is an idealised exact-lookup register machine; LEM-SOFTMAX-LOOKUP bounds one head's readout after scaling. No finite-weight construction for <span class="mono">src/models.py</span> and no training guarantee are given.</li>
+        <li><strong>Trained looped blocks are not guaranteed contractions.</strong> Step embeddings, residual/attention expansion, LayerNorm and GELU all break the step-independent contraction hypothesis; the contraction results are sufficient conditions and error benchmarks for a convergent regime.</li>
+        <li><strong>No theorem says looping improves reasoning, sample efficiency, length generalisation or composition.</strong> Equal block-pass FLOPs to compute-matched depth and containment in the untied family are accounting statements; accuracy gains are empirical questions.</li>
+        <li><strong>Cached decoding is arithmetic, not speed-up.</strong> PROP-COST-KV is optimistic accounting for consecutive generation, ignoring cache memory, bandwidth and kernels; forced-marker CoT paths need their own token-feed accounting.</li>
+        <li><strong>Conditional diversity is not valid-solution production or novelty.</strong> PROP-DIVERSITY-RANKING is a two-solution counterexample at \(N=64, K=8\), not a claim that any Phase 1 row has those exact \((v,p)\); conditional means are over graphs with \(M\ge1\).</li>
+      </ul>
+    </div>
+
+    {% else %}
+    <div class="callout callout--pending">
+      <span class="callout-label">Theory acquisition pending <span class="chip pending">Pending</span></span>
+      <p>This legacy build was produced without the static manifest. Run <span class="mono">build_paper.py --phase2-manifest phase2/paper/phase2_static_manifest.json</span> to load the 19 finalized proof cards from <span class="mono">phase2/theory/proofs.json</span>. Expected entry shape:</p>
+    </div>
+    <div class="schema-block" role="group" aria-label="Expected schema for phase2 theory proofs JSON">
+      <div class="schema-bar"><span>phase2/theory/proofs.json — expected entry shape</span><span>array of proof cards</span></div>
+<pre>[
+  {
+    "id": "P2-...",
+    "kind": "theorem | proposition | lemma | corollary",
+    "title": "...",
+    "statement_latex": "...",
+    "plain_summary": "...",
+    "assumptions": ["..."],
+    "proof_markdown": "...",
+    "verification": "...",
+    "widget_hint": "..."
+  }
+]</pre>
+    </div>
+    {% endif %}
+  </div>
+
+  {% include "sections/06_2_results.html.j2" %}
+  {% include "sections/06_3_diagnostics.html.j2" %}
+  {% include "sections/06_4_replication.html.j2" %}
+  {% include "sections/06_5_erratum.html.j2" %}
+  {% include "sections/06_6_stretch.html.j2" %}
+</section>

@@ -1,0 +1,194 @@
+{
+  "n_candidates": 3184,
+  "n_train": 2234,
+  "n_test": 950,
+  "validity": {
+    "auroc": 0.7160593220338983,
+    "accuracy": 0.6842105263157895,
+    "average_precision": 0.6244612417982425,
+    "n_train": 2234,
+    "n_test": 950,
+    "train_positive_rate": 0.37600716204118173,
+    "test_positive_rate": 0.37894736842105264
+  },
+  "violated_edges": {
+    "n_edges_evaluated": 15,
+    "macro_average_precision": 0.35657678864901465,
+    "macro_auroc": 0.7196902752985077,
+    "per_edge": [
+      {
+        "edge": [
+          0,
+          1
+        ],
+        "auroc": 0.9912306343174511,
+        "average_precision": 0.9571789779414099,
+        "n_train": 1029,
+        "n_test": 355,
+        "test_positive_rate": 0.12394366197183099
+      },
+      {
+        "edge": [
+          0,
+          2
+        ],
+        "auroc": 0.7121160263540686,
+        "average_precision": 0.30509007952308526,
+        "n_train": 1140,
+        "n_test": 461,
+        "test_positive_rate": 0.12581344902386118
+      },
+      {
+        "edge": [
+          0,
+          3
+        ],
+        "auroc": 0.6202322608139782,
+        "average_precision": 0.20622886591173348,
+        "n_train": 1182,
+        "n_test": 413,
+        "test_positive_rate": 0.12590799031476999
+      },
+      {
+        "edge": [
+          0,
+          4
+        ],
+        "auroc": 0.5816465863453815,
+        "average_precision": 0.18323633645043494,
+        "n_train": 896,
+        "n_test": 475,
+        "test_positive_rate": 0.12631578947368421
+      },
+      {
+        "edge": [
+          0,
+          5
+        ],
+        "auroc": 0.8395432692307692,
+        "average_precision": 0.47208460538032426,
+        "n_train": 1125,
+        "n_test": 476,
+        "test_positive_rate": 0.12605042016806722
+      },
+      {
+        "edge": [
+          1,
+          2
+        ],
+        "auroc": 0.7551352924061683,
+        "average_precision": 0.38220231428597096,
+        "n_train": 1123,
+        "n_test": 561,
+        "test_positive_rate": 0.12477718360071301
+      },
+      {
+        "edge": [
+          1,
+          3
+        ],
+        "auroc": 0.6258654797230465,
+        "average_precision": 0.20632461133085328,
+        "n_train": 984,
+        "n_test": 385,
+        "test_positive_rate": 0.12467532467532468
+      },
+      {
+        "edge": [
+          1,
+          4
+        ],
+        "auroc": 0.6291064145346681,
+        "average_precision": 0.17096607644313094,
+        "n_train": 1008,
+        "n_test": 497,
+        "test_positive_rate": 0.12474849094567404
+      },
+      {
+        "edge": [
+          1,
+          5
+        ],
+        "auroc": 0.9331683168316833,
+        "average_precision": 0.7086245726567959,
+        "n_train": 1124,
+        "n_test": 462,
+        "test_positive_rate": 0.12554112554112554
+      },
+      {
+        "edge": [
+          2,
+          3
+        ],
+        "auroc": 0.6399901241534988,
+        "average_precision": 0.22872033412307133,
+        "n_train": 1215,
+        "n_test": 507,
+        "test_positive_rate": 0.126232741617357
+      },
+      {
+        "edge": [
+          2,
+          4
+        ],
+        "auroc": 0.6273863636363637,
+        "average_precision": 0.220536895724387,
+        "n_train": 1085,
+        "n_test": 402,
+        "test_positive_rate": 0.12437810945273632
+      },
+      {
+        "edge": [
+          2,
+          5
+        ],
+        "auroc": 0.8473462149932739,
+        "average_precision": 0.611292347515477,
+        "n_train": 1062,
+        "n_test": 549,
+        "test_positive_rate": 0.12386156648451731
+      },
+      {
+        "edge": [
+          3,
+          4
+        ],
+        "auroc": 0.608349815117379,
+        "average_precision": 0.2023586344310045,
+        "n_train": 1110,
+        "n_test": 459,
+        "test_positive_rate": 0.12636165577342048
+      },
+      {
+        "edge": [
+          3,
+          5
+        ],
+        "auroc": 0.7511754068716094,
+        "average_precision": 0.2986047655493231,
+        "n_train": 1182,
+        "n_test": 451,
+        "test_positive_rate": 0.12416851441241686
+      },
+      {
+        "edge": [
+          4,
+          5
+        ],
+        "auroc": 0.6330619241482751,
+        "average_precision": 0.1952024124682168,
+        "n_train": 1116,
+        "n_test": 411,
+        "test_positive_rate": 0.12652068126520682
+      }
+    ]
+  },
+  "extract_and_fit_seconds": 0.29595879999760655,
+  "row_id": "std_p",
+  "condition": "std_p",
+  "kind": "std_p",
+  "mode": "direct",
+  "budget": null,
+  "loops": null,
+  "device": "cuda"
+}

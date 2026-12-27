@@ -1,0 +1,30 @@
+{
+  "spec": {
+    "task": "geometry",
+    "variant": "standard",
+    "vocab_size": 131,
+    "max_seq_len": 24,
+    "d_model": 56,
+    "n_heads": 4,
+    "d_ff": 208,
+    "n_layers": 1,
+    "dropout": 0.0
+  },
+  "params": 52680,
+  "absolute_diff": 264,
+  "rel_diff": 0.005036630036630037,
+  "target_params": 52416,
+  "n_candidates_checked": 122,
+  "relative_diff_percent": 0.5036630036630036,
+  "target_model_spec": {
+    "task": "geometry",
+    "variant": "looped",
+    "vocab_size": 131,
+    "max_seq_len": 24,
+    "d_model": 64,
+    "n_heads": 4,
+    "d_ff": 128,
+    "n_layers": 8,
+    "dropout": 0.0
+  }
+}

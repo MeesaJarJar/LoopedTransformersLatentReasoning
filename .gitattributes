@@ -1,0 +1,8 @@
+* -text
+
+# Binary assets: never normalize, diff as text, or merge
+*.pdf binary
+*.png binary
+*.pt binary
+*.npz binary
+*.npy binary

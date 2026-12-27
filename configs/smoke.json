@@ -1,0 +1,59 @@
+{
+  "name": "smoke",
+  "seed": 1234,
+  "device": "auto",
+  "cuda_min_free_gb": 1.5,
+  "output_dir": "results/smoke",
+  "model": {
+    "d_model": 64,
+    "n_heads": 4,
+    "d_ff": 128,
+    "dropout": 0.0
+  },
+  "loops": [1, 2, 4, 8],
+  "training": {
+    "batch_size": 64,
+    "eval_batch_size": 256,
+    "lr": 0.002,
+    "weight_decay": 0.01,
+    "warmup_frac": 0.05,
+    "grad_clip": 1.0
+  },
+  "geometry": {
+    "max_seq_len": 24,
+    "train_size": 640,
+    "val_size": 128,
+    "test_iid_size": 200,
+    "test_ood_size": 200,
+    "latent_epochs": 6,
+    "cot_epochs": 4,
+    "cot_layers": 8,
+    "eval_batch_size": 256
+  },
+  "coloring": {
+    "max_seq_len": 96,
+    "train_size": 1200,
+    "val_size": 100,
+    "test_size": 300,
+    "min_canonical_solutions": 2,
+    "max_canonical_solutions": 12,
+    "trace_max_len": 40,
+    "latent_epochs": 12,
+    "cot_epochs": 8,
+    "cot_truncation_fraction": 0.5,
+    "cot_layers": 8,
+    "cot_budgets": [0, 8, 16, 32, 64],
+    "eval_batch_size": 256,
+    "cot_eval_batch_size": 128
+  },
+  "diversity": {
+    "n_graphs": 24,
+    "samples_per_graph": 16,
+    "valid_target": 4,
+    "temperature": 1.0,
+    "batch_size": 128,
+    "probe_batch_size": 128,
+    "probe_train_graph_fraction": 0.7,
+    "cot_budgets": [0, 8, 16, 32]
+  }
+}

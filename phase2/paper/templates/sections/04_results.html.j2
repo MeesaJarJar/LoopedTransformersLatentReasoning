@@ -1,0 +1,151 @@
+{% from "macros.html.j2" import data_table, plot_card, cite with context %}
+<section class="paper-section" id="sec-4" data-toc-section>
+  <div class="section-head prose">
+    <div class="section-num">Section 4</div>
+    <h2>Phase 1 Official Results</h2>
+    <p class="section-dek">The verified evidence base: every model number in this section is read from <span class="mono">results/default/summary.json</span> of the official Phase 1 run. The definitive write-up follows in the final atlas; this is the evidence the Phase 2 questions build on.</p>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="prose">
+    <h3 id="sec-4-1"><span class="subsec-num">4.1</span>Evidence at a glance</h3>
+    <p>Official run: <span class="mono">configs/default.json</span> unchanged, seed <span class="mono">20261226</span>, CUDA on an NVIDIA RTX 4070, 1,253.5 s (20.9 min) wall time, 41 tests passing. The three findings that matter most for the atlas are these:</p>
+    <div class="callout callout--finding">
+      <span class="callout-label">Finding 1 · Looping is parameter-efficient, not compute-superior, on IID geometry</span>
+      <p>Looped R2 and R4 solve the in-distribution geometry analogy without CoT (100.0% and 99.9% exact) and beat the parameter-matched single block Std_p (41.2%). But compute-matched Std_c is essentially tied at R2/R4 (97.5% / 99.9%) and far ahead at R8 (99.7% vs 73.6%). Looped-R8 is optimisation-limited at the fixed 48-epoch schedule, not numerically broken.</p>
+    </div>
+    <div class="callout callout--finding">
+      <span class="callout-label">Finding 2 · Zero-shot composition fails for every model</span>
+      <p>On 196 held-out composition classes (non-identity \(D_4\) element plus non-zero translation), exact match is 0.1–1.9% for all rows and cell accuracy is 9–21% against 4% cell chance. Geometry CoT trace accuracy is 99.8% IID and exactly 0.0% OOD: it learned the format and the seen components, not their unseen compositions.</p>
+    </div>
+    <div class="callout callout--finding">
+      <span class="callout-label">Finding 3 · Written search raises the ceiling at a finite FLOP multiplier</span>
+      <p>On graph colouring, CoT validity rises from 45.5% at \(T=0\) to 99.3% at \(T=32\) and 64, above the best direct models (85.0% looped, 91.4% Std_c). At matched validity, CoT uses <strong>{{ facts.r50_loop }}</strong> the FLOPs of either direct baseline at 50% and <strong>{{ facts.r80_loop }}</strong> (vs Looped) / <strong>{{ facts.r80_std }}</strong> (vs Std_c) at 80%. These are finite, tens-of-times ratios under no-KV-cache decoding, not “orders of magnitude” in the plural and not a progress trend.</p>
+    </div>
+
+    <h3 id="sec-4-2"><span class="subsec-num">4.2</span>Experiment 1 — geometry analogy</h3>
+    <p>Figure 1 plots exact-match accuracy against mean analytic inference FLOPs on the IID and zero-shot OOD test sets. Table 3 gives the full official rows, including per-cell accuracy and the IID split by transform family.</p>
+  </div>
+
+  <figure class="figure-wide" id="fig-1">
+    <div class="chart-grid chart-grid--2">
+      {{ plot_card("fig-geometry-iid", "(a) IID exact match vs FLOPs", "Line and scatter chart of IID exact-match accuracy versus mean inference FLOPs for Looped R1, R2, R4, R8, compute-matched Std_c, parameter-matched Std_p and CoT on geometry.") }}
+      {{ plot_card("fig-geometry-ood", "(b) Zero-shot OOD exact match vs FLOPs", "Scatter and line chart of OOD exact-match accuracy (0 to 2.35 percent) versus mean inference FLOPs for the geometry models.") }}
+    </div>
+    <figcaption class="figcaption"><span class="fig-label">Figure 1.</span> Geometry analogy: exact-match accuracy against mean analytic inference FLOPs (log scale). <strong>(a)</strong> IID: Looped R2/R4 saturate, compute-matched Std_c matches them and far exceeds under-trained Looped-R8; parameter-matched Std_p is much lower. <strong>(b)</strong> Zero-shot OOD composition: every model is near floor—note the 0–2.35% vertical scale. Lines join only the loop-depth sweeps; single markers are Std_p and CoT. Hover any point for its table values; the full plotted data sits under each chart.</figcaption>
+  </figure>
+
+  {{ data_table(tables.geometry) }}
+
+  <div class="prose">
+    <ul class="clean-list">
+      <li><strong>IID is learnable without CoT.</strong> Looped R2 and R4 reach 100.0% and 99.9% exact, well above Std_p (41.2%), but they use 1.7–3.3× more FLOPs than Std_p and more serial passes.</li>
+      <li><strong>Compute-matched untied depth is comparable or better.</strong> At equal FLOPs, Std_c beats Looped at R1 (68.0% vs 60.2%) and R8 (99.7% vs 73.6%), is 2.5 points behind at R2 (97.5% vs 100.0%), and ties at R4 (99.9%). Weight tying saves block parameters, but here it did not buy a consistent accuracy advantage per FLOP.</li>
+      <li><strong>Looped-R8 is under-trained under the shared schedule.</strong> Its training loss ends at 0.294 versus roughly 0.0001–0.0002 for Looped R2/R4 and the strong Std_c rows. The R-sweep therefore confounds architecture with optimisation speed.</li>
+      <li><strong>CoT is the most reliable IID solver here</strong> (99.8% exact, 99.8% trace accuracy) and is correspondingly expensive at 70.45M FLOPs per example versus 7.00M for Looped-R2. On OOD, its trace accuracy is 0.0% and exact match 0.7%.</li>
+    </ul>
+
+    <div class="callout callout--warn">
+      <span class="callout-label">Do not read IID as general geometric reasoning</span>
+      <p>The IID test mixture contains only pure \(D_4\) transforms (7 non-identity classes, zero translation) and pure translations (28 classes, identity linear part). OOD holds out all 196 feasible products with both components non-trivial. Passing IID shows that the in-distribution mapping is learnable in latent space; it says nothing about compositional generalisation, which failed for every model including CoT. The split is intentionally adversarial in exactly this zero-shot sense.</p>
+    </div>
+
+    <h3 id="sec-4-3"><span class="subsec-num">4.3</span>Experiment 2 — graph-colouring validity and cost</h3>
+    <p>Figure 2 and Table 4 show validity and mean inference FLOPs for all ten trained conditions (fourteen evaluation rows because the single CoT model is evaluated at five trace budgets). Figure 3 and Table 5 show the interpolated cost of reaching 50% and 80% validity.</p>
+  </div>
+
+  <figure class="figure-wide" id="fig-2">
+    <div class="chart-grid">
+      {{ plot_card("fig-coloring", "Validity vs mean inference FLOPs", "Line chart of graph-colouring validity versus mean inference FLOPs for Looped R1 to R8, Std_c R1 to R8, Std_p, and CoT budgets T=0, 8, 16 and 32.") }}
+    </div>
+    <figcaption class="figcaption"><span class="fig-label">Figure 2.</span> Graph-colouring validity against mean analytic inference FLOPs (log scale). CoT climbs from 45.5% at \(T=0\) to 99.3% at \(T=32\), at much higher FLOPs; \(T=64\) is identical to \(T=32\) and omitted from the plot (it remains in Table 4 and the data table below the chart). Dashed horizontal lines mark the 50% and 80% validity targets used for cost interpolation. All points are greedy evaluation on 1,000 test graphs.</figcaption>
+  </figure>
+
+  {{ data_table(tables.colouring) }}
+
+  <div class="prose">
+    <ul class="clean-list">
+      <li><strong>Latent direct models cluster below a ceiling.</strong> Looped validity spans 58.3–85.0% and Std_c spans 68.5–91.4%; Std_p reaches 79.0%. Extra loops do not help colouring after R2 (Looped R2 85.0%, R4 82.0%, R8 84.1%), and Std_c is higher at R1, R4 and R8 at the same FLOPs.</li>
+      <li><strong>CoT validity rises with its trace budget, then saturates.</strong> From 45.5% at \(T=0\) to 60.7% at \(T=8\), 80.3% at \(T=16\) and 99.3% at \(T=32\); \(T=64\) is identical because the model emits its answer marker after a mean of 22.8 trace tokens and no test trace exceeded {% if p2.evidence.replication %}{{ p2.facts.erratum_claimed_max }}{% else %}28{% endif %} tokens (see the erratum in §6.5). CoT therefore has the higher ceiling (99.3% vs 85.0% best looped, 91.4% best direct Std_c), at much higher FLOPs.</li>
+      <li><strong>The gap is real for this implementation, but bounded.</strong> At matched validity, CoT costs 10.91× at 50% and 23.81–25.57× at 80%. Those are tens of times, not hundreds or thousands. Two design choices drive much of the gap: CoT starts from an 8-layer untied model (70.14M FLOPs even at \(T=0\)) and its generated trace tokens are charged under no-KV-cache decoding.</li>
+    </ul>
+    {% if p2.evidence.replication %}
+    <div class="callout callout--erratum" id="p1-erratum-callout">
+      <span class="callout-label">Erratum · maximum greedy CoT trace length</span>
+      <p>Phase 2's checkpoint re-evaluation found that the longest greedy colouring trace on the official seed is <strong>{{ p2.facts.erratum_official_max }} tokens</strong>, not {{ p2.facts.erratum_claimed_max }} as stated above in the Phase 1 <span class="mono">REPORT.md</span> summary. T=32/T=64 remain identical on the official seed and seed 20261228; on seed 20261227 one example forced at 32 emits voluntarily at {{ p2.facts.erratum_seed27_t64_max }} under T=64 without a validity change. Phase 1 tables and JSON are unchanged; details are in <a href="#erratum-cot-trace">§6.5</a>.</p>
+    </div>
+    {% endif %}
+  </div>
+
+  <figure class="figure-wide" id="fig-3">
+    <div class="chart-grid">
+      {{ plot_card("fig-cost", "Inference FLOPs required to reach 50% and 80% validity", "Dot plot on a log scale comparing Looped, Std_c and CoT inference FLOPs at 50 percent and 80 percent validity.") }}
+    </div>
+    <figcaption class="figcaption"><span class="fig-label">Figure 3.</span> Analytic inference FLOPs at matched validity (log scale). At 50% the direct models are still above target at their lowest evaluated compute, so 8.691M is a boundary value rather than an interpolation; at 80% all three values are interpolated (Looped R1→R2, Std_c R1→R2, CoT T=8→T=16). CoT needs 10.91× the FLOPs of both direct baselines at 50%, and 23.81× vs Looped / 25.57× vs Std_c at 80%. Nothing is extrapolated, and these are analytic no-KV-cache matmul counts—not wall-clock time, energy, or production-LLM cost.</figcaption>
+  </figure>
+
+  {{ data_table(tables.cost) }}
+
+  <div class="prose">
+    <div class="callout callout--warn">
+      <span class="callout-label">The KV-cache and baseline caveats travel with these numbers</span>
+      <p>The 10.91× / 23.81× / 25.57× ratios belong to Phase 1's no-KV-cache decoding and 8-layer CoT baseline. A KV-cached implementation would reduce the long CoT answer phase disproportionately, making the ratios smaller; a 1-layer or 2-layer CoT baseline, or one trained without oracle traces, could look very different. Exhibit 1 quantifies both effects on the FLOP side. What survives is the qualitative trade-off: latent depth is cheaper for reaching the 50–85% validity band; explicit trace generation reaches a higher ceiling when the budget allows it.</p>
+    </div>
+
+    <h3 id="sec-4-4"><span class="subsec-num">4.4</span>Experiment 3 — conditional diversity and toy probes</h3>
+    <p>The side tests ask whether latent sampling looks more diverse than written CoT after conditioning on valid outputs, and whether final-layer hidden states linearly encode colouring validity or violated edges. Both are narrow probes, and both are easy to over-read.</p>
+  </div>
+
+  <figure class="figure-wide" id="fig-4">
+    <div class="chart-grid">
+      {{ plot_card("fig-diversity", "Raw validity vs conditional diversity (given at least one valid sample)", "Bubble scatter chart of raw validity versus conditional unique valid colourings for eleven model rows; marker area scales with coverage.") }}
+    </div>
+    <figcaption class="figcaption"><span class="fig-label">Figure 4.</span> Raw validity versus conditional diversity. Horizontal axis: raw validity rate over all 64 samples. Vertical axis: mean unique valid colourings among collected valid samples (first \(K=8\) valid samples, or fewer). Marker area scales with mean coverage; marker colour encodes model kind. Labels abbreviate L = Looped, C = Std_c, P = Std_p, T = CoT trace budget; T64 sits directly beneath T32 and is unlabelled. High conditional diversity can accompany low raw validity—the pattern the simulator in Exhibit 5 dissects.</figcaption>
+  </figure>
+
+  {{ data_table(tables.diversity) }}
+
+  <div class="prose">
+    <ul class="clean-list">
+      <li><strong>Conditional diversity is highest for Std_p, closely followed by Looped-R1, not for Std_c or high-budget CoT.</strong> Std_p has the highest conditional spread on every metric: it averages 2.505 unique valid colourings (displayed 2.50), coverage 0.636 and normalised entropy 0.530. Looped-R1 is a close second (2.40 unique valid colourings, coverage 0.613, normalised entropy 0.492) but has lower raw validity. Std_c-R8, the highest-validity direct model (0.889 raw validity), is the least diverse direct row (1.48, 0.392, 0.160).</li>
+      <li><strong>High-budget CoT is nearly deterministic among valid samples.</strong> CoT \(T=32\) and \(T=64\) reach raw validity 0.989 / 0.988 but only 1.02 / 1.01 unique valid colourings and entropy 0.007 / 0.004. At \(T=0\) it is more diverse conditionally (1.98, entropy 0.353) precisely because it is much less often valid (raw 0.338, reach-\(K\) 78.0%).</li>
+      <li><strong>This is not a clean looping win or a novelty test.</strong> Std_p has the highest conditional spread and Looped-R1 is a close second, but Looped-R1 has the lowest raw validity among direct rows and only 94.0% of graphs reach \(K=8\); Std_p matches (indeed slightly exceeds) its conditional diversity at higher validity. Each row used its own sampling seed, solution sets are bounded by 12 canonical colourings, and no open-ended generation or training-data novelty was measured.</li>
+    </ul>
+  </div>
+
+  <figure class="figure-wide" id="fig-5">
+    <div class="chart-grid">
+      {{ plot_card("fig-probes", "Validity AUROC of final-layer toy linear probes (chance = 0.5)", "Dot plot of validity AUROC by model row for toy linear probes, with a dashed chance line at 0.5.") }}
+    </div>
+    <figcaption class="figcaption"><span class="fig-label">Figure 5.</span> Validity AUROC of linear probes on the final-layer hidden state after a complete candidate colouring. The dashed line is chance (0.5). All eleven rows are above chance; looped rows show no monotone trend with \(R\) (0.675, 0.717, 0.681, 0.695 for R1/R2/R4/R8). Violated-edge macro AP is reported in Table 7.</figcaption>
+  </figure>
+
+  {{ data_table(tables.probes) }}
+
+  <div class="prose">
+    <p>Validity is linearly decodable above chance in every model (AUROC 0.62–0.76), and violated edges are moderately predictable (macro AP 0.22–0.33). But the probe task is controlled, non-balanced (about 37% positive), reads one final-layer state after the whole candidate answer, and gives CoT models <em>oracle</em> trace prefixes rather than model-generated traces. It is evidence that validity information is present in the final representation, nothing more: it is not an internal loop-state probe and not a monitoring or safety result.</p>
+
+    <h3 id="sec-4-5"><span class="subsec-num">4.5</span>What Phase 1 does—and does not—show</h3>
+    <div class="split-lists">
+      <div class="split-list">
+        <h4>Supported, with scope</h4>
+        <ul>
+          <li>Tiny looped Transformers can learn an IID geometry analogy without emitting tokens, reaching 99.9–100% exact at R2/R4.</li>
+          <li>Weight tying saves parameters and can be competitive per parameter (Looped R2/R4 vs Std_p).</li>
+          <li>On one colouring task, explicit CoT reaches a higher validity ceiling (99.3%) at finite, tens-of-times higher inference FLOPs.</li>
+          <li>Under its conditional protocol, Looped-R1 and Std_p show more valid-sample diversity than Std_c-R8 and high-budget CoT.</li>
+        </ul>
+      </div>
+      <div class="split-list split-list--no">
+        <h4>Not supported or not tested</h4>
+        <ul>
+          <li>Looping beats compute-matched depth; “orders of magnitude” cheaper latent search; a general CoT advantage or disadvantage.</li>
+          <li>Zero-shot compositional generalisation of \(D_4\) with translations.</li>
+          <li>Clean, validity-matched diversity advantages or open-ended novelty/creativity.</li>
+          <li>Harder monitoring with more loops; deceptive or harmful-action detection; acceleration or forecasting from capability charts.</li>
+        </ul>
+      </div>
+    </div>
+    <p>{% if p2.evidence.results and p2.evidence.replication and p2.evidence.diagnostics %}Phase 2 makes these boundaries precise empirically: Section 6.2 adds three-seed pointer chasing, Section 6.3 adds loop-state diagnostics and a trajectory explorer, Section 6.4 adds a three-seed colouring replication with cache-aware cost, Section 6.5 records the erratum, and {% if p2.evidence.stretch %}Section 6.6 reports the exploratory single-seed D4 word-reduction stretch{% else %}an optional stretch slot remains reserved{% endif %}. Sections 5 and 6 keep what mathematics alone can establish separate from what trained-model evidence must show.{% else %}Phase 2 exists to make these boundaries precise. Sections 5 and 6 separate what mathematics alone can establish from what trained-model evidence must show.{% endif %}</p>
+  </div>
+</section>

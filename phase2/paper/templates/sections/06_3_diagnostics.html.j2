@@ -1,0 +1,155 @@
+{% from "macros.html.j2" import data_table, plot_card with context %}
+  <div class="prose">
+    <h3 id="sec-6-3"><span class="subsec-num">6.3</span>Mechanistic diagnostics and interactive trajectory explorer <span class="chip {% if p2.evidence.diagnostics %}done{% else %}pending{% endif %}">{% if p2.evidence.diagnostics %}Integrated{% else %}Pending{% endif %}</span></h3>
+  </div>
+{% if p2.evidence.diagnostics %}
+  <div class="prose">
+    <p class="lede">What does the loop state contain as the shared block iterates? The diagnostics extract the residual stream at the QUERY position after each loop \(t\), before the final LayerNorm, for {{ p2.facts.diag_n_targets }} seed-{{ p2.facts.diag_seed_index }} targets. Each target has {{ p2.facts.diag_n_selected }} selected examples ({{ p2.facts.diag_selected_desc }}), chosen to cover \(k\) and orbit/cycle types — not a random sample. Three readouts are computed: a logit lens (the model's own head applied to \(h_t\), restricted to VALUE tokens), linear probes on \(h_t\), and attention from the QUERY position to the six table rows, compared with the pointer \(f^{t-1}(s)\). The explorer below lets you step through individual trajectories; it is a diagnostic view of selected examples, not a causal intervention or a monitor.</p>
+
+    <details class="fold" open>
+      <summary>Diagnostic protocol, selection and interpretation caveats</summary>
+      <div class="fold-body">
+        <ul>
+          <li><strong>Seed-0 only, selected examples.</strong> These diagnostics run on seed 0 and {{ p2.facts.diag_n_selected }} selected examples per target; they are not averaged over seeds. Selection seed: <span class="mono">{{ p2.facts.diag_sel_seed }}</span>; by split: {{ p2.facts.diag_n_iid }} IID, {{ p2.facts.diag_n_mid }} OOD_MID and {{ p2.facts.diag_n_long }} OOD_LONG.</li>
+          <li><strong>\(k \ge t\) restriction mixes targets.</strong> Loop-wise IID rows keep examples with \(k \ge t\), mixing intermediate targets (\(k &gt; t\)) with final targets (\(k = t\)); \(n\) shrinks with \(t\), and probe test \(n\) falls from {{ p2.facts.diag_probe_ntest_t1 }} at \(t = 1\) to {{ p2.facts.diag_probe_ntest_t8 }} at \(t = 8\). The function-table probe split is disjoint ({{ p2.facts.diag_probe_tables_total }} unique tables; {{ p2.facts.diag_probe_tables_train }} train / {{ p2.facts.diag_probe_tables_test }} test), although the base model itself trained on a prompt-key split with some table reuse.</li>
+          <li><strong>Supervision confounds cross-variant curves.</strong> Plain k-conditioned (oracle-horizon) looping was supervised only at \(t = k\) and <span class="mono">looped_r8</span> only at \(t = 8\) (except the aux models); cross-variant loop-wise curves therefore reflect where readout supervision occurred as well as architecture. Aux logit-lens/probe advantages are partly by construction because the shared readout was trained to predict \(x_t\) from the loop-\(t\) QUERY state.</li>
+          <li><strong>HRT t = 9–12.</strong> HRT's loops \(t = 9–12\) are valid HRT horizons, but there are zero IID examples with \(k \ge t\), so logit-lens rows are recorded as \(n = 0\)/null and probes are skipped. HRT selected logit lens at \(t = 9–12\) has \(n_{\mathrm{within}\ k} = {{ p2.facts.hrt_selected_nwithin_t9_12 }}\) and is not quoted as accuracy. Attention alignment on the selected examples has resolution {{ p2.facts.diag_attn_resolution }}.</li>
+          <li><strong>Scope.</strong> These are measurements of selected trajectories and probes in a tiny task; they do not establish that “latent states are unreadable”, do not measure harmful intent, and are not an online safety monitor.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  {{ data_table(p2.tables.phase2_diag_summary) }}
+
+  <figure class="figure-wide" id="fig-10">
+    <div class="chart-grid">
+      {{ plot_card("fig-p2-diag-readability", "Loop-wise logit lens and linear-probe accuracy (IID, k ≥ t)", "Line chart of loop-wise logit-lens accuracy and linear-probe test accuracy for five diagnostic targets across loops, with chance line at 16.7 percent.") }}
+    </div>
+    <figcaption class="figcaption"><span class="fig-label">Figure 10.</span> Loop-wise readability of the QUERY residual stream on IID examples restricted to \(k \ge t\): solid lines are the model's own logit lens (top VALUE token vs true \(f^t(s)\)); dashed lines are function-table-split linear probes on \(h_t\). The aux models are readable early (loop-1 logit lens {{ p2.facts.aa_ll_t1 }} for k-conditioned+aux vs {{ p2.facts.ad_ll_t1 }} for k-conditioned alone; probe {{ p2.facts.aa_probe_t1 }} vs {{ p2.facts.ad_probe_t1 }}), but the aux readout was trained to predict \(x_t\) from that same state, so this is partly by construction. Probes are not shown for HRT \(t = 9–12\) because they are skipped; \(n\) and probe test counts shrink with \(t\).</figcaption>
+  </figure>
+
+  <figure class="figure-wide" id="fig-11">
+    <div class="chart-grid">
+      {{ plot_card("fig-p2-diag-attention", "QUERY attention alignment with the pointer f^(t−1)(s)", "Line chart of mean-head attention alignment rates with the lookup pointer across loops for five targets, plus any-head alignment for the k-conditioned aux model, with chance line at 16.7 percent.") }}
+    </div>
+    <figcaption class="figcaption"><span class="fig-label">Figure 11.</span> Pointer alignment: fraction of QUERY attention heads whose argmax over the six table positions equals the lookup pointer \(f^{t-1}(s)\) (chance {{ p2.facts.diag_chance }} for a uniform table position). Lines are mean-head alignment across {{ p2.facts.diag_n_selected }} selected examples; the dashed line is any-head alignment for k-conditioned+aux. Mean-head alignment peaks at {{ p2.facts.aa_attn_t2_mean }} (t = 2) / {{ p2.facts.aa_attn_t3_mean }} (t = 3) for that model and stays modest overall ({{ p2.facts.diag_attn_mean_range }} across targets and loops) — lookup is distributed across heads and loops, not a clean single-head operation. Resolution is {{ p2.facts.diag_attn_resolution }}.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h4 id="sec-6-3-explorer">Interactive trajectory explorer</h4>
+    <p>Each selected example below is one prompt with its function table, start value, \(k\), orbit/cycle type, per-loop QUERY residual readouts and PCA trajectory of the loop states. Choose a target ({{ p2.facts.diag_n_targets }} total) and example ({{ p2.facts.diag_n_selected }} total), then step the loop slider. “Within k” marks whether \(t \le k\); when \(t &gt; k\), the true iterate and the model's latent state are extrapolation beyond the trained horizon for most arms. The PCA plot shows all {{ p2.facts.diag_n_selected }} trajectories of the active target in light grey, with the selected example highlighted and the current loop marked.</p>
+  </div>
+
+  <div class="traj-explorer" id="traj-explorer" data-trajectory-explorer>
+    <div class="traj-head">
+      <div>
+        <span class="traj-kicker">Interactive Figure 12 · seed-0 selected trajectories</span>
+        <h4 class="traj-title">Step through loop states</h4>
+      </div>
+      <div class="traj-head-note">{{ p2.facts.diag_n_selected }} selected examples per target · {{ p2.facts.diag_selected_desc }}</div>
+    </div>
+
+    <div class="traj-controls traj-controls--selects">
+      <div class="traj-control">
+        <label class="field-label" for="traj-target-select">Diagnostic target</label>
+        <select id="traj-target-select" aria-label="Diagnostic target"></select>
+      </div>
+      <div class="traj-control traj-control--example">
+        <label class="field-label" for="traj-example-select">Selected example</label>
+        <select id="traj-example-select" aria-label="Selected trajectory example"></select>
+      </div>
+      <div class="traj-control">
+        <label class="field-label" for="traj-loop-slider">Loop <span id="traj-loop-out" class="traj-loop-out">t = 1</span></label>
+        <input type="range" id="traj-loop-slider" min="1" max="8" step="1" value="1" aria-label="Loop number t">
+      </div>
+      <div class="traj-control traj-control--buttons">
+        <span class="field-label">Playback</span>
+        <div class="traj-button-row">
+          <button type="button" class="traj-btn" id="traj-prev" aria-label="Previous loop">← Prev</button>
+          <button type="button" class="traj-btn" id="traj-next" aria-label="Next loop">Next →</button>
+          <button type="button" class="traj-btn traj-btn--primary" id="traj-play" aria-pressed="false">Play</button>
+          <button type="button" class="traj-btn" id="traj-reset">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="traj-live" id="traj-live" aria-live="polite">Loading trajectory data…</p>
+
+    <div class="traj-grid">
+      <div class="traj-panel traj-panel--context">
+        <h5 class="traj-panel-title">Example context</h5>
+        <p class="traj-meta" id="traj-meta">—</p>
+        <div class="traj-table-wrap">
+          <table class="traj-table" aria-label="Function table for the selected example">
+            <thead><tr id="traj-table-head"><th scope="col">x</th></tr></thead>
+            <tbody><tr id="traj-table-row"><td>—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="traj-small" id="traj-cycle-note">—</p>
+        <h5 class="traj-panel-title">Iterate trajectory <span class="traj-legend-hint">x<sub>0</sub> = start; x<sub>t</sub> = f<sup>t</sup>(start)</span></h5>
+        <div class="traj-strip" id="traj-trajectory-strip" role="list" aria-label="Iterate trajectory from x0 through the loop horizon"></div>
+        <p class="traj-small" id="traj-target-note">—</p>
+      </div>
+
+      <div class="traj-panel traj-panel--readout">
+        <h5 class="traj-panel-title">Current loop readout <span id="traj-loop-badge" class="traj-badge">t = 1</span></h5>
+        <div class="traj-readout-grid">
+          <div class="traj-stat">
+            <span class="traj-stat-label">Logit lens (top VALUE)</span>
+            <span class="traj-stat-value" id="traj-stat-pred">—</span>
+            <span class="traj-stat-sub" id="traj-stat-truth">—</span>
+          </div>
+          <div class="traj-stat">
+            <span class="traj-stat-label">Probabilities</span>
+            <span class="traj-stat-value" id="traj-stat-prob">—</span>
+            <span class="traj-stat-sub">value-softmax / full-vocab</span>
+          </div>
+          <div class="traj-stat">
+            <span class="traj-stat-label">Lookup pointer f<sup>t−1</sup>(s)</span>
+            <span class="traj-stat-value" id="traj-stat-pointer">—</span>
+            <span class="traj-stat-sub" id="traj-stat-aligned">—</span>
+          </div>
+          <div class="traj-stat">
+            <span class="traj-stat-label">Residual step</span>
+            <span class="traj-stat-value" id="traj-stat-norm">—</span>
+            <span class="traj-stat-sub" id="traj-stat-cos">—</span>
+          </div>
+        </div>
+        <div class="traj-mean-ref" id="traj-mean-ref">—</div>
+        <h5 class="traj-panel-title">QUERY attention over the six table rows <span class="traj-legend-hint">bars = attention mass; outline = pointer row; ◆ = head argmax</span></h5>
+        <div class="traj-attn" id="traj-attention-bars" aria-label="Per-head attention mass over six table positions for the current loop"></div>
+      </div>
+
+      <div class="traj-panel traj-panel--pca">
+        <h5 class="traj-panel-title">PCA of loop trajectories <span class="traj-legend-hint">PC1–PC2 of QUERY residual states</span></h5>
+        <div class="plot traj-pca-plot" id="traj-pca-plot" role="img" aria-label="PCA scatter of all selected loop-state trajectories for the active target, with the selected example highlighted and the current loop marked."></div>
+        <p class="traj-small" id="traj-pca-note">—</p>
+      </div>
+    </div>
+    <noscript><p class="traj-small">The trajectory explorer needs JavaScript. The aggregate diagnostics above and the supporting data tables remain readable without it.</p></noscript>
+  </div>
+
+  <div class="prose">
+    <div class="callout callout--warn">
+      <span class="callout-label">What the diagnostics show — and what they do not</span>
+      <ul>
+        <li><strong>Loop-1 state readability is the clearest aux signature.</strong> k-conditioned+aux has loop-1 logit lens {{ p2.facts.aa_ll_t1 }} and probe {{ p2.facts.aa_probe_t1 }} (vs {{ p2.facts.ad_ll_t1 }} / {{ p2.facts.ad_probe_t1 }} for k-conditioned alone), and the probe/readout gap narrows after a few loops as all targets plateau near final accuracy. Because the aux readout is trained to predict \(x_t\), this is partly by construction.</li>
+        <li><strong>Attention lookup is real but modest and distributed.</strong> Mean-head alignment with the correct pointer reaches {{ p2.facts.aa_attn_t2_any }} any-head at loop 2 for k-conditioned+aux, while mean-head alignment stays between {{ p2.facts.diag_attn_mean_range }} across targets and loops (chance {{ p2.facts.diag_chance }}); per-head attention inspects a few rows, not an exact single-head lookup table.</li>
+        <li><strong>PCA shows structured but overlapping trajectories.</strong> The first two components explain {{ p2.facts.diag_pca_range }} of loop-trajectory variance across targets (k-conditioned+aux: {{ p2.facts.aa_pca_evr }} = {{ p2.facts.aa_pca_sum2 }}; HRT: {{ p2.facts.hrt_pca_evr }} = {{ p2.facts.hrt_pca_sum2 }}). Two dimensions are a visual summary, not evidence that the state lies on a two-dimensional manifold.</li>
+        <li><strong>Caveats travel with every number.</strong> Seed 0 only; 40 selected examples; \(k \ge t\) mixes intermediate and final targets and changes \(n\); attention resolution {{ p2.facts.diag_attn_resolution }}; plain k-conditioned and fixed-R8 readouts were supervised at different loops; HRT \(t = 9–12\) IID rows are empty/skipped; PCA/attention use the same 40 selected examples. These measurements do not generalise to “latent states are unreadable” or to online monitoring.</li>
+      </ul>
+    </div>
+  </div>
+{% else %}
+  <div class="prose">
+    <div class="pending-card">
+      <div class="pending-head">
+        <h4>Diagnostics not loaded</h4>
+        <span class="chip pending">Pending</span>
+      </div>
+      <p>Build with the full manifest to load the five seed-0 diagnostics targets, loop-wise readability, attention alignment and the interactive trajectory explorer. This legacy build reports no diagnostic numbers.</p>
+      <div class="pending-meta"><code>optional manifest key → diagnostics</code><span>· aggregate.json / examples.json not supplied</span></div>
+    </div>
+  </div>
+{% endif %}

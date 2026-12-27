@@ -1,0 +1,65 @@
+{
+  "n_classes_iid_d4_only": 7,
+  "n_classes_iid_translation": 28,
+  "n_classes_ood": 196,
+  "sizes": {
+    "test_ood": 200,
+    "train": 640,
+    "val": 128,
+    "test_iid": 200
+  },
+  "families": {
+    "test_ood": {
+      "composition": 200
+    },
+    "train": {
+      "d4_only": 320,
+      "translation": 320
+    },
+    "val": {
+      "d4_only": 64,
+      "translation": 64
+    },
+    "test_iid": {
+      "d4_only": 100,
+      "translation": 100
+    }
+  },
+  "train_class_distribution": {
+    "rot0_refl0_t(-1,-1)": 11,
+    "rot0_refl0_t(-1,-2)": 11,
+    "rot0_refl0_t(-1,0)": 12,
+    "rot0_refl0_t(-1,1)": 11,
+    "rot0_refl0_t(-1,2)": 11,
+    "rot0_refl0_t(-2,-1)": 11,
+    "rot0_refl0_t(-2,-2)": 12,
+    "rot0_refl0_t(-2,0)": 11,
+    "rot0_refl0_t(-2,1)": 11,
+    "rot0_refl0_t(-2,2)": 11,
+    "rot0_refl0_t(-3,0)": 12,
+    "rot0_refl0_t(0,-1)": 11,
+    "rot0_refl0_t(0,-2)": 12,
+    "rot0_refl0_t(0,-3)": 12,
+    "rot0_refl0_t(0,1)": 12,
+    "rot0_refl0_t(0,2)": 11,
+    "rot0_refl0_t(0,3)": 12,
+    "rot0_refl0_t(1,-1)": 11,
+    "rot0_refl0_t(1,-2)": 12,
+    "rot0_refl0_t(1,0)": 12,
+    "rot0_refl0_t(1,1)": 11,
+    "rot0_refl0_t(1,2)": 11,
+    "rot0_refl0_t(2,-1)": 11,
+    "rot0_refl0_t(2,-2)": 12,
+    "rot0_refl0_t(2,0)": 11,
+    "rot0_refl0_t(2,1)": 12,
+    "rot0_refl0_t(2,2)": 12,
+    "rot0_refl0_t(3,0)": 11,
+    "rot0_refl1_t(0,0)": 46,
+    "rot180_refl0_t(0,0)": 45,
+    "rot180_refl1_t(0,0)": 46,
+    "rot270_refl0_t(0,0)": 46,
+    "rot270_refl1_t(0,0)": 46,
+    "rot90_refl0_t(0,0)": 45,
+    "rot90_refl1_t(0,0)": 46
+  }
+}

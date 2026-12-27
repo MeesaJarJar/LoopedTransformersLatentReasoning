@@ -1,0 +1,41 @@
+{
+  "data_seconds": 0.057511600003635976,
+  "run:looped_adaptive_aux__s0": {
+    "wall_seconds": 82.0707706999965,
+    "train_seconds": 77.2925940999994,
+    "eval_seconds": 4.778176599997096,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:halt_ponder_b0__s0": {
+    "wall_seconds": 164.98905989999912,
+    "train_seconds": 164.60708909999812,
+    "eval_seconds": 0.3819708000009996,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:halt_ponder_b01__s0": {
+    "wall_seconds": 161.30807350000396,
+    "train_seconds": 160.94733740000083,
+    "eval_seconds": 0.3607361000031233,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:halt_bce_lh2__s0": {
+    "wall_seconds": 163.19765099999495,
+    "train_seconds": 162.81046219999553,
+    "eval_seconds": 0.38718879999942146,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:halt_ponder_aux_b0__s0": {
+    "wall_seconds": 152.6981897000005,
+    "train_seconds": 152.32246440000017,
+    "eval_seconds": 0.3757253000003402,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "total_seconds": 724.3682400000034,
+  "summary_seconds": 0.04698360000475077,
+  "timings_note": "aggregated from per-run condition artifacts (train+eval seconds; data/summary overhead added); actual external wall for original 4-run pilot ~9.6 min plus 2.6 min follow-up aux arm = ~12.2 min"
+}

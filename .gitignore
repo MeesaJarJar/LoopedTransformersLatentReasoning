@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Run outputs are tracked in this repository: all Phase 1-3 results,
+# checkpoints, summaries and plots under results/ are committed.
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

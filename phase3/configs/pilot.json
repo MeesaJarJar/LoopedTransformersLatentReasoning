@@ -1,0 +1,106 @@
+{
+  "name": "phase3_pilot",
+  "seed": 20261226,
+  "seed_stride": 10007,
+  "seeds": [0],
+  "device": "auto",
+  "cuda_min_free_gb": 8.0,
+  "cuda_max_utilization_pct": 10,
+  "cuda_speed_check": true,
+  "output_dir": "results/phase3/pilot",
+  "model": {
+    "d_model": 64,
+    "n_heads": 4,
+    "d_ff": 128,
+    "dropout": 0.0,
+    "max_seq_len": 48,
+    "loop_enc_scale": 0.1,
+    "halt_hidden": 32
+  },
+  "data": {
+    "m": 6,
+    "pool_seed_offset": 9001,
+    "train_pool_size": 31104,
+    "train_k": [1, 2, 3, 4, 5, 6, 7, 8],
+    "train_size": 6000,
+    "eval_sizes": {"iid": 500, "ood_mid": 500, "ood_long": 500},
+    "eval_k_ranges": {"iid": [1, 8], "ood_mid": [9, 12], "ood_long": [13, 16]},
+    "data_seed_offset": 0
+  },
+  "training": {
+    "epochs": 40,
+    "batch_size": 128,
+    "lr": 0.002,
+    "weight_decay": 0.01,
+    "warmup_frac": 0.05,
+    "min_lr_frac": 0.05,
+    "grad_clip": 1.0,
+    "eval_batch_size": 256,
+    "cot_eval_batch_size": 128,
+    "log_every": 5,
+    "cot_overrides": {
+      "epochs": 20,
+      "log_every": 4
+    }
+  },
+  "cot": {
+    "truncation_fraction": 0.5,
+    "cutoff_budgets": [0, 1, 2, 4, 8, 12, 16]
+  },
+  "halting": {
+    "t_max": 16,
+    "threshold": 0.5,
+    "halt_hidden": 32
+  },
+  "evaluation": {
+    "direct_loop_sweep": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+    "cot_budgets": [0, 1, 2, 4, 8, 12, 16]
+  },
+  "conditions": [
+    {
+      "id": "looped_adaptive_aux",
+      "arch": "looped_adaptive_aux",
+      "n_layers": 8,
+      "aux_lambda": 1.0,
+      "target": "direct",
+      "seed_offset": 8,
+      "loop_sweep": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    },
+    {
+      "id": "halt_ponder_b0",
+      "arch": "halting",
+      "scheme": "ponder",
+      "beta": 0.0,
+      "aux_lambda": 0.0,
+      "target": "direct",
+      "seed_offset": 8
+    },
+    {
+      "id": "halt_ponder_b01",
+      "arch": "halting",
+      "scheme": "ponder",
+      "beta": 0.1,
+      "aux_lambda": 0.0,
+      "target": "direct",
+      "seed_offset": 8
+    },
+    {
+      "id": "halt_bce_lh2",
+      "arch": "halting",
+      "scheme": "bce",
+      "lambda_h": 2.0,
+      "final_ce_weight": 0.0,
+      "target": "direct",
+      "seed_offset": 8
+    },
+    {
+      "id": "halt_ponder_aux_b0",
+      "arch": "halting",
+      "scheme": "ponder",
+      "beta": 0.0,
+      "aux_lambda": 1.0,
+      "target": "direct",
+      "seed_offset": 8
+    }
+  ]
+}

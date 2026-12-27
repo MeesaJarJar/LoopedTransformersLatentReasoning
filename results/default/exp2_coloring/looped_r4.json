@@ -1,0 +1,167 @@
+{
+  "experiment": "exp2_coloring",
+  "condition": "looped_r4",
+  "kind": "looped",
+  "mode": "direct",
+  "model_spec": {
+    "task": "coloring",
+    "variant": "looped",
+    "vocab_size": 29,
+    "max_seq_len": 96,
+    "d_model": 64,
+    "n_heads": 4,
+    "d_ff": 128,
+    "n_layers": 4,
+    "dropout": 0.0
+  },
+  "params": 43712,
+  "num_blocks": 4,
+  "loops": 4,
+  "train_seed": 20261826,
+  "device": "cuda",
+  "train_seconds": 20.19402169999921,
+  "eval_seconds": 0.0805990999997448,
+  "hist": {
+    "epochs": 20,
+    "batch_size": 128,
+    "steps": 1880,
+    "n_samples": 12000,
+    "seed": 20261826,
+    "device": "cuda",
+    "train_seconds": 20.19402169999921,
+    "final_loss": 0.2334640677622024,
+    "loss_history": [
+      {
+        "epoch": 1,
+        "mean_loss": 1.685920796495803,
+        "lr": 0.002,
+        "epoch_seconds": 1.2068655999992188
+      },
+      {
+        "epoch": 2,
+        "mean_loss": 0.9207386361791733,
+        "lr": 0.0019870432382325864,
+        "epoch_seconds": 1.0360820000005333
+      },
+      {
+        "epoch": 3,
+        "mean_loss": 0.7899351887246395,
+        "lr": 0.0019485263796156027,
+        "epoch_seconds": 0.9825673000013921
+      },
+      {
+        "epoch": 4,
+        "mean_loss": 0.666040671632645,
+        "lr": 0.0018855000636461645,
+        "epoch_seconds": 0.9798040999994555
+      },
+      {
+        "epoch": 5,
+        "mean_loss": 0.6150614270504485,
+        "lr": 0.001799683483926574,
+        "epoch_seconds": 1.0633732000005693
+      },
+      {
+        "epoch": 6,
+        "mean_loss": 0.5654477378789414,
+        "lr": 0.0016934174930444542,
+        "epoch_seconds": 1.0576256999993348
+      },
+      {
+        "epoch": 7,
+        "mean_loss": 0.5187028551355322,
+        "lr": 0.0015696007502163057,
+        "epoch_seconds": 0.9712256999991951
+      },
+      {
+        "epoch": 8,
+        "mean_loss": 0.4775976037725489,
+        "lr": 0.0014316106534203214,
+        "epoch_seconds": 0.9498874999990221
+      },
+      {
+        "epoch": 9,
+        "mean_loss": 0.441981444333462,
+        "lr": 0.0012832112127837594,
+        "epoch_seconds": 0.9437813000004098
+      },
+      {
+        "epoch": 10,
+        "mean_loss": 0.40977618985987724,
+        "lr": 0.0011284503781987159,
+        "epoch_seconds": 0.9842035000001488
+      },
+      {
+        "epoch": 11,
+        "mean_loss": 0.3755809544248784,
+        "lr": 0.0009715496218012843,
+        "epoch_seconds": 1.108623500000249
+      },
+      {
+        "epoch": 12,
+        "mean_loss": 0.34626125433343524,
+        "lr": 0.0008167887872162408,
+        "epoch_seconds": 0.9663669000001391
+      },
+      {
+        "epoch": 13,
+        "mean_loss": 0.3210653951193424,
+        "lr": 0.0006683893465796792,
+        "epoch_seconds": 0.9497548999988794
+      },
+      {
+        "epoch": 14,
+        "mean_loss": 0.30235099126683906,
+        "lr": 0.0005303992497836946,
+        "epoch_seconds": 0.9435145999996166
+      },
+      {
+        "epoch": 15,
+        "mean_loss": 0.2841777246683202,
+        "lr": 0.00040658250695554623,
+        "epoch_seconds": 1.028235300000233
+      },
+      {
+        "epoch": 16,
+        "mean_loss": 0.2687883621200602,
+        "lr": 0.00030031651607342625,
+        "epoch_seconds": 1.0638502999991033
+      },
+      {
+        "epoch": 17,
+        "mean_loss": 0.2561376061528287,
+        "lr": 0.0002144999363538355,
+        "epoch_seconds": 0.9457726999989973
+      },
+      {
+        "epoch": 18,
+        "mean_loss": 0.24669337906736008,
+        "lr": 0.0001514736203843971,
+        "epoch_seconds": 0.9575148000003537
+      },
+      {
+        "epoch": 19,
+        "mean_loss": 0.2394168865173421,
+        "lr": 0.0001129567617674138,
+        "epoch_seconds": 0.9964106999996147
+      },
+      {
+        "epoch": 20,
+        "mean_loss": 0.2334640677622024,
+        "lr": 0.0001,
+        "epoch_seconds": 1.0532238000014331
+      }
+    ]
+  },
+  "eval": {
+    "direct": {
+      "n": 1000,
+      "valid_rate": 0.82,
+      "n_valid": 820,
+      "mean_violated_edges": 0.192,
+      "mean_inference_flops": 33459328.0
+    },
+    "budgets": {}
+  },
+  "param_match": null
+}

@@ -1,0 +1,4 @@
+run_id,condition_id,seed_index,seed,arch,target,params,n_layers,d_model,d_ff,epochs,n_samples,batch_size,lr,final_loss,train_seconds,eval_seconds,total_seconds,train_device,eval_device,checkpoint_loaded
+looped_adaptive__s0,looped_adaptive,0,20261234,looped_adaptive,direct,40000,8,64,128,40,6000,128,0.002,0.9690736773166251,47.38750350000191,8.9567440000028,56.34424750000471,cpu,cpu,False
+looped_r8_aux__s0,looped_r8_aux,0,20261234,looped_aux,direct,40000,8,64,128,40,6000,128,0.002,1.9405876499541261,76.21326799999952,2.454600000000937,78.66786800000045,cpu,cpu,False
+looped_adaptive_aux__s0,looped_adaptive_aux,0,20261234,looped_adaptive_aux,direct,40000,8,64,128,40,6000,128,0.002,1.8514285594859021,48.330352400000265,9.992109200000414,58.32246160000068,cpu,cpu,False

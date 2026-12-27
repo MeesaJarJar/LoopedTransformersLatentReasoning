@@ -1,0 +1,55 @@
+{
+  "data_seconds": 0.13220749999891268,
+  "run:looped_r2__s0": {
+    "wall_seconds": 29.347906599999988,
+    "train_seconds": 20.438213400000677,
+    "eval_seconds": 7.590979900000093,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:looped_r8__s0": {
+    "wall_seconds": 57.46397330000036,
+    "train_seconds": 51.744043800001236,
+    "eval_seconds": 5.653566099997988,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:std_c_r2__s0": {
+    "wall_seconds": 18.414423899997928,
+    "train_seconds": 18.071150299998408,
+    "eval_seconds": 0.3199989999993704,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:std_c_r8__s0": {
+    "wall_seconds": 60.40651269999944,
+    "train_seconds": 57.813178500000504,
+    "eval_seconds": 2.456552299998293,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:std_p__s0": {
+    "wall_seconds": 12.984398399999918,
+    "train_seconds": 12.831642900000588,
+    "eval_seconds": 0.1360050000002957,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:cot_l1__s0": {
+    "wall_seconds": 19.34785130000091,
+    "train_seconds": 13.252890600000683,
+    "eval_seconds": 6.020068199999514,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:cot_l2__s0": {
+    "wall_seconds": 26.783645700001216,
+    "train_seconds": 20.97748810000121,
+    "eval_seconds": 5.737357199999678,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "diagnostics_seconds": 0.8314919999975245,
+  "total_seconds": 226.0322202999996,
+  "summary_seconds": 0.06861280000157421
+}

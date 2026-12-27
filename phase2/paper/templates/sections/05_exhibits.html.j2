@@ -1,0 +1,631 @@
+{% from "macros.html.j2" import cite with context %}
+<section class="paper-section" id="sec-5" data-toc-section>
+  <div class="section-head prose">
+    <div class="section-num">Section 5</div>
+    <h2>Mathematical Interlude: Five Interactive Exhibits</h2>
+    <p class="section-dek">Five deterministic laboratories for the objects behind the question: unrolling, symmetry, iteration, contraction, and conditioning. Each is computed live in your browser from explicit formulas; none is a fitted model result.</p>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="prose">
+    <p class="lede">A proof can tell you that a bound holds; an exhibit lets you push the bound until it breaks. The five plates in this section are not evidence about trained Transformers. They are <strong>interactive mathematical objects</strong>—a parameter-and-FLOP calculator, a group-action explorer, a functional-graph lab, a cobweb plot, and a sampling simulator—included because the Phase 2 questions are easier to state once their ingredients can be handled.</p>
+    <p>Each exhibit is labelled <span class="chip toy">Illustrative toy</span> and runs entirely offline. Every chart has a text readout and an accessible data table; reduced-motion settings are respected by the animations. When a Phase 2 theorem or diagnostic later uses one of these constructions, this section supplies the intuition rather than the empirical claim.</p>
+    <div class="callout callout--warn">
+      <span class="callout-label">What these exhibits are not</span>
+      <p>No parameter count, FLOP curve, orbit, fixed point or diversity number below was fitted to model behaviour or imported from Phase 2. They follow from the stated formulas and assumptions. Where a toy simplifies a trained network (for example, assuming a shared block is a one-dimensional affine contraction), the simplification is named in the exhibit itself.</p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       EXHIBIT 1 — UNROLLING & COMPUTE CALCULATOR
+       ===================================================================== -->
+  <section class="exhibit" id="exhibit-unroll" data-exhibit="unroll" aria-labelledby="exhibit-unroll-title">
+    <header class="exhibit-head">
+      <div class="exhibit-kicker">
+        <span class="plate-no">Exhibit 1</span>
+        <span class="kicker-sep">·</span>
+        <span>Live mathematical calculator</span>
+        <span class="chip toy">Illustrative toy</span>
+      </div>
+      <h3 class="exhibit-title" id="exhibit-unroll-title">Unrolling and compute: what does <em>R</em> actually buy?</h3>
+      <p class="exhibit-lede">Apply one block \(R\) times, or stack \(R\) different blocks, or widen one block to match parameters. This calculator uses the exact Phase 1 parameter and FLOP formulas to show why “looped” and “compute-matched” can agree on FLOPs but never on parameters—and how much the answer depends on whether decoding uses a KV cache.</p>
+    </header>
+
+    <div class="exhibit-body">
+      <div class="unroll-arch">
+        <div class="field-legend">
+          <span class="fl-title">Architecture &amp; decoding path</span>
+          <span class="fl-hint">Defaults reproduce the official Phase 1 geometry model at \(R=8\). All changes are live.</span>
+        </div>
+
+        <div class="controls-grid unroll-controls">
+          <div class="control">
+            <label class="control-head" for="unroll-R"><span class="control-name">Loops \(R\)</span><output for="unroll-R" data-unroll-out="R">8</output></label>
+            <input type="range" id="unroll-R" data-unroll="R" min="1" max="16" step="1" value="8" aria-label="Number of loop applications R">
+          </div>
+          <div class="control">
+            <label class="control-head" for="unroll-d_model"><span class="control-name">Width \(d_{\mathrm{model}}\)</span><output for="unroll-d_model" data-unroll-out="d_model">64</output></label>
+            <input type="range" id="unroll-d_model" data-unroll="d_model" min="16" max="128" step="8" value="64" aria-label="Model width d model">
+          </div>
+          <div class="control">
+            <label class="control-head" for="unroll-n_heads"><span class="control-name">Heads \(n_{\mathrm{heads}}\)<small>must divide \(d_{\mathrm{model}}\)</small></span><output for="unroll-n_heads" data-unroll-out="n_heads">4</output></label>
+            <input type="range" id="unroll-n_heads" data-unroll="n_heads" min="1" max="8" step="1" value="4" aria-label="Number of attention heads; snaps to a divisor of d model">
+          </div>
+          <div class="control">
+            <label class="control-head" for="unroll-d_ff"><span class="control-name">FFN width \(d_{\mathrm{ff}}\)</span><output for="unroll-d_ff" data-unroll-out="d_ff">128</output></label>
+            <input type="range" id="unroll-d_ff" data-unroll="d_ff" min="32" max="384" step="16" value="128" aria-label="Feed-forward width d ff">
+          </div>
+          <div class="control">
+            <label class="control-head" for="unroll-vocab"><span class="control-name">Vocabulary \(V\)</span><output for="unroll-vocab" data-unroll-out="vocab">131</output></label>
+            <input type="range" id="unroll-vocab" data-unroll="vocab" min="16" max="256" step="1" value="131" aria-label="Vocabulary size V">
+          </div>
+          <div class="control">
+            <label class="control-head" for="unroll-smax"><span class="control-name">Max sequence \(S_{\max}\)<small>positional capacity</small></span><output for="unroll-smax" data-unroll-out="smax">24</output></label>
+            <input type="range" id="unroll-smax" data-unroll="smax" min="8" max="128" step="1" value="24" aria-label="Maximum sequence length S max">
+          </div>
+        </div>
+
+        <div class="unroll-decode">
+          <div class="control">
+            <label class="control-head" for="unroll-P"><span class="control-name">Prompt length \(P\)<small>tokens fed to first call</small></span><output for="unroll-P" data-unroll-out="P">14</output></label>
+            <input type="range" id="unroll-P" data-unroll="P" min="4" max="96" step="1" value="14" aria-label="Prompt length P">
+          </div>
+          <div class="control">
+            <label class="control-head" for="unroll-G"><span class="control-name">Answer tokens \(G\)<small>direct output length</small></span><output for="unroll-G" data-unroll-out="G">3</output></label>
+            <input type="range" id="unroll-G" data-unroll="G" min="1" max="12" step="1" value="3" aria-label="Number of direct answer tokens G">
+          </div>
+          <div class="control">
+            <label class="control-head" for="unroll-T"><span class="control-name">CoT trace budget \(T\)<small>tokens before forced marker</small></span><output for="unroll-T" data-unroll-out="T">4</output></label>
+            <input type="range" id="unroll-T" data-unroll="T" min="0" max="64" step="1" value="4" aria-label="CoT trace budget T">
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn--ghost btn--small" data-unroll-preset="geometry">Geometry \(R=8\)</button>
+            <button type="button" class="btn btn--ghost btn--small" data-unroll-preset="coloring">Colouring \(R=8\)</button>
+          </div>
+        </div>
+        <div class="warning-line" id="unroll-warning" role="status"></div>
+      </div>
+
+      <div class="stat-strip" aria-label="Live parameter and FLOP summary">
+        <div class="mini-stat accent">
+          <span class="k">Looped-R parameters</span>
+          <span class="v" id="unroll-stat-loop-params">52,416</span>
+          <span class="sub">one shared block × R, plus R·d loop embeddings</span>
+        </div>
+        <div class="mini-stat">
+          <span class="k">Std_c-R parameters</span>
+          <span class="v" id="unroll-stat-stdc-params">286,208</span>
+          <span class="sub">R untied blocks at identical forward FLOPs</span>
+        </div>
+        <div class="mini-stat">
+          <span class="k">Std_p parameters</span>
+          <span class="v" id="unroll-stat-stdp">52,680</span>
+          <span class="sub" id="unroll-stdp-diff">d=56, d_ff=208 · +0.50% vs Looped-R</span>
+        </div>
+        <div class="mini-stat">
+          <span class="k">CoT baseline · no-cache</span>
+          <span class="v" id="unroll-stat-cot">70.45M</span>
+          <span class="sub">untied R-layer base, T trace + forced marker + G answers</span>
+        </div>
+      </div>
+
+      <div class="formula-panel" aria-label="Live formulas">
+        <div class="formula-line"><span class="fl-name"><i class="fl-role"></i>Looped-R</span><span id="unroll-formula-looped"></span></div>
+        <div class="formula-line"><span class="fl-name"><i class="fl-role std_c"></i>Std_c-R</span><span id="unroll-formula-stdc"></span></div>
+        <div class="formula-line"><span class="fl-name"><i class="fl-role std_p"></i>Std_p</span><span id="unroll-formula-stdp"></span></div>
+        <div class="formula-line"><span class="fl-name"><i class="fl-role cot"></i>CoT</span><span id="unroll-formula-cot"></span></div>
+      </div>
+
+      <div class="chart-grid chart-grid--2 unroll-charts">
+        <div class="chart-card">
+          <p class="chart-title">Parameter count by model</p>
+          <div class="plot" id="unroll-params-chart" role="img" aria-label="Live horizontal bar chart of parameter counts for Looped-R, compute-matched Std_c-R, and parameter-matched Std_p."></div>
+        </div>
+        <div class="chart-card">
+          <p class="chart-title">Inference FLOPs: no cache vs optimistic KV cache</p>
+          <div class="plot" id="unroll-flops-chart" role="img" aria-label="Live grouped bar chart of inference FLOPs with and without an optimistic KV cache for Looped-R, Std_c-R, Std_p and a CoT baseline."></div>
+        </div>
+      </div>
+
+      <details class="fold">
+        <summary>Assumptions, exact equations, and KV-cache accounting</summary>
+        <div class="fold-body">
+          <p><strong>Parameters.</strong> <span class="eq-inline">base = d(2V + S_max + 2)</span> collects token embeddings <span class="eq-inline">Vd</span>, positional embeddings <span class="eq-inline">S_max·d</span>, final LayerNorm <span class="eq-inline">2d</span> and untied head <span class="eq-inline">dV</span>. One block is <span class="eq-inline">B = 4d² + 2d·d_ff + 9d + d_ff</span> (all Linear biases included; LM head bias-free). Then <span class="eq-inline">Looped-R = base + B + R·d</span> (the last term is the loop-embedding table), <span class="eq-inline">Std_c-R = base + R·B</span>, and <span class="eq-inline">Std_p = base + B(d′, d_ff′)</span>. <span class="eq-inline">Std_p</span> is chosen by searching Phase 1's grid: <span class="eq-inline">d′ ∈ {48, 56, 64, 72, 80, 96}</span>, <span class="eq-inline">d_ff′ = 64…384</span> in steps of 16, with <span class="eq-inline">d_ff′ ≥ d′</span> and <span class="eq-inline">d′</span> divisible by 4; ties go to fewer parameters. Heads do not enter the parameter count; the heads slider snaps to the largest divisor of <span class="eq-inline">d_model</span> not above the chosen value.</p>
+          <p><strong>FLOPs.</strong> One forward pass over <span class="eq-inline">S</span> tokens with <span class="eq-inline">L</span> effective blocks is <span class="eq-inline">FWD(S; L) = L(8Sd² + 4S²d + 4S·d·d_ff) + 2S·d·V</span>; one multiply-add counts as 2 FLOPs; embeddings, LayerNorm, softmax, GELU and bias additions are excluded.</p>
+          <p><strong>No KV cache.</strong> Direct: forward calls at contexts <span class="eq-inline">P, …, P+G−1</span>. CoT: <span class="eq-inline">T</span> trace calls at <span class="eq-inline">P, …, P+T−1</span>, then after the force-appended marker, <span class="eq-inline">G</span> answer calls at <span class="eq-inline">P+T+1, …, P+T+G</span>. This reproduces Phase 1's geometry CoT path (T=4, G=3 → calls 14, 15, 16, 17, 19, 20, 21) and colouring path at its budgets.</p>
+          <p><strong>Optimistic KV cache.</strong> Pay one prefill at context <span class="eq-inline">P</span>, then for each later generated token process only the single new query against cached keys/values: <span class="eq-inline">INC(S; L) = L(8d² + 4S·d + 4d·d_ff) + 2dV</span>, where <span class="eq-inline">S</span> is the total context after adding that token. This idealisation charges no cache memory, bandwidth, or kernel overhead, and still counts the LM head on one token. It is a lower bound on cached decoding cost, not a benchmark.</p>
+          <p><strong>CoT baseline.</strong> The CoT bars use an <em>untied R-layer</em> base with the same width as the looped model, plus T trace tokens and a forced answer marker. At R=8 this matches the architecture class of the Phase 1 CoT baseline; for R≠8 it is the natural same-depth comparison, not the fixed 8-layer Phase 1 model. Early marker emission is ignored. Warnings appear when the decode path exceeds <span class="eq-inline">S_max</span> positional capacity.</p>
+        </div>
+      </details>
+
+      <div class="subhead" style="margin-top:16px">
+        <h4>Accessible readout</h4>
+        <span class="subhead-note">Live values for the current sliders</span>
+      </div>
+      <div class="exhibit-table-wrap">
+        <table class="exhibit-table" aria-label="Live parameter and FLOP comparison for the four model variants">
+          <thead>
+            <tr><th class="left" scope="col">Model</th><th scope="col">Parameters</th><th scope="col">No-cache FLOPs (exact)</th><th scope="col">No-cache FLOPs</th><th scope="col">Optimistic-KV FLOPs</th><th scope="col">KV saving</th></tr>
+          </thead>
+          <tbody id="unroll-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer class="exhibit-foot">
+      <p><span class="chip toy">Illustrative toy</span> &nbsp;A deterministic accounting calculator, not a hardware benchmark. Parameter and FLOP formulas match <span class="mono">src/models.py</span> and <span class="mono">src/flops.py</span>. The no-cache default reproduces the official Phase 1 geometry numbers; the KV-cache branch is an explicit optimistic idealisation.</p>
+    </footer>
+  </section>
+
+  <!-- =====================================================================
+       EXHIBIT 2 — D4 GEOMETRY EXPLORER
+       ===================================================================== -->
+  <section class="exhibit" id="exhibit-d4" data-exhibit="d4" aria-labelledby="exhibit-d4-title">
+    <header class="exhibit-head">
+      <div class="exhibit-kicker">
+        <span class="plate-no">Exhibit 2</span>
+        <span class="kicker-sep">·</span>
+        <span>Group-action explorer</span>
+        <span class="chip toy">Illustrative toy</span>
+      </div>
+      <h3 class="exhibit-title" id="exhibit-d4-title">The \(D_4\) geometry explorer: one isometry, four panels</h3>
+      <p class="exhibit-lede">Pick a rotation or reflection from \(D_4\), add a translation, and watch the same hidden isometry map \(A \to B\) and \(C \to D\). Step through the linear part and the translation separately; click any cell of the Cayley table to compose elements.</p>
+    </header>
+
+    <div class="exhibit-body">
+      <div class="d4-controls no-print">
+        <div class="d4-translate">
+          <div>
+            <label class="field-label" for="d4-preset">Example pair (A, C)</label>
+            <select id="d4-preset">
+              <option value="triangle" selected>Wing triangle</option>
+              <option value="corner">Skewed corner</option>
+            </select>
+          </div>
+          <div class="control">
+            <label class="control-head" for="d4-dr"><span class="control-name">Row shift \(dr\)</span><output for="d4-dr" id="d4-dr-out">+1</output></label>
+            <input type="range" id="d4-dr" min="-1" max="1" step="1" value="1" aria-label="Row translation dr for the isometry">
+          </div>
+          <div class="control">
+            <label class="control-head" for="d4-dc"><span class="control-name">Column shift \(dc\)</span><output for="d4-dc" id="d4-dc-out">−1</output></label>
+            <input type="range" id="d4-dc" min="-1" max="1" step="1" value="-1" aria-label="Column translation dc for the isometry">
+          </div>
+        </div>
+
+        <div class="d4-transforms">
+          <span class="field-label" id="d4-linear-label">\(D_4\) linear part \(M\) <span class="small" style="text-transform:none;letter-spacing:0;font-weight:500">(centred coordinates, matching Phase 1)</span></span>
+          <div class="d4-radio-grid" role="radiogroup" aria-labelledby="d4-linear-label">
+            <input class="d4-radio" type="radio" name="d4-element" id="d4-el-0" value="0"><label class="d4-radio-label" for="d4-el-0">I<small>identity</small></label>
+            <input class="d4-radio" type="radio" name="d4-element" id="d4-el-1" value="1" checked><label class="d4-radio-label" for="d4-el-1">R90<small>k = 1</small></label>
+            <input class="d4-radio" type="radio" name="d4-element" id="d4-el-2" value="2"><label class="d4-radio-label" for="d4-el-2">R180<small>k = 2</small></label>
+            <input class="d4-radio" type="radio" name="d4-element" id="d4-el-3" value="3"><label class="d4-radio-label" for="d4-el-3">R270<small>k = 3</small></label>
+            <input class="d4-radio" type="radio" name="d4-element" id="d4-el-4" value="4"><label class="d4-radio-label" for="d4-el-4">F↔<small>left–right</small></label>
+            <input class="d4-radio" type="radio" name="d4-element" id="d4-el-5" value="5"><label class="d4-radio-label" for="d4-el-5">F↕<small>up–down</small></label>
+            <input class="d4-radio" type="radio" name="d4-element" id="d4-el-6" value="6"><label class="d4-radio-label" for="d4-el-6">F╲<small>main diag.</small></label>
+            <input class="d4-radio" type="radio" name="d4-element" id="d4-el-7" value="7"><label class="d4-radio-label" for="d4-el-7">F╱<small>anti-diag.</small></label>
+          </div>
+          <p class="small" style="margin:2px 0 0">Translations are limited to \(\pm 1\) here so every preset stays in-board; Phase 1 also used larger feasible shifts.</p>
+        </div>
+
+        <div class="d4-actions-col">
+          <button type="button" class="btn btn--primary btn--small" id="d4-play">Play A→B</button>
+          <button type="button" class="btn btn--small" id="d4-step">Step transform</button>
+          <span class="stage-chip" id="d4-stage-chip" role="status">complete</span>
+        </div>
+      </div>
+
+      <div class="d4-analogy-bar">
+        <span class="analogy-expression"><b>A</b> : B :: <b>C</b> : D</span>
+        <span class="analogy-note">Four separate 5×5 boards. The same hidden isometry \(g\) maps \(A \to B\) and \(C \to D\).</span>
+      </div>
+      <div class="d4-panels" id="d4-panels"></div>
+
+      <div class="d4-readout-card">
+        <div class="formula-line"><span class="fl-name">Current transform</span><span id="d4-g-formula"></span></div>
+        <div id="d4-cells-readout"></div>
+      </div>
+
+      <div class="d4-lower">
+        <div>
+          <div class="subhead">
+            <h4>Cayley table of \(D_4\)</h4>
+            <span class="subhead-note">rows \(g\) ∘ columns \(h\); hover or click a cell</span>
+          </div>
+          <div class="cayley-wrap" id="d4-cayley" tabindex="0" role="region" aria-label="Cayley table of D4; on narrow screens scroll horizontally inside this region to see all columns"></div>
+          <p class="cayley-scroll-hint no-print">On narrow screens, scroll horizontally inside the table region to see all eight columns.</p>
+          <div class="compose-readout" id="d4-compose-readout" aria-live="polite"></div>
+        </div>
+        <div class="explainer-card">
+          <h4>Why three coloured points pin down an isometry</h4>
+          <p>\(D_4\) is the symmetry group of the square: four rotations (including the identity) and four reflections, so \(|D_4| = 8\). Adding grid translations gives the semidirect product \(D_4 \ltimes \mathbb{Z}^2\): if \(g=(M_g,t_g)\) and \(h=(M_h,t_h)\), then</p>
+          \[
+            g\circ h=(M_gM_h,\; M_g t_h+t_g),
+          \]
+          <p>so order matters because a translation is rotated by whatever linear part follows it. In the grid task, an isometry of the plane is fixed by the images of any three non-collinear points; colour labels tell us which source point maps to which image, so a non-collinear coloured triple \(A\) and its image \(B\) determine \(g\) uniquely.</p>
+          <p><strong>Why the OOD split was hard.</strong> Training contained only pure rotations/reflections (7 non-identity classes, zero translation) and pure translations (28 feasible classes, identity linear part). The held-out split is the 196 feasible products with both parts non-identity. A model that learned each family separately still has to <em>compose</em> \(M\) and \(t\) zero-shot—exactly what the 0.1–1.9% OOD exact matches show it did not do. This exhibit lets you perform that composition by hand.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="exhibit-foot">
+      <p><span class="chip toy">Illustrative toy</span> &nbsp;A deterministic group-action explorer using the same \(D_4\) matrix order as Phase 1 <span class="mono">src/tasks_geometry.py</span>. Coordinates are 0-based \((r,c)\) cells on a 5×5 board. Grid classes are those of the official geometry split (7 pure \(D_4\), 28 pure translations, 196 held-out compositions).</p>
+    </footer>
+  </section>
+
+  <!-- =====================================================================
+       EXHIBIT 3 — FINITE-FUNCTION / POINTER-CHASING LAB
+       ===================================================================== -->
+  <section class="exhibit" id="exhibit-pointer" data-exhibit="pointer" aria-labelledby="exhibit-pointer-title">
+    <header class="exhibit-head">
+      <div class="exhibit-kicker">
+        <span class="plate-no">Exhibit 3</span>
+        <span class="kicker-sep">·</span>
+        <span>Discrete dynamics lab</span>
+        <span class="chip toy">Illustrative toy</span>
+      </div>
+      <h3 class="exhibit-title" id="exhibit-pointer-title">Finite functions and pointer chasing: tails, cycles, and \(f^k(s)\)</h3>
+      <p class="exhibit-lede">A function on six nodes is also a directed graph, and repeated application from a start node traces an orbit. Edit the map, choose \(s\) and \(k\), and watch the orbit reveal where it enters a cycle. The closed form is why \(f^k(s)\) can be computed without walking \(k\) steps—and why an iterative latent model would need to implement something like it.</p>
+    </header>
+
+    <div class="exhibit-body">
+      <div class="pointer-toolbar no-print">
+        <div class="toolbar-group">
+          <button type="button" class="btn btn--small" data-pf-action="random-map">Random map</button>
+          <button type="button" class="btn btn--small" data-pf-action="random-perm">Random permutation</button>
+          <button type="button" class="btn btn--ghost btn--small" data-pf-action="reset">Reset example</button>
+        </div>
+        <label class="checkbox-row"><input type="checkbox" id="pf-perm"> Permutation (bijective map)</label>
+      </div>
+
+      <div class="pointer-grid">
+        <div class="pf-graph-card">
+          <div class="subhead">
+            <h4>Functional graph</h4>
+            <span class="subhead-note">arrow \(i \to f(i)\)</span>
+          </div>
+          <svg id="pf-graph" viewBox="0 0 420 390" role="img" aria-label="Functional graph on six nodes"></svg>
+          <div class="pf-graph-foot">
+            <span class="pf-key">
+              <span><i></i>edge</span>
+              <span><i class="orbit"></i>revealed orbit</span>
+              <span><i class="current"></i>current step</span>
+            </span>
+            <span>6 nodes</span>
+          </div>
+        </div>
+
+        <div class="pf-side">
+          <div class="pf-panel">
+            <h4>Orbit control</h4>
+            <div class="pf-row">
+              <span class="pf-label">Start \(s\)</span>
+              <div class="pf-node-picker" id="pf-start-picker" role="group" aria-label="Start node"></div>
+            </div>
+            <div class="pf-row">
+              <label class="pf-label" for="pf-k">Exponent \(k\)</label>
+              <div class="pf-k-control">
+                <input type="range" id="pf-k" min="0" max="16" step="1" value="5" aria-label="Exponent k, number of applications of f">
+                <output class="pf-k-output" id="pf-k-out" for="pf-k">k = 5</output>
+              </div>
+            </div>
+            <div class="actions no-print">
+              <button type="button" class="btn btn--primary btn--small" id="pf-play">Play orbit</button>
+              <button type="button" class="btn btn--small" id="pf-step" title="Advance the revealed orbit by one application; wraps to x0 after xk">Step +1</button>
+            </div>
+          </div>
+
+          <div class="pf-panel">
+            <h4>Revealed orbit</h4>
+            <div class="pf-orbit-chips" id="pf-orbit-chips" aria-live="polite"></div>
+            <div class="pf-result">
+              <span class="pf-result-expr" id="pf-result-expr">f^5(3) = 2</span>
+              <span class="pf-result-note" id="pf-result-note"></span>
+            </div>
+          </div>
+
+          <div class="pf-panel">
+            <h4>Tail, cycle, and closed form</h4>
+            <div class="pf-decomp-grid">
+              <div class="pf-decomp">
+                <span class="pd-k">Tail length \(\mu\)</span>
+                <span class="pd-v" id="pf-mu">1</span>
+                <span class="pd-sub" id="pf-mu-sub"></span>
+              </div>
+              <div class="pf-decomp">
+                <span class="pd-k">Cycle length \(\lambda\)</span>
+                <span class="pd-v" id="pf-lam">3</span>
+                <span class="pd-sub" id="pf-lam-sub"></span>
+              </div>
+              <div class="pf-decomp">
+                <span class="pd-k" id="pf-cycle-k">Cycles in map</span>
+                <span class="pd-v" id="pf-cycle-v">3 + 2</span>
+                <span class="pd-sub" id="pf-cycle-sub"></span>
+              </div>
+            </div>
+            <div class="pf-closed-form">
+              <strong>Closed form.</strong> With \(x_t=f^t(s)\), tail length \(\mu\) and cycle length \(\lambda\):
+              \[
+                f^k(s)=
+                \begin{cases}
+                  x_k, & k \lt \mu,\\[2pt]
+                  x_{\mu+((k-\mu)\bmod \lambda)}, & k \ge \mu.
+                \end{cases}
+              \]
+              <div>Here: <span class="pf-cf-math" id="pf-cf-math"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pointer-lower">
+        <div class="pf-editor-card">
+          <div class="subhead">
+            <h4>Function editor</h4>
+            <span class="subhead-note">click a cell to set \(f(i)=j\)</span>
+          </div>
+          <div class="pf-editor-wrap" id="pf-editor"></div>
+          <p class="small" style="margin:8px 0 0">Rows are nodes \(i\); columns are targets \(j\). In permutation mode, choosing a target already used by another node swaps their images so the map stays bijective.</p>
+        </div>
+        <div class="pf-explain-card">
+          <h4>Task intuition for Phase 2</h4>
+          <p>Pointer chasing asks for \(f^k(s)\): start at \(s\), apply the same map \(k\) times, return the node reached. Because the state space is finite, every orbit is a transient tail of length \(\mu\) feeding into a cycle of length \(\lambda\). Once on the cycle, applying \(f\) is just addition modulo \(\lambda\), which gives the closed form above.</p>
+          <p>This is a clean test bed for <em>latent iteration</em>. A looped model that applies one block \(R\) times might learn to simulate \(f^k\) inside its hidden state without writing intermediate nodes; increasing \(k\) beyond the number of nodes forces it to exploit periodicity rather than memorise a path. Phase 2 pointer-chasing results and diagnostics are reported in <a href="#sec-6-2">§6.2</a>–<a href="#sec-6-3">§6.3</a>; this exhibit is a standalone mathematical lab and <strong>reports no model results</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="exhibit-foot">
+      <p><span class="chip toy">Illustrative toy</span> &nbsp;A deterministic finite-function lab on \(m=6\) nodes. Tail/cycle decomposition and permutation cycle type are exact; the Phase 2 task-intuition link is prospective, not an empirical claim.</p>
+    </footer>
+  </section>
+
+  <!-- =====================================================================
+       EXHIBIT 4 — CONTRACTION / FIXED-POINT LAB
+       ===================================================================== -->
+  <section class="exhibit" id="exhibit-contraction" data-exhibit="contraction" aria-labelledby="exhibit-contraction-title">
+    <header class="exhibit-head">
+      <div class="exhibit-kicker">
+        <span class="plate-no">Exhibit 4</span>
+        <span class="kicker-sep">·</span>
+        <span>Dynamical systems lab</span>
+        <span class="chip toy">Illustrative toy</span>
+      </div>
+      <h3 class="exhibit-title" id="exhibit-contraction-title">Contraction and fixed points: when does iteration settle?</h3>
+      <p class="exhibit-lede">Iterate the affine map \(x_{t+1}=a x_t+b\). When \(|a|\lt 1\), Banach's contraction principle gives a unique fixed point, geometric convergence, and an explicit error bound. When \(|a|\ge 1\), the picture breaks—and that warning matters before borrowing the picture for Transformer loops.</p>
+    </header>
+
+    <div class="exhibit-body">
+      <div class="cf-controls">
+        <div class="controls-grid">
+          <div class="control">
+            <label class="control-head" for="cf-a"><span class="control-name">Slope \(a\)</span><output for="cf-a" data-cf-out="a">0.60</output></label>
+            <input type="range" id="cf-a" min="-1.2" max="1.2" step="0.05" value="0.6" aria-label="Slope a of the affine map; contraction when absolute value is less than 1">
+          </div>
+          <div class="control">
+            <label class="control-head" for="cf-b"><span class="control-name">Intercept \(b\)</span><output for="cf-b" data-cf-out="b">0.8</output></label>
+            <input type="range" id="cf-b" min="-2" max="3" step="0.1" value="0.8" aria-label="Intercept b of the affine map">
+          </div>
+          <div class="control">
+            <label class="control-head" for="cf-x0"><span class="control-name">Start \(x_0\)</span><output for="cf-x0" data-cf-out="x0">-1.5</output></label>
+            <input type="range" id="cf-x0" min="-2" max="3" step="0.1" value="-1.5" aria-label="Starting value x zero">
+          </div>
+          <div class="control">
+            <label class="control-head" for="cf-T"><span class="control-name">Iterations \(T\)</span><output for="cf-T" data-cf-out="T">10</output></label>
+            <input type="range" id="cf-T" min="3" max="24" step="1" value="10" aria-label="Number of iterations T">
+          </div>
+        </div>
+        <div class="cf-controls-footer">
+          <div class="cf-presets">
+            <span class="preset-label">Presets</span>
+            <button type="button" class="btn btn--ghost btn--small" data-cf-preset="contractive">Contractive</button>
+            <button type="button" class="btn btn--ghost btn--small" data-cf-preset="slow">Slow (a = 0.95)</button>
+            <button type="button" class="btn btn--ghost btn--small" data-cf-preset="expansive">Expansive (a = 1.05)</button>
+          </div>
+          <div class="actions no-print">
+            <button type="button" class="btn btn--primary btn--small" id="cf-play">Play iterates</button>
+            <button type="button" class="btn btn--small" id="cf-step">Step +1</button>
+            <button type="button" class="btn btn--ghost btn--small" id="cf-show">Show all</button>
+            <span class="cf-status" id="cf-status" role="status">Contraction · |a| &lt; 0.95</span>
+          </div>
+        </div>
+        <div class="warning-line" id="cf-warning" role="status"></div>
+      </div>
+
+      <div class="stat-strip" aria-label="Fixed-point and error summary">
+        <div class="mini-stat accent">
+          <span class="k">Fixed point \(x^*\)</span>
+          <span class="v" id="cf-stat-fixed">2.000</span>
+          <span class="sub">\(x^* = b/(1-a)\) when \(a \ne 1\)</span>
+        </div>
+        <div class="mini-stat">
+          <span class="k">Current iterate</span>
+          <span class="v" id="cf-stat-xr">1.979</span>
+          <span class="sub" id="cf-stat-xr-sub">x at current iteration</span>
+        </div>
+        <div class="mini-stat">
+          <span class="k">Actual error</span>
+          <span class="v" id="cf-stat-err">0.0212</span>
+          <span class="sub" id="cf-stat-err-sub">|x − x*|</span>
+        </div>
+        <div class="mini-stat">
+          <span class="k">A priori bound \(B_t\)</span>
+          <span class="v" id="cf-stat-bound">0.0212</span>
+          <span class="sub" id="cf-stat-bound-sub">bound at current iteration</span>
+        </div>
+      </div>
+
+      <div class="pf-closed-form" id="cf-ineq" style="margin-top:0"></div>
+
+      <div class="chart-grid chart-grid--2 cf-charts">
+        <div class="chart-card">
+          <p class="chart-title">Cobweb plot · current iterate in teal</p>
+          <div class="plot" id="cf-cobweb" role="img" aria-label="Cobweb plot of the affine map f of x equals a x plus b, the diagonal y equals x, the revealed orbit staircase, and the fixed point."></div>
+        </div>
+        <div class="chart-card">
+          <p class="chart-title">Distance to fixed point (log scale)</p>
+          <div class="plot" id="cf-error" role="img" aria-label="Log-scale line chart of actual error to the fixed point and the geometric a priori error bound over iterations."></div>
+        </div>
+      </div>
+
+      <details class="fold">
+        <summary>Why the bound holds—and why a trained Transformer block need not be a contraction</summary>
+        <div class="fold-body">
+          <p><strong>The 1-D calculation.</strong> For \(a \ne 1\), the unique fixed point is \(x^*=b/(1-a)\). Subtracting \(x^*\) from \(x_{t+1}=a x_t+b\) gives \(x_{t+1}-x^*=a(x_t-x^*)\), so \(e_t=|x_t-x^*|=|a|^t e_0\). The a priori bound follows from \(e_0=|x_0-x^*|=|x_1-x_0|/|1-a|\): when \(L=|a|\lt 1\), <span class="eq-inline">e_t ≤ L^t/(1−L)·|x_1−x_0|</span>. When \(0\le a\lt 1\) this one-dimensional affine bound is attained with equality at every \(t\) whenever \(x_0\ne x^*\) (error/bound = 1); for \(a\lt 0\) it is still valid but looser than the actual error. At \(|a|=1\) the map is neutral (identity or oscillation, or a drift with no fixed point); at \(|a|\gt 1\) a fixed point may exist but is repelling. The cobweb staircase alternates vertical moves to the graph of \(f\) with horizontal moves back to \(y=x\).</p>
+          <p><strong>Why not a Transformer theorem.</strong> A looped block iterates \(h_{r+1}=F_\theta(h_r+e_r)\): \(F_\theta\) is nonlinear, its loop-step embedding \(e_r\) changes with \(r\), and trained residual networks are not guaranteed to be nonexpansive. Phase 1 Looped-R8 even underfits relative to R2/R4, showing iteration dynamics depend on optimisation. This exhibit is a best-case mathematical analogy—useful for intuition about fixed points, rates and error certificates, not a claim that trained blocks contract.</p>
+        </div>
+      </details>
+
+      <div class="subhead" style="margin-top:16px">
+        <h4>Iteration table</h4>
+        <span class="subhead-note">Rows for \(t=0,\dots,T\); current row highlighted</span>
+      </div>
+      <div class="exhibit-table-wrap" style="max-height:390px;overflow-y:auto">
+        <table class="exhibit-table" aria-label="Iterates, actual error, and a priori bound for each iteration">
+          <thead><tr><th class="left" scope="col">\(t\)</th><th scope="col">\(x_t\)</th><th scope="col">Actual \(|x_t-x^*|\)</th><th scope="col">Bound \(B_t\)</th></tr></thead>
+          <tbody id="cf-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer class="exhibit-foot">
+      <p><span class="chip toy">Illustrative toy</span> &nbsp;A deterministic one-dimensional affine iteration. Contraction, fixed point and bound are exact mathematical facts for this toy; they are not asserted for trained Transformer blocks. The cobweb and error plots are rendered from the live iterates.</p>
+    </footer>
+  </section>
+
+  <!-- =====================================================================
+       EXHIBIT 5 — CONDITIONAL-DIVERSITY SIMULATOR
+       ===================================================================== -->
+  <section class="exhibit" id="exhibit-diversity" data-exhibit="diversity" aria-labelledby="exhibit-diversity-title">
+    <header class="exhibit-head">
+      <div class="exhibit-kicker">
+        <span class="plate-no">Exhibit 5</span>
+        <span class="kicker-sep">·</span>
+        <span>Sampling &amp; conditioning simulator</span>
+        <span class="chip toy">Illustrative toy</span>
+      </div>
+      <h3 class="exhibit-title" id="exhibit-diversity-title">Conditional diversity when validity is not matched</h3>
+      <p class="exhibit-lede">Two toy models share the <em>exact same</em> distribution over valid outputs but differ in how often they produce a valid output at all. Draw a fixed budget of samples, keep the first \(K\) valid ones, and watch conditional diversity move even though nothing about the valid-output law changed.</p>
+    </header>
+
+    <div class="exhibit-body">
+      <div class="div-controls">
+        <div class="controls-grid">
+          <div class="control">
+            <label class="control-head" for="div-n"><span class="control-name">Valid states \(N\)</span><output for="div-n" data-div-out="n">8</output></label>
+            <input type="range" id="div-n" min="2" max="12" step="1" value="8" aria-label="Number of valid states N">
+          </div>
+          <div class="control">
+            <label class="control-head" for="div-m"><span class="control-name">Draw budget \(M\)</span><output for="div-m" data-div-out="m">64</output></label>
+            <input type="range" id="div-m" min="16" max="128" step="8" value="64" aria-label="Draws per simulated graph M">
+          </div>
+          <div class="control">
+            <label class="control-head" for="div-k"><span class="control-name">Valid target \(K\)</span><output for="div-k" data-div-out="k">8</output></label>
+            <input type="range" id="div-k" min="1" max="16" step="1" value="8" aria-label="Valid samples collected per graph K">
+          </div>
+          <div class="control">
+            <label class="control-head" for="div-dist"><span class="control-name">Conditional law \(q\)</span></label>
+            <select id="div-dist" aria-label="Conditional distribution over valid states">
+              <option value="skewed" selected>Skewed (temperature τ)</option>
+              <option value="uniform">Uniform</option>
+            </select>
+          </div>
+          <div class="control">
+            <label class="control-head" for="div-tau"><span class="control-name">Temperature τ<small>lower = more peaked</small></span><output for="div-tau" data-div-out="tau">1.0</output></label>
+            <input type="range" id="div-tau" min="0.2" max="5" step="0.1" value="1" aria-label="Temperature tau for the skewed conditional distribution; lower is more concentrated">
+          </div>
+        </div>
+
+        <div class="div-controls-row2">
+          <div class="div-p-sliders">
+            <div class="control p-a">
+              <label class="control-head" for="div-pa"><span class="control-name">Model A · validity probability \(p_A\)</span><output for="div-pa" data-div-out="pa">0.82</output></label>
+              <input type="range" id="div-pa" min="0.02" max="0.99" step="0.01" value="0.82" aria-label="Model A validity probability">
+            </div>
+            <div class="control p-b">
+              <label class="control-head" for="div-pb"><span class="control-name">Model B · validity probability \(p_B\)</span><output for="div-pb" data-div-out="pb">0.14</output></label>
+              <input type="range" id="div-pb" min="0.02" max="0.99" step="0.01" value="0.14" aria-label="Model B validity probability">
+            </div>
+          </div>
+          <div class="actions no-print">
+            <button type="button" class="btn btn--small" id="div-resample">Resample simulation</button>
+          </div>
+        </div>
+
+        <div class="div-q-preview">
+          <div class="q-bars-wrap">
+            <div class="q-bars" id="div-qbars" role="img" aria-label="Conditional distribution over valid states"></div>
+            <div class="q-scale" id="div-qscale"></div>
+          </div>
+          <div class="q-caption" id="div-qdesc"></div>
+        </div>
+      </div>
+
+      <div class="div-model-grid">
+        <div class="div-model-card model-a">
+          <div class="div-model-head">
+            <span class="div-model-name" id="div-model-a-name">Model A · higher validity</span>
+            <span class="div-model-sub" id="div-model-a-sub">p_valid = 0.82</span>
+          </div>
+          <div class="div-metrics">
+            <div class="div-metric raw"><span class="dm-k">Raw validity (exact)</span><span class="dm-v" data-div-stat="A.raw">82.0%</span></div>
+            <div class="div-metric"><span class="dm-k">Reach K (exact)</span><span class="dm-v" data-div-stat="A.reach">100.0%</span></div>
+            <div class="div-metric"><span class="dm-k">Valid samples collected</span><span class="dm-v" data-div-stat="A.collected">8.0 / 8</span></div>
+            <div class="div-metric"><span class="dm-k">Unique valid · given ≥1</span><span class="dm-v" data-div-stat="A.unique">–</span><span class="dm-se" data-div-se="A.unique"></span></div>
+            <div class="div-metric"><span class="dm-k">Coverage · given ≥1</span><span class="dm-v" data-div-stat="A.coverage">–</span><span class="dm-se" data-div-se="A.coverage"></span></div>
+            <div class="div-metric"><span class="dm-k">Norm. entropy · given ≥1</span><span class="dm-v" data-div-stat="A.entropy">–</span><span class="dm-se" data-div-se="A.entropy"></span></div>
+          </div>
+        </div>
+        <div class="div-model-card model-b">
+          <div class="div-model-head">
+            <span class="div-model-name" id="div-model-b-name">Model B · lower validity</span>
+            <span class="div-model-sub" id="div-model-b-sub">p_valid = 0.14</span>
+          </div>
+          <div class="div-metrics">
+            <div class="div-metric raw"><span class="dm-k">Raw validity (exact)</span><span class="dm-v" data-div-stat="B.raw">14.0%</span></div>
+            <div class="div-metric"><span class="dm-k">Reach K (exact)</span><span class="dm-v" data-div-stat="B.reach">–</span></div>
+            <div class="div-metric"><span class="dm-k">Valid samples collected</span><span class="dm-v" data-div-stat="B.collected">–</span></div>
+            <div class="div-metric"><span class="dm-k">Unique valid · given ≥1</span><span class="dm-v" data-div-stat="B.unique">–</span><span class="dm-se" data-div-se="B.unique"></span></div>
+            <div class="div-metric"><span class="dm-k">Coverage · given ≥1</span><span class="dm-v" data-div-stat="B.coverage">–</span><span class="dm-se" data-div-se="B.coverage"></span></div>
+            <div class="div-metric"><span class="dm-k">Norm. entropy · given ≥1</span><span class="dm-v" data-div-stat="B.entropy">–</span><span class="dm-se" data-div-se="B.entropy"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="div-verdict" id="div-verdict" role="status"></div>
+
+      <div class="chart-grid" style="margin-top:16px">
+        <div class="chart-card">
+          <p class="chart-title">Protocol health and conditional diversity, on a common 0–1 scale</p>
+          <div class="plot" id="div-bars-chart" role="img" aria-label="Grouped bar chart comparing Model A and Model B on exact raw validity, exact reach-K, conditional coverage, and conditional normalised entropy."></div>
+        </div>
+      </div>
+
+      <p class="small" id="div-mc-note" style="margin-top:12px"></p>
+
+      <details class="fold">
+        <summary>The protocol being simulated, in equations</summary>
+        <div class="fold-body">
+          <p><strong>Generative story.</strong> Each draw is valid with probability \(p\) independently. Conditional on validity, its state is drawn i.i.d. from \(q=(q_1,\dots,q_N)\). For a uniform law \(q_i=1/N\); for the skewed law \(q_i \propto \exp[-(i-1)/((N-1)\tau)]\) with states ordered from most to least likely. We simulate \(R=1{,}500\) graphs per model with a common seed. For each graph: draw \(V\sim\mathrm{Binomial}(M,p)\) valid samples among \(M\) draws; collect \(C=\min(V,K)\) of them; discard the graph from conditional metrics if \(V=0\).</p>
+          <p><strong>Exact quantities.</strong> Raw validity is exactly \(p\). The probability of collecting all \(K\) valid samples is <span class="eq-inline">P(V ≥ K) = 1 − Σ<sub>v=0</sub><sup>K−1</sup> C(M,v) p<sup>v</sup>(1−p)<sup>M−v</sup></span>, evaluated in log space. If \(V=0\) the graph never contributes to conditional columns; if \(0\lt V\lt K\), it contributes only \(V\) samples. This mirrors the Phase 1 diversity protocol, where conditional means are over graphs with at least one valid sample and short graphs contribute fewer draws.</p>
+          <p><strong>Conditional columns.</strong> For a graph with \(C\ge 1\) collected valid samples and empirical counts \(c_i\), unique valid \(U=\#\{i:c_i\gt 0\}\), coverage \(=U/N\), and normalised entropy <span class="eq-inline">H<sub>norm</sub> = −Σ<sub>i</sub>(c<sub>i</sub>/C) ln(c<sub>i</sub>/C) / ln(min(K,N))</span> (set to 0 when \(C=1\) or \(K=1\)). Means and standard errors are over simulated graphs with \(V\ge 1\). All reported conditional numbers are Monte Carlo estimates with the stated seed, not exact expectations.</p>
+          <p><strong>What is—and is not—being claimed.</strong> The simulator isolates a measurement artefact: with the <em>same</em> conditional law \(q\), lowering raw validity reduces how many valid samples are collected and can lower measured conditional diversity. It is illustrative of the Phase 1 caveat, not a model of any particular Phase 1 row, and its uniform/skewed \(q\) and binomial validity are deliberately simple.</p>
+        </div>
+      </details>
+
+      <div class="subhead" style="margin-top:16px">
+        <h4>Accessible readout</h4>
+        <span class="subhead-note">Exact raw validity and reach-K; Monte Carlo for conditional columns</span>
+      </div>
+      <div class="exhibit-table-wrap">
+        <table class="exhibit-table" aria-label="Conditional diversity simulation readout for Model A and Model B">
+          <thead><tr><th class="left" scope="col">Quantity</th><th scope="col">Model A</th><th scope="col">Model B</th></tr></thead>
+          <tbody id="div-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer class="exhibit-foot">
+      <p><span class="chip toy">Illustrative toy</span> &nbsp;A seeded Monte Carlo demonstration of conditioning on validity. It is not fitted to Phase 1 or Phase 2 numbers; its only purpose is to make the protocol caveat in Section 3.5 and Table 6 tangible. Resampling advances the shared seed for both models.</p>
+    </footer>
+  </section>
+</section>

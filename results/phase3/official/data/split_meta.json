@@ -1,0 +1,219 @@
+{
+  "dataset_schema": "phase3-clean-table-disjoint-v1",
+  "task": "iterated_finite_function_m6",
+  "base_seed": 20261226,
+  "pool_seed": 20270227,
+  "pool_seed_offset": 9001,
+  "pool_rule": "random.Random(base_seed + pool_seed_offset).shuffle(list(range(46656))); first train_pool_size IDs sorted -> train pool, remaining sorted -> eval pool",
+  "train_pool_size": 31104,
+  "eval_pool_size": 15552,
+  "train_pool_sha256": "cefcbc6e8399f37d8df6ca173666913aba8fd042df211542a6c05024163a1355",
+  "eval_pool_sha256": "d405eadc514f9c254abf6425f320e149f931d43b4282500aa27b96ad8484456d",
+  "rng_offsets": {
+    "iid": 101,
+    "ood_mid": 102,
+    "ood_long": 103,
+    "train": 104
+  },
+  "m": 6,
+  "n_tables": 46656,
+  "vocab_size": 50,
+  "max_seq_len": 48,
+  "train_k": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "eval_k_ranges": {
+    "iid": [
+      1,
+      8
+    ],
+    "ood_mid": [
+      9,
+      12
+    ],
+    "ood_long": [
+      13,
+      16
+    ]
+  },
+  "requested_sizes": {
+    "train": 12000,
+    "iid": 2000,
+    "ood_mid": 2000,
+    "ood_long": 2000
+  },
+  "sizes": {
+    "train": 12000,
+    "iid": 2000,
+    "ood_mid": 2000,
+    "ood_long": 2000
+  },
+  "k_histograms": {
+    "train": {
+      "1": 1486,
+      "2": 1560,
+      "3": 1471,
+      "4": 1462,
+      "5": 1562,
+      "6": 1440,
+      "7": 1553,
+      "8": 1466
+    },
+    "iid": {
+      "1": 250,
+      "2": 250,
+      "3": 250,
+      "4": 250,
+      "5": 250,
+      "6": 250,
+      "7": 250,
+      "8": 250
+    },
+    "ood_mid": {
+      "9": 500,
+      "10": 500,
+      "11": 500,
+      "12": 500
+    },
+    "ood_long": {
+      "13": 500,
+      "14": 500,
+      "15": 500,
+      "16": 500
+    }
+  },
+  "unique_tables": {
+    "train": 10008,
+    "iid": 1892,
+    "ood_mid": 1893,
+    "ood_long": 1883
+  },
+  "table_reuse": {
+    "train": {
+      "n_prompts": 12000,
+      "unique_tables": 10008,
+      "unique_table_start_pairs": 11668,
+      "mean_prompts_per_unique_table": 1.1990407673860912,
+      "max_prompts_per_table": 5,
+      "tables_with_multiple_prompts": 1764,
+      "mean_prompts_per_table_start_pair": 1.0284538909838876
+    },
+    "iid": {
+      "n_prompts": 2000,
+      "unique_tables": 1892,
+      "unique_table_start_pairs": 1978,
+      "mean_prompts_per_unique_table": 1.0570824524312896,
+      "max_prompts_per_table": 3,
+      "tables_with_multiple_prompts": 104,
+      "mean_prompts_per_table_start_pair": 1.0111223458038423
+    },
+    "ood_mid": {
+      "n_prompts": 2000,
+      "unique_tables": 1893,
+      "unique_table_start_pairs": 1984,
+      "mean_prompts_per_unique_table": 1.0565240359218173,
+      "max_prompts_per_table": 2,
+      "tables_with_multiple_prompts": 107,
+      "mean_prompts_per_table_start_pair": 1.0080645161290323
+    },
+    "ood_long": {
+      "n_prompts": 2000,
+      "unique_tables": 1883,
+      "unique_table_start_pairs": 1988,
+      "mean_prompts_per_unique_table": 1.0621348911311737,
+      "max_prompts_per_table": 3,
+      "tables_with_multiple_prompts": 115,
+      "mean_prompts_per_table_start_pair": 1.0060362173038229
+    }
+  },
+  "table_pool_usage": {
+    "train_tables_used": 10008,
+    "train_pool_unused": 21096,
+    "eval_tables_used_union": 5011,
+    "eval_pool_unused": 10541,
+    "train_table_ids_inside_train_pool": 10008,
+    "eval_table_ids_inside_eval_pool": 5011,
+    "train_table_ids_inside_eval_pool": 0,
+    "eval_table_ids_inside_train_pool": 0
+  },
+  "overlap_counts": {
+    "prompt_key": {
+      "train__iid": 0,
+      "train__ood_mid": 0,
+      "train__ood_long": 0,
+      "iid__ood_mid": 0,
+      "iid__ood_long": 0,
+      "ood_mid__ood_long": 0
+    },
+    "table_id": {
+      "train__iid": 0,
+      "train__ood_mid": 0,
+      "train__ood_long": 0
+    },
+    "table_id_eval_eval_informational": {
+      "iid__ood_mid": 236,
+      "iid__ood_long": 227,
+      "ood_mid__ood_long": 221
+    }
+  },
+  "prompt_key": [
+    "table_id",
+    "start",
+    "k"
+  ],
+  "split_key_sha256": {
+    "train": "d3d72cfc4fabb8059254c301c81e1ddfac59024d0315c58e08389797b37716c3",
+    "iid": "88ceb493e14779f393a685f2726fdf911b1df407d525d332bbbd4e919fffd911",
+    "ood_mid": "a62bc8396138cf691fc58f4fb39476f83bf38ea5fa1b8db17e32796906aec3f0",
+    "ood_long": "4e9d859bff4de22e377a54daccf4af991383cfe48d9ada70b0e9360a1b457fc5"
+  },
+  "train_size_prefix_rule": "train RNG stream is sequential; smaller train_size is an exact prefix of larger train_size (same eval config)",
+  "config_signature": {
+    "train_size": 12000,
+    "train_k": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "eval_sizes": {
+      "iid": 2000,
+      "ood_mid": 2000,
+      "ood_long": 2000
+    },
+    "eval_k_ranges": {
+      "iid": [
+        1,
+        8
+      ],
+      "ood_mid": [
+        9,
+        12
+      ],
+      "ood_long": [
+        13,
+        16
+      ]
+    },
+    "base_seed": 20261226,
+    "pool_seed": 20270227,
+    "train_pool_size": 31104,
+    "rng_offsets": {
+      "iid": 101,
+      "ood_mid": 102,
+      "ood_long": 103,
+      "train": 104
+    }
+  }
+}

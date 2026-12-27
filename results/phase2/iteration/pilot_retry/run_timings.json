@@ -1,0 +1,27 @@
+{
+  "data_seconds": 0.20121389999985695,
+  "run:looped_adaptive__s0": {
+    "wall_seconds": 57.70489109999835,
+    "train_seconds": 47.38750350000191,
+    "eval_seconds": 8.9567440000028,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:looped_r8_aux__s0": {
+    "wall_seconds": 78.72136260000116,
+    "train_seconds": 76.21326799999952,
+    "eval_seconds": 2.454600000000937,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:looped_adaptive_aux__s0": {
+    "wall_seconds": 58.48726700000043,
+    "train_seconds": 48.330352400000265,
+    "eval_seconds": 9.992109200000414,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "diagnostics_seconds": 2.6437416000007943,
+  "total_seconds": 197.87234510000053,
+  "summary_seconds": 0.06882550000227639
+}

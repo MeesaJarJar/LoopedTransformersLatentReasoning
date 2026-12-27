@@ -1,0 +1,4 @@
+condition_id,split,t,eval_mode,params,n_seeds,seed_indices,accuracy_mean,accuracy_std,accuracy_min,accuracy_max,noncoincident_accuracy_mean,noncoincident_accuracy_std,noncoincident_accuracy_min,noncoincident_accuracy_max,no_cache_flops_mean,kv_cache_flops_mean
+looped_adaptive_aux,iid,k,adaptive_k,40000,1,[0],0.584,0.0,0.584,0.584,0.584,0.0,0.584,0.584,5655866.368,5556768.768
+looped_adaptive_aux,ood_mid,k,adaptive_k,40000,1,[0],0.572,0.0,0.572,0.572,0.572,0.0,0.572,0.572,17087360.0,16949760.0
+looped_adaptive_aux,ood_long,k,adaptive_k,40000,1,[0],0.556,0.0,0.556,0.556,0.556,0.0,0.556,0.556,28062080.0,27898880.0

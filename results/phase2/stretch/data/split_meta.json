@@ -1,0 +1,244 @@
+{
+  "task": "d4_word_reduction",
+  "group": "D4 (dihedral, order 8, from src/tasks_geometry.py D4_MATS/D4_DECOMP)",
+  "convention": "word [g1..gL]: x_0=identity, x_t = compose(g_t, x_{t-1}) = M[g_t] @ X_{t-1}; answer x_L; matrices act on column vectors (apply g1 first, then g2, ...)",
+  "vocab": {
+    "PAD": 0,
+    "BOS": 1,
+    "WORD": 2,
+    "QUERY": 3,
+    "ELEM_BASE": 4,
+    "ELEM_IDS": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "ANSWER_MARK": 12,
+    "VOCAB_SIZE": 13
+  },
+  "max_seq_len": 48,
+  "prompt_format": "BOS WORD ELEM(g1)...ELEM(gL) QUERY (length 3+L)",
+  "direct_target_format": "[ELEM(x_L)]",
+  "cot_target_format": "[ELEM(x_1)...ELEM(x_{L-1}), ANSWER_MARK, ELEM(x_L)]",
+  "data_seed": 20261226,
+  "rng_offsets": {
+    "partition_iid_l1_l4": 101,
+    "shuffle_train": 201,
+    "shuffle_iid": 202,
+    "ood_mid": 203,
+    "ood_long": 204
+  },
+  "requested_sizes": {
+    "train": 3000,
+    "iid": 1500,
+    "ood_mid": 1500,
+    "ood_long": 1500
+  },
+  "sizes": {
+    "train": 3000,
+    "iid": 1500,
+    "ood_mid": 1500,
+    "ood_long": 1500
+  },
+  "L_histograms": {
+    "train": {
+      "1": 4,
+      "2": 32,
+      "3": 256,
+      "4": 2708
+    },
+    "iid": {
+      "1": 4,
+      "2": 32,
+      "3": 256,
+      "4": 1208
+    },
+    "ood_mid": {
+      "5": 750,
+      "6": 750
+    },
+    "ood_long": {
+      "7": 750,
+      "8": 750
+    }
+  },
+  "within_split_duplicates": {
+    "train": 0,
+    "iid": 0,
+    "ood_mid": 0,
+    "ood_long": 0
+  },
+  "overlap_counts": {
+    "train__iid": 0,
+    "train__ood_mid": 0,
+    "train__ood_long": 0,
+    "iid__ood_mid": 0,
+    "iid__ood_long": 0,
+    "ood_mid__ood_long": 0
+  },
+  "split_key": "word = tuple of generator element indices (g1..gL)",
+  "split_key_sha256": {
+    "train": "072b81a0f9dc7ee73b3bc65b58af2ee1fac185c7cf3a6458d5dc63f15657f57e",
+    "iid": "31e56d6ba82564f65c931e0cbc376af85459120684bbe66e306994e25645f3d6",
+    "ood_mid": "c666bd6f93f300dc8256656c383bd2377fc9cff9af280cc723dee989caf3b162",
+    "ood_long": "14169e87eb378a59bf5ed6d6c885cd0664a8e6d51e790eb4f0f9dbd62de5c6ae"
+  },
+  "universe": {
+    "words_by_L": {
+      "1": 8,
+      "2": 64,
+      "3": 512,
+      "4": 4096,
+      "5": 32768,
+      "6": 262144,
+      "7": 2097152,
+      "8": 16777216
+    },
+    "L1_L4_total": 4680,
+    "L1_L4_used": 4500,
+    "L1_L4_unused_by_L": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 180
+    },
+    "L1_L4_unused_total": 180
+  },
+  "split_design": {
+    "feasible_balanced": false,
+    "note": "Infeasible literal request: unique words of length 1 and 2 in the L<=4 universe number only 8 and 64 (8+64+512+4096=4680), so train with L uniform over {1,2,3,4} and 3000 unique words, plus disjoint IID test 1500 from L1..4, cannot both have many L=1/L=2 words. Feasible split used: all L=1..3 words partitioned 50/50 train/IID (train 4/32/256; IID 4/32/256); train filled to 3000 with 2708 L=4 words; IID test filled to 1500 with 1208 L=4 words; 180 L=4 words unused. OOD_MID (750 L=5 + 750 L=6) and OOD_LONG (750 L=7 + 750 L=8) are exactly balanced and disjoint.",
+    "train_L_counts": {
+      "1": 4,
+      "2": 32,
+      "3": 256,
+      "4": 2708
+    },
+    "iid_L_counts": {
+      "1": 4,
+      "2": 32,
+      "3": 256,
+      "4": 1208
+    },
+    "iid_overall_is_dominated_by_L4": true,
+    "report_macro_by_L": true
+  },
+  "d4_axioms": {
+    "n_elements": 8,
+    "distinct_matrices": 8,
+    "closure_pairs_checked": 64,
+    "associativity_triples_checked": 512,
+    "associativity_failures": 0,
+    "identity_ok": true,
+    "inverses_ok": true,
+    "decomp_formula_checked_pairs": 64,
+    "decomp_formula_failures": 0,
+    "noncommuting_example": {
+      "word_[1,4]": 7,
+      "word_[4,1]": 6
+    },
+    "multiplication_table": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        1,
+        2,
+        3,
+        0,
+        6,
+        7,
+        5,
+        4
+      ],
+      [
+        2,
+        3,
+        0,
+        1,
+        5,
+        4,
+        7,
+        6
+      ],
+      [
+        3,
+        0,
+        1,
+        2,
+        7,
+        6,
+        4,
+        5
+      ],
+      [
+        4,
+        7,
+        5,
+        6,
+        0,
+        2,
+        3,
+        1
+      ],
+      [
+        5,
+        6,
+        4,
+        7,
+        2,
+        0,
+        1,
+        3
+      ],
+      [
+        6,
+        4,
+        7,
+        5,
+        1,
+        3,
+        0,
+        2
+      ],
+      [
+        7,
+        5,
+        6,
+        4,
+        3,
+        1,
+        2,
+        0
+      ]
+    ],
+    "inverse_table": [
+      0,
+      3,
+      2,
+      1,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "config_signature": {
+    "data_seed": 20261226,
+    "train_size": 3000,
+    "iid_size": 1500,
+    "ood_mid_size": 1500,
+    "ood_long_size": 1500
+  }
+}

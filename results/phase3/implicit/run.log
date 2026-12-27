@@ -1,0 +1,112 @@
+################################################################################
+[WARNING] STALE PRE-FIX METRICS: The early [result] lines below were emitted before the evaluation off-by-one fix (0-based count index compared to 1-based K).
+[WARNING] They are marked '[STALE pre-fix]'. Authoritative metrics are the [reeval] lines, conditions/*.json, summary.json/.md, and CSVs (recomputed from saved checkpoints).
+################################################################################
+==============================================================================
+Phase 3 implicit-depth target-stop pointer chasing pilot
+output_dir=D:\repos\NovelAI\looped-latent-poc\results\phase3\implicit
+feasibility_note=Requested K in {1..8} with g not in {s, f(s), ..., f^{K-1}(s)} is impossible for m=6 when K >= 6: K+1 distinct orbit states are required but only 6 values exist. We use the maximal feasible balanced range K in {1..5} and COUNT_1..COUNT_5; no unseen count tokens are used.
+train_size=6000 eval_size=2000 epochs=40 batch=128 lr=0.002 T_max=12 seed=20261226
+conditions_to_run=['looped_halt_b0', 'looped_halt_b0.02', 'looped_halt_b0.05', 'looped_halt_b0.1', 'looped_halt_bce', 'oracleK', 'fixed12']
+[data] train=6000 iid=2000 k_hist_train={'1': 1200, '2': 1200, '3': 1200, '4': 1200, '5': 1200} k_hist_iid={'1': 400, '2': 400, '3': 400, '4': 400, '5': 400} pools(train=37325,eval=9331,overlap=0) prompt_overlap={'train__iid_prompt_keys': 0, 'train__iid_tables': 0} unique_tables={'train': 5141, 'iid': 1645} (0.32s)
+[device] selected=cpu reason=CUDA free memory 4.78 GiB < threshold 8.00 GiB; using CPU info={"cuda_device_name": "NVIDIA GeForce RTX 4070", "cuda_free_gb": 4.777, "cuda_total_gb": 11.994, "cuda_utilization_pct": 37.0, "max_utilization_pct": 10.0, "min_free_gb": 8.0, "reason": "CUDA free memory 4.78 GiB < threshold 8.00 GiB; using CPU", "requested": "auto", "selected": "cpu", "speed_check": true, "tiny_speed_check": null, "torch_cuda_available": true, "torch_version": "2.11.0+cu128"}
+------------------------------------------------------------------------------
+[condition] start looped_halt_b0 kind=looped_halt beta=0.0
+[model] looped_halt_b0 variant=looped params=41542 T_max=12 loop_enc_scale=0.1
+[train] looped_halt_b0 epoch 1/40 loss=1.6101 ce_mixture=1.6101 expected_t=1.8217 ponder_cost=0.0000 lr=1.02e-03 2.1s
+[train] looped_halt_b0 epoch 5/40 loss=1.6074 ce_mixture=1.6074 expected_t=1.5000 ponder_cost=0.0000 lr=1.97e-03 1.9s
+[train] looped_halt_b0 epoch 10/40 loss=1.5590 ce_mixture=1.5590 expected_t=1.3258 ponder_cost=0.0000 lr=1.80e-03 2.0s
+[train] looped_halt_b0 epoch 15/40 loss=1.5451 ce_mixture=1.5451 expected_t=1.2475 ponder_cost=0.0000 lr=1.50e-03 1.7s
+[train] looped_halt_b0 epoch 20/40 loss=1.5425 ce_mixture=1.5425 expected_t=1.1975 ponder_cost=0.0000 lr=1.13e-03 1.7s
+[train] looped_halt_b0 epoch 25/40 loss=1.5381 ce_mixture=1.5381 expected_t=1.1727 ponder_cost=0.0000 lr=7.42e-04 1.7s
+[train] looped_halt_b0 epoch 30/40 loss=1.5309 ce_mixture=1.5309 expected_t=1.2515 ponder_cost=0.0000 lr=4.07e-04 1.7s
+[train] looped_halt_b0 epoch 35/40 loss=1.5260 ce_mixture=1.5260 expected_t=1.3286 ponder_cost=0.0000 lr=1.80e-04 1.7s
+[train] looped_halt_b0 epoch 40/40 loss=1.5222 ce_mixture=1.5222 expected_t=1.4419 ponder_cost=0.0000 lr=1.00e-04 1.7s
+[result] looped_halt_b0 acc=0.1445 hard=0.1445 mix=0.137 halt_exact=0.201 early=0.7975 late=0.0015 mae=1.9875 mean_t=1.0155 entropy=0.8575693773180246 train=72.3s eval=0.1s [STALE pre-fix; see [reeval] and summary]
+------------------------------------------------------------------------------
+[condition] start looped_halt_b0.02 kind=looped_halt beta=0.02
+[model] looped_halt_b0.02 variant=looped params=41542 T_max=12 loop_enc_scale=0.1
+[train] looped_halt_b0.02 epoch 1/40 loss=1.6398 ce_mixture=1.6102 expected_t=1.4801 ponder_cost=0.0296 lr=1.02e-03 1.7s
+[train] looped_halt_b0.02 epoch 5/40 loss=1.6305 ce_mixture=1.6104 expected_t=1.0066 ponder_cost=0.0201 lr=1.97e-03 1.7s
+[train] looped_halt_b0.02 epoch 10/40 loss=1.5798 ce_mixture=1.5597 expected_t=1.0053 ponder_cost=0.0201 lr=1.80e-03 1.7s
+[train] looped_halt_b0.02 epoch 15/40 loss=1.5758 ce_mixture=1.5557 expected_t=1.0063 ponder_cost=0.0201 lr=1.50e-03 2.1s
+[train] looped_halt_b0.02 epoch 20/40 loss=1.5629 ce_mixture=1.5427 expected_t=1.0077 ponder_cost=0.0202 lr=1.13e-03 2.4s
+[train] looped_halt_b0.02 epoch 25/40 loss=1.5471 ce_mixture=1.5270 expected_t=1.0077 ponder_cost=0.0202 lr=7.42e-04 1.8s
+[train] looped_halt_b0.02 epoch 30/40 loss=1.5360 ce_mixture=1.5159 expected_t=1.0049 ponder_cost=0.0201 lr=4.07e-04 2.5s
+[train] looped_halt_b0.02 epoch 35/40 loss=1.5297 ce_mixture=1.5096 expected_t=1.0053 ponder_cost=0.0201 lr=1.80e-04 1.6s
+[train] looped_halt_b0.02 epoch 40/40 loss=1.5277 ce_mixture=1.5076 expected_t=1.0060 ponder_cost=0.0201 lr=1.00e-04 1.6s
+[result] looped_halt_b0.02 acc=0.1725 hard=0.1725 mix=0.1725 halt_exact=0.2 early=0.8 late=0.0 mae=2.0 mean_t=1.0 entropy=0.03136583075443923 train=79.3s eval=0.1s [STALE pre-fix; see [reeval] and summary]
+------------------------------------------------------------------------------
+[condition] start looped_halt_b0.05 kind=looped_halt beta=0.05
+[model] looped_halt_b0.05 variant=looped params=41542 T_max=12 loop_enc_scale=0.1
+[train] looped_halt_b0.05 epoch 1/40 loss=1.6838 ce_mixture=1.6101 expected_t=1.4728 ponder_cost=0.0736 lr=1.02e-03 1.6s
+[train] looped_halt_b0.05 epoch 5/40 loss=1.6607 ce_mixture=1.6104 expected_t=1.0053 ponder_cost=0.0503 lr=1.97e-03 1.6s
+[train] looped_halt_b0.05 epoch 10/40 loss=1.6033 ce_mixture=1.5531 expected_t=1.0046 ponder_cost=0.0502 lr=1.80e-03 1.7s
+[train] looped_halt_b0.05 epoch 15/40 loss=1.5907 ce_mixture=1.5406 expected_t=1.0025 ponder_cost=0.0501 lr=1.50e-03 1.6s
+[train] looped_halt_b0.05 epoch 20/40 loss=1.5882 ce_mixture=1.5381 expected_t=1.0016 ponder_cost=0.0501 lr=1.13e-03 1.6s
+[train] looped_halt_b0.05 epoch 25/40 loss=1.5862 ce_mixture=1.5361 expected_t=1.0014 ponder_cost=0.0501 lr=7.42e-04 1.6s
+[train] looped_halt_b0.05 epoch 30/40 loss=1.5855 ce_mixture=1.5354 expected_t=1.0015 ponder_cost=0.0501 lr=4.07e-04 1.6s
+[train] looped_halt_b0.05 epoch 35/40 loss=1.5840 ce_mixture=1.5340 expected_t=1.0015 ponder_cost=0.0501 lr=1.80e-04 2.4s
+[train] looped_halt_b0.05 epoch 40/40 loss=1.5838 ce_mixture=1.5337 expected_t=1.0016 ponder_cost=0.0501 lr=1.00e-04 2.3s
+[result] looped_halt_b0.05 acc=0.1400 hard=0.14 mix=0.14 halt_exact=0.2 early=0.8 late=0.0 mae=2.0 mean_t=1.0 entropy=0.008342861168959643 train=71.6s eval=0.2s [STALE pre-fix; see [reeval] and summary]
+------------------------------------------------------------------------------
+[condition] start looped_halt_b0.1 kind=looped_halt beta=0.1
+[model] looped_halt_b0.1 variant=looped params=41542 T_max=12 loop_enc_scale=0.1
+[train] looped_halt_b0.1 epoch 1/40 loss=1.7572 ce_mixture=1.6101 expected_t=1.4710 ponder_cost=0.1471 lr=1.02e-03 2.3s
+[train] looped_halt_b0.1 epoch 5/40 loss=1.7109 ce_mixture=1.6104 expected_t=1.0048 ponder_cost=0.1005 lr=1.97e-03 1.6s
+[train] looped_halt_b0.1 epoch 10/40 loss=1.7050 ce_mixture=1.6048 expected_t=1.0024 ponder_cost=0.1002 lr=1.80e-03 1.6s
+[train] looped_halt_b0.1 epoch 15/40 loss=1.6533 ce_mixture=1.5528 expected_t=1.0048 ponder_cost=0.1005 lr=1.50e-03 1.7s
+[train] looped_halt_b0.1 epoch 20/40 loss=1.6328 ce_mixture=1.5324 expected_t=1.0043 ponder_cost=0.1004 lr=1.13e-03 1.6s
+[train] looped_halt_b0.1 epoch 25/40 loss=1.6283 ce_mixture=1.5281 expected_t=1.0020 ponder_cost=0.1002 lr=7.42e-04 1.6s
+[train] looped_halt_b0.1 epoch 30/40 loss=1.6272 ce_mixture=1.5270 expected_t=1.0014 ponder_cost=0.1001 lr=4.07e-04 1.7s
+[train] looped_halt_b0.1 epoch 35/40 loss=1.6244 ce_mixture=1.5243 expected_t=1.0013 ponder_cost=0.1001 lr=1.80e-04 1.8s
+[train] looped_halt_b0.1 epoch 40/40 loss=1.6237 ce_mixture=1.5235 expected_t=1.0012 ponder_cost=0.1001 lr=1.00e-04 1.9s
+[result] looped_halt_b0.1 acc=0.1615 hard=0.1615 mix=0.1615 halt_exact=0.2 early=0.8 late=0.0 mae=2.0 mean_t=1.0 entropy=0.008909348229281022 train=67.9s eval=0.1s [STALE pre-fix; see [reeval] and summary]
+------------------------------------------------------------------------------
+[condition] start looped_halt_bce kind=looped_halt_bce beta=None
+[model] looped_halt_bce variant=looped params=41542 T_max=12 loop_enc_scale=0.1
+[train] looped_halt_bce epoch 1/40 loss=1.9456 bce_hazard=0.4263 ce_answer_at_K=1.5193 lr=1.02e-03 1.9s
+[train] looped_halt_bce epoch 5/40 loss=0.2119 bce_hazard=0.2109 ce_answer_at_K=0.0010 lr=1.97e-03 2.2s
+[train] looped_halt_bce epoch 10/40 loss=0.2067 bce_hazard=0.2064 ce_answer_at_K=0.0003 lr=1.80e-03 2.1s
+[train] looped_halt_bce epoch 15/40 loss=0.2064 bce_hazard=0.2052 ce_answer_at_K=0.0012 lr=1.50e-03 1.6s
+[train] looped_halt_bce epoch 20/40 loss=0.2034 bce_hazard=0.2032 ce_answer_at_K=0.0002 lr=1.13e-03 1.6s
+[train] looped_halt_bce epoch 25/40 loss=0.2016 bce_hazard=0.2016 ce_answer_at_K=0.0001 lr=7.42e-04 1.7s
+[train] looped_halt_bce epoch 30/40 loss=0.2007 bce_hazard=0.2006 ce_answer_at_K=0.0001 lr=4.07e-04 1.7s
+[train] looped_halt_bce epoch 35/40 loss=0.1996 bce_hazard=0.1995 ce_answer_at_K=0.0001 lr=1.80e-04 1.6s
+[train] looped_halt_bce epoch 40/40 loss=0.1987 bce_hazard=0.1986 ce_answer_at_K=0.0001 lr=1.00e-04 1.8s
+[result] looped_halt_bce acc=0.2185 hard=0.2185 mix=None halt_exact=0.0 early=0.0 late=1.0 mae=9.0 mean_t=12.0 entropy=None train=70.8s eval=0.1s [STALE pre-fix; see [reeval] and summary]
+------------------------------------------------------------------------------
+[condition] start oracleK kind=oracleK beta=None
+[model] oracleK variant=looped params=41542 T_max=12 loop_enc_scale=0.1
+[train] oracleK epoch 1/40 loss=1.4666 ce=1.4666 lr=1.02e-03 0.6s
+[train] oracleK epoch 5/40 loss=0.0006 ce=0.0006 lr=1.97e-03 0.6s
+[train] oracleK epoch 10/40 loss=0.0002 ce=0.0002 lr=1.80e-03 0.6s
+[train] oracleK epoch 15/40 loss=0.0001 ce=0.0001 lr=1.50e-03 0.6s
+[train] oracleK epoch 20/40 loss=0.0001 ce=0.0001 lr=1.13e-03 0.6s
+[train] oracleK epoch 25/40 loss=0.0000 ce=0.0000 lr=7.42e-04 0.6s
+[train] oracleK epoch 30/40 loss=0.0000 ce=0.0000 lr=4.07e-04 0.6s
+[train] oracleK epoch 35/40 loss=0.0000 ce=0.0000 lr=1.80e-04 0.6s
+[train] oracleK epoch 40/40 loss=0.0000 ce=0.0000 lr=1.00e-04 0.6s
+[result] oracleK acc=0.0000 hard=None mix=None halt_exact=None early=None late=None mae=None mean_t=None entropy=None train=23.6s eval=0.0s [STALE pre-fix; see [reeval] and summary]
+------------------------------------------------------------------------------
+[condition] start fixed12 kind=fixed12 beta=None
+[model] fixed12 variant=looped params=41542 T_max=12 loop_enc_scale=0.1
+[train] fixed12 epoch 1/40 loss=1.6103 ce=1.6103 lr=1.02e-03 1.4s
+[train] fixed12 epoch 5/40 loss=1.6101 ce=1.6101 lr=1.97e-03 1.4s
+[train] fixed12 epoch 10/40 loss=1.6096 ce=1.6096 lr=1.80e-03 1.4s
+[train] fixed12 epoch 15/40 loss=1.6096 ce=1.6096 lr=1.50e-03 1.4s
+[train] fixed12 epoch 20/40 loss=1.6095 ce=1.6095 lr=1.13e-03 1.6s
+[train] fixed12 epoch 25/40 loss=1.6095 ce=1.6095 lr=7.42e-04 2.4s
+[train] fixed12 epoch 30/40 loss=1.6095 ce=1.6095 lr=4.07e-04 1.4s
+[train] fixed12 epoch 35/40 loss=1.6094 ce=1.6094 lr=1.80e-04 1.4s
+[train] fixed12 epoch 40/40 loss=1.6094 ce=1.6094 lr=1.00e-04 1.4s
+[result] fixed12 acc=0.2000 hard=None mix=None halt_exact=None early=None late=None mae=None mean_t=None entropy=None train=59.0s eval=0.1s [STALE pre-fix; see [reeval] and summary]
+[done] total=446.0s (7.43 min) artifacts=D:\repos\NovelAI\looped-latent-poc\results\phase3\implicit
+[note] Evaluation-off-by-one fix: pred_count/pred_hard/pred_mixture are now 1-based COUNT values (1..5) compared against K; metrics below were recomputed from saved checkpoints.
+[reeval] looped_halt_b0 acc=0.2805 hard=0.2805 mix=0.2825 halt_exact=0.201 early=0.7975 late=0.0015 mean_t=1.0155 entropy=0.8575693773180246 eval=0.13s
+[reeval] looped_halt_b0.02 acc=0.2955 hard=0.2955 mix=0.2955 halt_exact=0.2 early=0.8 late=0.0 mean_t=1.0 entropy=0.03136583075443923 eval=0.12s
+[reeval] looped_halt_b0.05 acc=0.2770 hard=0.277 mix=0.277 halt_exact=0.2 early=0.8 late=0.0 mean_t=1.0 entropy=0.008342861168959643 eval=0.12s
+[reeval] looped_halt_b0.1 acc=0.2740 hard=0.274 mix=0.274 halt_exact=0.2 early=0.8 late=0.0 mean_t=1.0 entropy=0.008909348229281022 eval=0.12s
+[reeval] looped_halt_bce acc=0.2195 hard=0.2195 mix=None halt_exact=0.0 early=0.0 late=1.0 mean_t=12.0 entropy=None eval=0.14s
+[reeval] oracleK acc=1.0000 hard=None mix=None halt_exact=None early=None late=None mean_t=None entropy=None eval=0.04s
+[reeval] fixed12 acc=0.2000 hard=None mix=None halt_exact=None early=None late=None mean_t=None entropy=None eval=0.11s

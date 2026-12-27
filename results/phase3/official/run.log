@@ -1,0 +1,287 @@
+[run] config=phase3/configs/official.json name=phase3_official output=D:\repos\NovelAI\looped-latent-poc\results\phase3\official force=False only=None
+[run] device requested=auto selected=cpu (CUDA free memory 7.62 GiB < threshold 8.00 GiB; using CPU)
+[run] data_seed=20261226 runs_selected=21/21
+[data] clean table-disjoint: train=12000, iid=2000, ood_mid=2000, ood_long=2000; train_pool=31104 eval_pool=15552; overlaps(prompt={'train__iid': 0, 'train__ood_mid': 0, 'train__ood_long': 0, 'iid__ood_mid': 0, 'iid__ood_long': 0, 'ood_mid__ood_long': 0}, table={'train__iid': 0, 'train__ood_mid': 0, 'train__ood_long': 0})
+[train] looped_adaptive_aux__s0: params=40000 samples=12000 epochs=40 batch=128 lr=0.002 seed=20261234 device=cpu
+[train] looped_adaptive_aux__s0 epoch 1/40 loss=5.5212 lr=1.01e-03 final_ce=2.7528 aux_ce=2.7684 2.6s
+[train] looped_adaptive_aux__s0 epoch 10/40 loss=2.5903 lr=1.80e-03 final_ce=1.2618 aux_ce=1.3285 2.9s
+[train] looped_adaptive_aux__s0 epoch 20/40 loss=1.8361 lr=1.13e-03 final_ce=0.8600 aux_ce=0.9761 2.5s
+[train] looped_adaptive_aux__s0 epoch 30/40 loss=1.3235 lr=4.07e-04 final_ce=0.6018 aux_ce=0.7217 2.7s
+[train] looped_adaptive_aux__s0 epoch 40/40 loss=1.1403 lr=1.00e-04 final_ce=0.5033 aux_ce=0.6371 2.6s
+[train] looped_adaptive_aux__s0: done in 1.8m final_loss=1.1403
+[eval] looped_adaptive_aux split=iid headline t=k: acc=0.6590 (fixed-t sweep t=1..16)
+[eval] looped_adaptive_aux split=ood_mid headline t=k: acc=0.6250 (fixed-t sweep t=1..16)
+[eval] looped_adaptive_aux split=ood_long headline t=k: acc=0.5720 (fixed-t sweep t=1..16)
+[done] looped_adaptive_aux__s0: train=1.8m eval=6.7s device=cpu (checkpoint_loaded=False)
+[train] looped_adaptive_aux__s1: params=40000 samples=12000 epochs=40 batch=128 lr=0.002 seed=20271241 device=cpu
+[train] looped_adaptive_aux__s1 epoch 1/40 loss=5.3945 lr=1.01e-03 final_ce=2.6896 aux_ce=2.7050 2.6s
+[train] looped_adaptive_aux__s1 epoch 10/40 loss=2.5494 lr=1.80e-03 final_ce=1.2376 aux_ce=1.3118 2.7s
+[train] looped_adaptive_aux__s1 epoch 20/40 loss=1.7529 lr=1.13e-03 final_ce=0.7993 aux_ce=0.9536 2.7s
+[train] looped_adaptive_aux__s1 epoch 30/40 loss=1.3590 lr=4.07e-04 final_ce=0.5997 aux_ce=0.7593 2.6s
+[train] looped_adaptive_aux__s1 epoch 40/40 loss=1.2216 lr=1.00e-04 final_ce=0.5251 aux_ce=0.6965 2.7s
+[train] looped_adaptive_aux__s1: done in 1.8m final_loss=1.2216
+[eval] looped_adaptive_aux split=iid headline t=k: acc=0.6510 (fixed-t sweep t=1..16)
+[eval] looped_adaptive_aux split=ood_mid headline t=k: acc=0.6475 (fixed-t sweep t=1..16)
+[eval] looped_adaptive_aux split=ood_long headline t=k: acc=0.5985 (fixed-t sweep t=1..16)
+[done] looped_adaptive_aux__s1: train=1.8m eval=6.8s device=cpu (checkpoint_loaded=False)
+[train] looped_adaptive_aux__s2: params=40000 samples=12000 epochs=40 batch=128 lr=0.002 seed=20281248 device=cpu
+[train] looped_adaptive_aux__s2 epoch 1/40 loss=5.6298 lr=1.01e-03 final_ce=2.8087 aux_ce=2.8210 2.8s
+[train] looped_adaptive_aux__s2 epoch 10/40 loss=2.5781 lr=1.80e-03 final_ce=1.2493 aux_ce=1.3287 3.0s
+[train] looped_adaptive_aux__s2 epoch 20/40 loss=1.6829 lr=1.13e-03 final_ce=0.7809 aux_ce=0.9019 2.7s
+[train] looped_adaptive_aux__s2 epoch 30/40 loss=1.1829 lr=4.07e-04 final_ce=0.5374 aux_ce=0.6455 2.8s
+[train] looped_adaptive_aux__s2 epoch 40/40 loss=1.0050 lr=1.00e-04 final_ce=0.4521 aux_ce=0.5529 2.9s
+[train] looped_adaptive_aux__s2: done in 1.8m final_loss=1.0050
+[eval] looped_adaptive_aux split=iid headline t=k: acc=0.6855 (fixed-t sweep t=1..16)
+[eval] looped_adaptive_aux split=ood_mid headline t=k: acc=0.6465 (fixed-t sweep t=1..16)
+[eval] looped_adaptive_aux split=ood_long headline t=k: acc=0.6165 (fixed-t sweep t=1..16)
+[done] looped_adaptive_aux__s2: train=1.8m eval=6.9s device=cpu (checkpoint_loaded=False)
+[train] looped_adaptive__s0: params=40000 samples=12000 epochs=40 batch=128 lr=0.002 seed=20261234 device=cpu
+[train] looped_adaptive__s0 epoch 1/40 loss=2.7556 lr=1.01e-03 2.4s
+[train] looped_adaptive__s0 epoch 10/40 loss=1.3999 lr=1.80e-03 2.6s
+[train] looped_adaptive__s0 epoch 20/40 loss=1.1061 lr=1.13e-03 2.6s
+[train] looped_adaptive__s0 epoch 30/40 loss=0.8525 lr=4.07e-04 2.4s
+[train] looped_adaptive__s0 epoch 40/40 loss=0.7577 lr=1.00e-04 2.6s
+[train] looped_adaptive__s0: done in 1.7m final_loss=0.7577
+[eval] looped_adaptive split=iid headline t=k: acc=0.5780 (fixed-t sweep t=1..16)
+[eval] looped_adaptive split=ood_mid headline t=k: acc=0.5690 (fixed-t sweep t=1..16)
+[eval] looped_adaptive split=ood_long headline t=k: acc=0.5365 (fixed-t sweep t=1..16)
+[done] looped_adaptive__s0: train=1.7m eval=7.3s device=cpu (checkpoint_loaded=False)
+[train] looped_adaptive__s1: params=40000 samples=12000 epochs=40 batch=128 lr=0.002 seed=20271241 device=cpu
+[train] looped_adaptive__s1 epoch 1/40 loss=2.6940 lr=1.01e-03 2.5s
+[train] looped_adaptive__s1 epoch 10/40 loss=1.4047 lr=1.80e-03 2.4s
+[train] looped_adaptive__s1 epoch 20/40 loss=0.9787 lr=1.13e-03 2.7s
+[train] looped_adaptive__s1 epoch 30/40 loss=0.7140 lr=4.07e-04 2.3s
+[train] looped_adaptive__s1 epoch 40/40 loss=0.6144 lr=1.00e-04 2.3s
+[train] looped_adaptive__s1: done in 1.7m final_loss=0.6144
+[eval] looped_adaptive split=iid headline t=k: acc=0.6230 (fixed-t sweep t=1..16)
+[eval] looped_adaptive split=ood_mid headline t=k: acc=0.6130 (fixed-t sweep t=1..16)
+[eval] looped_adaptive split=ood_long headline t=k: acc=0.5700 (fixed-t sweep t=1..16)
+[done] looped_adaptive__s1: train=1.7m eval=6.9s device=cpu (checkpoint_loaded=False)
+[train] looped_adaptive__s2: params=40000 samples=12000 epochs=40 batch=128 lr=0.002 seed=20281248 device=cpu
+[train] looped_adaptive__s2 epoch 1/40 loss=2.8110 lr=1.01e-03 2.4s
+[train] looped_adaptive__s2 epoch 10/40 loss=1.2372 lr=1.80e-03 2.4s
+[train] looped_adaptive__s2 epoch 20/40 loss=0.9669 lr=1.13e-03 2.3s
+[train] looped_adaptive__s2 epoch 30/40 loss=0.7924 lr=4.07e-04 2.4s
+[train] looped_adaptive__s2 epoch 40/40 loss=0.7076 lr=1.00e-04 2.4s
+[train] looped_adaptive__s2: done in 1.6m final_loss=0.7076
+[eval] looped_adaptive split=iid headline t=k: acc=0.5730 (fixed-t sweep t=1..16)
+[eval] looped_adaptive split=ood_mid headline t=k: acc=0.5535 (fixed-t sweep t=1..16)
+[eval] looped_adaptive split=ood_long headline t=k: acc=0.5405 (fixed-t sweep t=1..16)
+[done] looped_adaptive__s2: train=1.6m eval=6.9s device=cpu (checkpoint_loaded=False)
+[train] looped_r8__s0: params=40000 samples=12000 epochs=40 batch=128 lr=0.002 seed=20261234 device=cpu
+[train] looped_r8__s0 epoch 1/40 loss=2.7178 lr=1.01e-03 3.1s
+[train] looped_r8__s0 epoch 10/40 loss=1.3290 lr=1.80e-03 2.9s
+[train] looped_r8__s0 epoch 20/40 loss=1.0019 lr=1.13e-03 2.8s
+[train] looped_r8__s0 epoch 30/40 loss=0.8077 lr=4.07e-04 2.9s
+[train] looped_r8__s0 epoch 40/40 loss=0.7150 lr=1.00e-04 3.0s
+[train] looped_r8__s0: done in 1.9m final_loss=0.7150
+[eval] looped_r8 split=iid headline t=8: acc=0.5740 (sweep t=1..16)
+[eval] looped_r8 split=ood_mid headline t=8: acc=0.5845 (sweep t=1..16)
+[eval] looped_r8 split=ood_long headline t=8: acc=0.5570 (sweep t=1..16)
+[done] looped_r8__s0: train=1.9m eval=6.1s device=cpu (checkpoint_loaded=False)
+[train] looped_r8__s1: params=40000 samples=12000 epochs=40 batch=128 lr=0.002 seed=20271241 device=cpu
+[train] looped_r8__s1 epoch 1/40 loss=2.6595 lr=1.01e-03 2.9s
+[train] looped_r8__s1 epoch 10/40 loss=1.2662 lr=1.80e-03 3.0s
+[train] looped_r8__s1 epoch 20/40 loss=0.8781 lr=1.13e-03 2.9s
+[train] looped_r8__s1 epoch 30/40 loss=0.7108 lr=4.07e-04 3.2s
+[train] looped_r8__s1 epoch 40/40 loss=0.6197 lr=1.00e-04 2.9s
+[train] looped_r8__s1: done in 1.9m final_loss=0.6197
+[eval] looped_r8 split=iid headline t=8: acc=0.6010 (sweep t=1..16)
+[eval] looped_r8 split=ood_mid headline t=8: acc=0.6045 (sweep t=1..16)
+[eval] looped_r8 split=ood_long headline t=8: acc=0.6025 (sweep t=1..16)
+[done] looped_r8__s1: train=1.9m eval=6.0s device=cpu (checkpoint_loaded=False)
+[train] looped_r8__s2: params=40000 samples=12000 epochs=40 batch=128 lr=0.002 seed=20281248 device=cpu
+[train] looped_r8__s2 epoch 1/40 loss=2.7861 lr=1.01e-03 2.9s
+[train] looped_r8__s2 epoch 10/40 loss=1.2603 lr=1.80e-03 2.9s
+[train] looped_r8__s2 epoch 20/40 loss=0.9237 lr=1.13e-03 2.9s
+[train] looped_r8__s2 epoch 30/40 loss=0.7255 lr=4.07e-04 2.9s
+[train] looped_r8__s2 epoch 40/40 loss=0.6394 lr=1.00e-04 2.9s
+[train] looped_r8__s2: done in 1.9m final_loss=0.6394
+[eval] looped_r8 split=iid headline t=8: acc=0.6085 (sweep t=1..16)
+[eval] looped_r8 split=ood_mid headline t=8: acc=0.6310 (sweep t=1..16)
+[eval] looped_r8 split=ood_long headline t=8: acc=0.5430 (sweep t=1..16)
+[done] looped_r8__s2: train=1.9m eval=6.0s device=cpu (checkpoint_loaded=False)
+[train] std_c_r8__s0: params=274304 samples=12000 epochs=40 batch=128 lr=0.002 seed=20261244 device=cpu
+[train] std_c_r8__s0 epoch 1/40 loss=2.7142 lr=1.01e-03 3.2s
+[train] std_c_r8__s0 epoch 10/40 loss=1.2428 lr=1.80e-03 3.2s
+[train] std_c_r8__s0 epoch 20/40 loss=1.0034 lr=1.13e-03 3.4s
+[train] std_c_r8__s0 epoch 30/40 loss=0.7640 lr=4.07e-04 3.3s
+[train] std_c_r8__s0 epoch 40/40 loss=0.6027 lr=1.00e-04 3.3s
+[train] std_c_r8__s0: done in 2.2m final_loss=0.6027
+[eval] std_c_r8 split=iid headline t=8: acc=0.5450 (sweep t=1..8)
+[eval] std_c_r8 split=ood_mid headline t=8: acc=0.5355 (sweep t=1..8)
+[eval] std_c_r8 split=ood_long headline t=8: acc=0.4985 (sweep t=1..8)
+[done] std_c_r8__s0: train=2.2m eval=2.5s device=cpu (checkpoint_loaded=False)
+[train] std_c_r8__s1: params=274304 samples=12000 epochs=40 batch=128 lr=0.002 seed=20271251 device=cpu
+[train] std_c_r8__s1 epoch 1/40 loss=2.6952 lr=1.01e-03 3.3s
+[train] std_c_r8__s1 epoch 10/40 loss=1.3189 lr=1.80e-03 3.3s
+[train] std_c_r8__s1 epoch 20/40 loss=1.0596 lr=1.13e-03 3.3s
+[train] std_c_r8__s1 epoch 30/40 loss=0.8333 lr=4.07e-04 3.2s
+[train] std_c_r8__s1 epoch 40/40 loss=0.7074 lr=1.00e-04 3.3s
+[train] std_c_r8__s1: done in 2.2m final_loss=0.7074
+[eval] std_c_r8 split=iid headline t=8: acc=0.5605 (sweep t=1..8)
+[eval] std_c_r8 split=ood_mid headline t=8: acc=0.5850 (sweep t=1..8)
+[eval] std_c_r8 split=ood_long headline t=8: acc=0.5670 (sweep t=1..8)
+[done] std_c_r8__s1: train=2.2m eval=2.5s device=cpu (checkpoint_loaded=False)
+[train] std_c_r8__s2: params=274304 samples=12000 epochs=40 batch=128 lr=0.002 seed=20281258 device=cpu
+[train] std_c_r8__s2 epoch 1/40 loss=2.7121 lr=1.01e-03 3.3s
+[train] std_c_r8__s2 epoch 10/40 loss=1.3387 lr=1.80e-03 3.3s
+[train] std_c_r8__s2 epoch 20/40 loss=1.0488 lr=1.13e-03 3.2s
+[train] std_c_r8__s2 epoch 30/40 loss=0.8513 lr=4.07e-04 3.4s
+[train] std_c_r8__s2 epoch 40/40 loss=0.7299 lr=1.00e-04 3.3s
+[train] std_c_r8__s2: done in 2.2m final_loss=0.7299
+[eval] std_c_r8 split=iid headline t=8: acc=0.5635 (sweep t=1..8)
+[eval] std_c_r8 split=ood_mid headline t=8: acc=0.5785 (sweep t=1..8)
+[eval] std_c_r8 split=ood_long headline t=8: acc=0.5480 (sweep t=1..8)
+[done] std_c_r8__s2: train=2.2m eval=2.5s device=cpu (checkpoint_loaded=False)
+[train] cot_l2__s0: params=73472 samples=17295 epochs=20 batch=128 lr=0.002 seed=20261268 device=cpu
+[train] cot_l2__s0 epoch 1/20 loss=2.4716 lr=2.00e-03 1.7s
+[train] cot_l2__s0 epoch 8/20 loss=0.0752 lr=1.43e-03 1.8s
+[train] cot_l2__s0 epoch 16/20 loss=0.0542 lr=3.00e-04 1.8s
+[train] cot_l2__s0 epoch 20/20 loss=0.0493 lr=1.00e-04 1.9s
+[train] cot_l2__s0: done in 35.6s final_loss=0.0493
+[eval] cot_l2 split=iid T=0: final_acc=0.6500 trace_len=0.00 marker=0.000 no_cache_flops=2.565e+06
+[eval] cot_l2 split=iid T=1: final_acc=0.7420 trace_len=0.88 marker=0.125 no_cache_flops=5.112e+06
+[eval] cot_l2 split=iid T=2: final_acc=0.8235 trace_len=1.62 marker=0.250 no_cache_flops=7.543e+06
+[eval] cot_l2 split=iid T=4: final_acc=0.9205 trace_len=2.75 marker=0.500 no_cache_flops=1.183e+07
+[eval] cot_l2 split=iid T=8: final_acc=0.9990 trace_len=3.50 marker=1.000 no_cache_flops=1.644e+07
+[eval] cot_l2 split=iid T=12: final_acc=0.9990 trace_len=3.50 marker=1.000 no_cache_flops=1.644e+07
+[eval] cot_l2 split=iid T=16: final_acc=0.9990 trace_len=3.50 marker=1.000 no_cache_flops=1.644e+07
+[eval] cot_l2 split=ood_mid T=0: final_acc=0.4995 trace_len=0.00 marker=0.000 no_cache_flops=3.514e+06
+[eval] cot_l2 split=ood_mid T=1: final_acc=0.5615 trace_len=1.00 marker=0.000 no_cache_flops=7.029e+06
+[eval] cot_l2 split=ood_mid T=2: final_acc=0.5685 trace_len=1.59 marker=0.414 no_cache_flops=1.064e+07
+[eval] cot_l2 split=ood_mid T=4: final_acc=0.6080 trace_len=2.56 marker=0.522 no_cache_flops=1.472e+07
+[eval] cot_l2 split=ood_mid T=8: final_acc=0.5925 trace_len=3.69 marker=0.965 no_cache_flops=2.124e+07
+[eval] cot_l2 split=ood_mid T=12: final_acc=0.5925 trace_len=3.69 marker=1.000 no_cache_flops=2.139e+07
+[eval] cot_l2 split=ood_mid T=16: final_acc=0.5925 trace_len=3.69 marker=1.000 no_cache_flops=2.139e+07
+[eval] cot_l2 split=ood_long T=0: final_acc=0.4595 trace_len=0.00 marker=0.000 no_cache_flops=4.168e+06
+[eval] cot_l2 split=ood_long T=1: final_acc=0.5320 trace_len=0.96 marker=0.042 no_cache_flops=8.331e+06
+[eval] cot_l2 split=ood_long T=2: final_acc=0.5320 trace_len=0.96 marker=1.000 no_cache_flops=1.234e+07
+[eval] cot_l2 split=ood_long T=4: final_acc=0.5320 trace_len=0.96 marker=1.000 no_cache_flops=1.234e+07
+[eval] cot_l2 split=ood_long T=8: final_acc=0.5320 trace_len=0.96 marker=1.000 no_cache_flops=1.234e+07
+[eval] cot_l2 split=ood_long T=12: final_acc=0.5320 trace_len=0.96 marker=1.000 no_cache_flops=1.234e+07
+[eval] cot_l2 split=ood_long T=16: final_acc=0.5320 trace_len=0.96 marker=1.000 no_cache_flops=1.234e+07
+[done] cot_l2__s0: train=35.6s eval=5.2s device=cpu (checkpoint_loaded=False)
+[train] cot_l2__s1: params=73472 samples=17295 epochs=20 batch=128 lr=0.002 seed=20271275 device=cpu
+[train] cot_l2__s1 epoch 1/20 loss=2.4925 lr=2.00e-03 1.7s
+[train] cot_l2__s1 epoch 8/20 loss=0.3026 lr=1.43e-03 1.7s
+[train] cot_l2__s1 epoch 16/20 loss=0.1185 lr=3.00e-04 1.9s
+[train] cot_l2__s1 epoch 20/20 loss=0.0971 lr=1.00e-04 1.7s
+[train] cot_l2__s1: done in 34.3s final_loss=0.0971
+[eval] cot_l2 split=iid T=0: final_acc=0.5960 trace_len=0.00 marker=0.000 no_cache_flops=2.565e+06
+[eval] cot_l2 split=iid T=1: final_acc=0.7005 trace_len=0.88 marker=0.125 no_cache_flops=5.112e+06
+[eval] cot_l2 split=iid T=2: final_acc=0.7780 trace_len=1.62 marker=0.250 no_cache_flops=7.543e+06
+[eval] cot_l2 split=iid T=4: final_acc=0.8655 trace_len=2.75 marker=0.500 no_cache_flops=1.183e+07
+[eval] cot_l2 split=iid T=8: final_acc=0.8970 trace_len=3.50 marker=1.000 no_cache_flops=1.644e+07
+[eval] cot_l2 split=iid T=12: final_acc=0.8970 trace_len=3.50 marker=1.000 no_cache_flops=1.644e+07
+[eval] cot_l2 split=iid T=16: final_acc=0.8970 trace_len=3.50 marker=1.000 no_cache_flops=1.644e+07
+[eval] cot_l2 split=ood_mid T=0: final_acc=0.4945 trace_len=0.00 marker=0.000 no_cache_flops=3.514e+06
+[eval] cot_l2 split=ood_mid T=1: final_acc=0.5440 trace_len=1.00 marker=0.000 no_cache_flops=7.029e+06
+[eval] cot_l2 split=ood_mid T=2: final_acc=0.5735 trace_len=2.00 marker=0.000 no_cache_flops=1.071e+07
+[eval] cot_l2 split=ood_mid T=4: final_acc=0.5895 trace_len=3.86 marker=0.143 no_cache_flops=1.853e+07
+[eval] cot_l2 split=ood_mid T=8: final_acc=0.5915 trace_len=6.02 marker=0.585 no_cache_flops=2.973e+07
+[eval] cot_l2 split=ood_mid T=12: final_acc=0.5920 trace_len=7.66 marker=0.601 no_cache_flops=3.820e+07
+[eval] cot_l2 split=ood_mid T=16: final_acc=0.5910 trace_len=9.05 marker=0.689 no_cache_flops=4.673e+07
+[eval] cot_l2 split=ood_long T=0: final_acc=0.4000 trace_len=0.00 marker=0.000 no_cache_flops=4.168e+06
+[eval] cot_l2 split=ood_long T=1: final_acc=0.4195 trace_len=1.00 marker=0.000 no_cache_flops=8.338e+06
+[eval] cot_l2 split=ood_long T=2: final_acc=0.4160 trace_len=1.86 marker=0.139 no_cache_flops=1.265e+07
+[eval] cot_l2 split=ood_long T=4: final_acc=0.3955 trace_len=3.28 marker=0.293 no_cache_flops=1.989e+07
+[eval] cot_l2 split=ood_long T=8: final_acc=0.4145 trace_len=5.97 marker=0.384 no_cache_flops=3.421e+07
+[eval] cot_l2 split=ood_long T=12: final_acc=0.4395 trace_len=8.15 marker=0.532 no_cache_flops=4.771e+07
+[eval] cot_l2 split=ood_long T=16: final_acc=0.4550 trace_len=9.79 marker=0.594 no_cache_flops=5.885e+07
+[done] cot_l2__s1: train=34.3s eval=7.9s device=cpu (checkpoint_loaded=False)
+[train] cot_l2__s2: params=73472 samples=17295 epochs=20 batch=128 lr=0.002 seed=20281282 device=cpu
+[train] cot_l2__s2 epoch 1/20 loss=2.4762 lr=2.00e-03 1.8s
+[train] cot_l2__s2 epoch 8/20 loss=0.3597 lr=1.43e-03 1.7s
+[train] cot_l2__s2 epoch 16/20 loss=0.1261 lr=3.00e-04 1.7s
+[train] cot_l2__s2 epoch 20/20 loss=0.1055 lr=1.00e-04 1.6s
+[train] cot_l2__s2: done in 34.6s final_loss=0.1055
+[eval] cot_l2 split=iid T=0: final_acc=0.6105 trace_len=0.00 marker=0.000 no_cache_flops=2.565e+06
+[eval] cot_l2 split=iid T=1: final_acc=0.6815 trace_len=0.88 marker=0.125 no_cache_flops=5.112e+06
+[eval] cot_l2 split=iid T=2: final_acc=0.7770 trace_len=1.62 marker=0.250 no_cache_flops=7.543e+06
+[eval] cot_l2 split=iid T=4: final_acc=0.8570 trace_len=2.75 marker=0.500 no_cache_flops=1.183e+07
+[eval] cot_l2 split=iid T=8: final_acc=0.8940 trace_len=3.50 marker=1.000 no_cache_flops=1.644e+07
+[eval] cot_l2 split=iid T=12: final_acc=0.8940 trace_len=3.50 marker=1.000 no_cache_flops=1.644e+07
+[eval] cot_l2 split=iid T=16: final_acc=0.8940 trace_len=3.50 marker=1.000 no_cache_flops=1.644e+07
+[eval] cot_l2 split=ood_mid T=0: final_acc=0.5150 trace_len=0.00 marker=0.000 no_cache_flops=3.514e+06
+[eval] cot_l2 split=ood_mid T=1: final_acc=0.5035 trace_len=1.00 marker=0.000 no_cache_flops=7.029e+06
+[eval] cot_l2 split=ood_mid T=2: final_acc=0.5175 trace_len=2.00 marker=0.000 no_cache_flops=1.071e+07
+[eval] cot_l2 split=ood_mid T=4: final_acc=0.5095 trace_len=3.75 marker=0.250 no_cache_flops=1.851e+07
+[eval] cot_l2 split=ood_mid T=8: final_acc=0.5635 trace_len=4.50 marker=1.000 no_cache_flops=2.459e+07
+[eval] cot_l2 split=ood_mid T=12: final_acc=0.5635 trace_len=4.50 marker=1.000 no_cache_flops=2.459e+07
+[eval] cot_l2 split=ood_mid T=16: final_acc=0.5635 trace_len=4.50 marker=1.000 no_cache_flops=2.459e+07
+[eval] cot_l2 split=ood_long T=0: final_acc=0.4830 trace_len=0.00 marker=0.000 no_cache_flops=4.168e+06
+[eval] cot_l2 split=ood_long T=1: final_acc=0.4600 trace_len=1.00 marker=0.000 no_cache_flops=8.338e+06
+[eval] cot_l2 split=ood_long T=2: final_acc=0.4555 trace_len=1.24 marker=0.761 no_cache_flops=1.255e+07
+[eval] cot_l2 split=ood_long T=4: final_acc=0.4555 trace_len=1.24 marker=1.000 no_cache_flops=1.352e+07
+[eval] cot_l2 split=ood_long T=8: final_acc=0.4555 trace_len=1.24 marker=1.000 no_cache_flops=1.352e+07
+[eval] cot_l2 split=ood_long T=12: final_acc=0.4555 trace_len=1.24 marker=1.000 no_cache_flops=1.352e+07
+[eval] cot_l2 split=ood_long T=16: final_acc=0.4555 trace_len=1.24 marker=1.000 no_cache_flops=1.352e+07
+[done] cot_l2__s2: train=34.6s eval=5.2s device=cpu (checkpoint_loaded=False)
+[train] halt_ponder_aux_b0__s0: params=44161 (base 40000 + halt_head 4161) t_max=16 scheme=ponder beta=0.0 aux_lambda=1.0 lambda_h=1.0 final_ce_weight=0.0 samples=12000 epochs=40 batch=128 lr=0.002 seed=20261234 device=cpu
+[train] halt_ponder_aux_b0__s0 epoch 1/40 loss=3.5922 lr=1.01e-03 mix_ce=1.7958 loop_ce=1.7964 E[t]=2.08 7.0s
+[train] halt_ponder_aux_b0__s0 epoch 10/40 loss=2.4742 lr=1.80e-03 mix_ce=1.2087 loop_ce=1.2655 E[t]=4.00 7.0s
+[train] halt_ponder_aux_b0__s0 epoch 20/40 loss=1.6015 lr=1.13e-03 mix_ce=0.7476 loop_ce=0.8540 E[t]=5.63 7.4s
+[train] halt_ponder_aux_b0__s0 epoch 30/40 loss=1.0899 lr=4.07e-04 mix_ce=0.4823 loop_ce=0.6076 E[t]=8.01 7.2s
+[train] halt_ponder_aux_b0__s0 epoch 40/40 loss=0.9355 lr=1.00e-04 mix_ce=0.4015 loop_ce=0.5341 E[t]=9.34 7.1s
+[train] halt_ponder_aux_b0__s0: done in 4.9m final_loss=0.9355
+[eval] halt_ponder_aux_b0 split=iid: acc=0.7155 noncoinc=0.7083118224057822 mix_acc=0.715 mean_t*=9.43 mean_k=4.50 exact=0.037 under=0.042 over=0.921 E[t]=9.39 no_cache_flops=1.133e+07
+[eval] halt_ponder_aux_b0 split=ood_mid: acc=0.6525 noncoinc=0.5136251032204789 mix_acc=0.6535 mean_t*=10.11 mean_k=10.50 exact=0.102 under=0.568 over=0.331 E[t]=10.06 no_cache_flops=1.644e+07
+[eval] halt_ponder_aux_b0 split=ood_long: acc=0.6225 noncoinc=0.42124542124542125 mix_acc=0.624 mean_t*=9.49 mean_k=14.50 exact=0.039 under=0.856 over=0.105 E[t]=9.43 no_cache_flops=1.842e+07
+[done] halt_ponder_aux_b0__s0: train=4.9m eval=1.3s device=cpu (checkpoint_loaded=False)
+[train] halt_ponder_aux_b0__s1: params=44161 (base 40000 + halt_head 4161) t_max=16 scheme=ponder beta=0.0 aux_lambda=1.0 lambda_h=1.0 final_ce_weight=0.0 samples=12000 epochs=40 batch=128 lr=0.002 seed=20271241 device=cpu
+[train] halt_ponder_aux_b0__s1 epoch 1/40 loss=3.5924 lr=1.01e-03 mix_ce=1.7954 loop_ce=1.7970 E[t]=2.05 6.9s
+[train] halt_ponder_aux_b0__s1 epoch 10/40 loss=1.8572 lr=1.80e-03 mix_ce=0.8834 loop_ce=0.9738 E[t]=5.41 6.9s
+[train] halt_ponder_aux_b0__s1 epoch 20/40 loss=1.0813 lr=1.13e-03 mix_ce=0.4826 loop_ce=0.5986 E[t]=6.52 7.4s
+[train] halt_ponder_aux_b0__s1 epoch 30/40 loss=0.8511 lr=4.07e-04 mix_ce=0.3656 loop_ce=0.4855 E[t]=8.11 7.5s
+[train] halt_ponder_aux_b0__s1 epoch 40/40 loss=0.7439 lr=1.00e-04 mix_ce=0.3069 loop_ce=0.4369 E[t]=9.90 7.4s
+[train] halt_ponder_aux_b0__s1: done in 4.8m final_loss=0.7439
+[eval] halt_ponder_aux_b0 split=iid: acc=0.7695 noncoinc=0.7679474216380182 mix_acc=0.77 mean_t*=10.02 mean_k=4.50 exact=0.051 under=0.019 over=0.930 E[t]=9.96 no_cache_flops=1.185e+07
+[eval] halt_ponder_aux_b0 split=ood_mid: acc=0.6805 noncoinc=0.5847382431233363 mix_acc=0.68 mean_t*=9.42 mean_k=10.50 exact=0.088 under=0.713 over=0.199 E[t]=9.37 no_cache_flops=1.532e+07
+[eval] halt_ponder_aux_b0 split=ood_long: acc=0.6485 noncoinc=0.5298507462686567 mix_acc=0.6475 mean_t*=9.80 mean_k=14.50 exact=0.037 under=0.848 over=0.115 E[t]=9.75 no_cache_flops=1.901e+07
+[done] halt_ponder_aux_b0__s1: train=4.8m eval=1.4s device=cpu (checkpoint_loaded=False)
+[train] halt_ponder_aux_b0__s2: params=44161 (base 40000 + halt_head 4161) t_max=16 scheme=ponder beta=0.0 aux_lambda=1.0 lambda_h=1.0 final_ce_weight=0.0 samples=12000 epochs=40 batch=128 lr=0.002 seed=20281248 device=cpu
+[train] halt_ponder_aux_b0__s2 epoch 1/40 loss=3.5927 lr=1.01e-03 mix_ce=1.7957 loop_ce=1.7970 E[t]=2.04 7.2s
+[train] halt_ponder_aux_b0__s2 epoch 10/40 loss=2.0621 lr=1.80e-03 mix_ce=0.9981 loop_ce=1.0640 E[t]=4.69 6.8s
+[train] halt_ponder_aux_b0__s2 epoch 20/40 loss=1.1976 lr=1.13e-03 mix_ce=0.5413 loop_ce=0.6563 E[t]=7.11 6.7s
+[train] halt_ponder_aux_b0__s2 epoch 30/40 loss=0.9128 lr=4.07e-04 mix_ce=0.3952 loop_ce=0.5176 E[t]=8.26 7.2s
+[train] halt_ponder_aux_b0__s2 epoch 40/40 loss=0.7993 lr=1.00e-04 mix_ce=0.3311 loop_ce=0.4682 E[t]=9.42 6.6s
+[train] halt_ponder_aux_b0__s2: done in 4.6m final_loss=0.7993
+[eval] halt_ponder_aux_b0 split=iid: acc=0.7430 noncoinc=0.7424849699398798 mix_acc=0.744 mean_t*=9.61 mean_k=4.50 exact=0.029 under=0.004 over=0.967 E[t]=9.57 no_cache_flops=1.153e+07
+[eval] halt_ponder_aux_b0 split=ood_mid: acc=0.6725 noncoinc=0.5663716814159292 mix_acc=0.6715 mean_t*=9.96 mean_k=10.50 exact=0.113 under=0.589 over=0.299 E[t]=9.92 no_cache_flops=1.614e+07
+[eval] halt_ponder_aux_b0 split=ood_long: acc=0.6450 noncoinc=0.40807799442896936 mix_acc=0.6445 mean_t*=8.97 mean_k=14.50 exact=0.021 under=0.945 over=0.034 E[t]=8.94 no_cache_flops=1.744e+07
+[done] halt_ponder_aux_b0__s2: train=4.6m eval=1.3s device=cpu (checkpoint_loaded=False)
+[train] halt_bce_lh2__s0: params=44161 (base 40000 + halt_head 4161) t_max=16 scheme=bce beta=0.0 aux_lambda=0.0 lambda_h=2.0 final_ce_weight=0.0 samples=12000 epochs=40 batch=128 lr=0.002 seed=20261234 device=cpu
+[train] halt_bce_lh2__s0 epoch 1/40 loss=2.5973 lr=1.01e-03 loop_ce=1.7957 halt_bce=0.4008 E[t]=4.40 7.1s
+[train] halt_bce_lh2__s0 epoch 10/40 loss=1.8344 lr=1.80e-03 loop_ce=1.7922 halt_bce=0.0211 E[t]=7.76 7.5s
+[train] halt_bce_lh2__s0 epoch 20/40 loss=1.5631 lr=1.13e-03 loop_ce=1.5425 halt_bce=0.0103 E[t]=5.97 6.7s
+[train] halt_bce_lh2__s0 epoch 30/40 loss=1.3107 lr=4.07e-04 loop_ce=1.2981 halt_bce=0.0063 E[t]=5.48 6.7s
+[train] halt_bce_lh2__s0 epoch 40/40 loss=1.1676 lr=1.00e-04 loop_ce=1.1602 halt_bce=0.0037 E[t]=5.03 6.3s
+[train] halt_bce_lh2__s0: done in 4.5m final_loss=1.1676
+[eval] halt_bce_lh2 split=iid: acc=0.4855 noncoinc=0.484984984984985 mix_acc=None mean_t*=4.53 mean_k=4.50 exact=0.996 under=0.001 over=0.003 E[t]=4.99 no_cache_flops=5.752e+06
+[eval] halt_bce_lh2 split=ood_mid: acc=0.5215 noncoinc=0.3342981186685962 mix_acc=None mean_t*=7.63 mean_k=10.50 exact=0.073 under=0.897 over=0.030 E[t]=7.89 no_cache_flops=1.235e+07
+[eval] halt_bce_lh2 split=ood_long: acc=0.4520 noncoinc=0.24891461649782923 mix_acc=None mean_t*=6.01 mean_k=14.50 exact=0.001 under=0.999 over=0.001 E[t]=6.25 no_cache_flops=1.174e+07
+[done] halt_bce_lh2__s0: train=4.5m eval=1.2s device=cpu (checkpoint_loaded=False)
+[train] halt_bce_lh2__s1: params=44161 (base 40000 + halt_head 4161) t_max=16 scheme=bce beta=0.0 aux_lambda=0.0 lambda_h=2.0 final_ce_weight=0.0 samples=12000 epochs=40 batch=128 lr=0.002 seed=20271241 device=cpu
+[train] halt_bce_lh2__s1 epoch 1/40 loss=2.5511 lr=1.01e-03 loop_ce=1.7950 halt_bce=0.3780 E[t]=4.67 6.6s
+[train] halt_bce_lh2__s1 epoch 10/40 loss=1.8870 lr=1.80e-03 loop_ce=1.7934 halt_bce=0.0468 E[t]=5.67 8.5s
+[train] halt_bce_lh2__s1 epoch 20/40 loss=1.7461 lr=1.13e-03 loop_ce=1.7359 halt_bce=0.0051 E[t]=4.49 8.6s
+[train] halt_bce_lh2__s1 epoch 30/40 loss=1.5889 lr=4.07e-04 loop_ce=1.5832 halt_bce=0.0028 E[t]=4.49 7.4s
+[train] halt_bce_lh2__s1 epoch 40/40 loss=1.5301 lr=1.00e-04 loop_ce=1.5250 halt_bce=0.0025 E[t]=4.49 7.7s
+[train] halt_bce_lh2__s1: done in 5.2m final_loss=1.5301
+[eval] halt_bce_lh2 split=iid: acc=0.3125 noncoinc=0.3125 mix_acc=None mean_t*=4.50 mean_k=4.50 exact=1.000 under=0.000 over=0.001 E[t]=4.50 no_cache_flops=5.723e+06
+[eval] halt_bce_lh2 split=ood_mid: acc=0.3450 noncoinc=0.21563682219419925 mix_acc=None mean_t*=7.49 mean_k=10.50 exact=0.000 under=0.995 over=0.005 E[t]=7.50 no_cache_flops=1.219e+07
+[eval] halt_bce_lh2 split=ood_long: acc=0.3510 noncoinc=0.18003273322422259 mix_acc=None mean_t*=7.00 mean_k=14.50 exact=0.000 under=1.000 over=0.001 E[t]=6.99 no_cache_flops=1.364e+07
+[done] halt_bce_lh2__s1: train=5.2m eval=1.4s device=cpu (checkpoint_loaded=False)
+[train] halt_bce_lh2__s2: params=44161 (base 40000 + halt_head 4161) t_max=16 scheme=bce beta=0.0 aux_lambda=0.0 lambda_h=2.0 final_ce_weight=0.0 samples=12000 epochs=40 batch=128 lr=0.002 seed=20281248 device=cpu
+[train] halt_bce_lh2__s2 epoch 1/40 loss=2.5733 lr=1.01e-03 loop_ce=1.7953 halt_bce=0.3890 E[t]=4.49 7.6s
+[train] halt_bce_lh2__s2 epoch 10/40 loss=1.7674 lr=1.80e-03 loop_ce=1.7420 halt_bce=0.0127 E[t]=4.73 8.1s
+[train] halt_bce_lh2__s2 epoch 20/40 loss=1.4880 lr=1.13e-03 loop_ce=1.4831 halt_bce=0.0025 E[t]=4.59 7.6s
+[train] halt_bce_lh2__s2 epoch 30/40 loss=1.1570 lr=4.07e-04 loop_ce=1.1551 halt_bce=0.0010 E[t]=4.55 8.3s
+[train] halt_bce_lh2__s2 epoch 40/40 loss=1.0698 lr=1.00e-04 loop_ce=1.0681 halt_bce=0.0008 E[t]=4.54 6.9s
+[train] halt_bce_lh2__s2: done in 7.0m final_loss=1.0698
+[eval] halt_bce_lh2 split=iid: acc=0.5165 noncoinc=0.5165 mix_acc=None mean_t*=4.51 mean_k=4.50 exact=0.999 under=0.000 over=0.001 E[t]=4.56 no_cache_flops=5.724e+06
+[eval] halt_bce_lh2 split=ood_mid: acc=0.5510 noncoinc=0.34782608695652173 mix_acc=None mean_t*=7.47 mean_k=10.50 exact=0.031 under=0.946 over=0.024 E[t]=7.53 no_cache_flops=1.210e+07
+[eval] halt_bce_lh2 split=ood_long: acc=0.5255 noncoinc=0.31955922865013775 mix_acc=None mean_t*=5.51 mean_k=14.50 exact=0.000 under=1.000 over=0.000 E[t]=5.52 no_cache_flops=1.078e+07
+[done] halt_bce_lh2__s2: train=7.0m eval=1.3s device=cpu (checkpoint_loaded=False)
+[run] finished: total=57.1m (data=0.2s, sum_runs=57.1m, summary=0.1s)

@@ -1,0 +1,222 @@
+[
+  {
+    "key": "bai2019deep",
+    "title": "Deep Equilibrium Models",
+    "authors": "Shaojie Bai et al.",
+    "year": 2019,
+    "venue": "NeurIPS 2019 (Spotlight Oral)",
+    "arxiv": "arXiv:1909.01377",
+    "url": "https://arxiv.org/abs/1909.01377",
+    "relevance": "Trains weight-tied infinite-depth sequence models as fixed-point systems via implicit differentiation, requiring constant memory regardless of effective depth, and applies the approach to self-attention Transformers. Foundational for the fixed-point view of recurrent-depth and weight-looped Transformers.",
+    "verified": "arXiv API metadata (v2; comment 'NeurIPS 2019 Spotlight Oral') and abstract checked; arXiv abs URL returned HTTP 200 on 2026-12-26."
+  },
+  {
+    "key": "dehghani2019universal",
+    "title": "Universal Transformers",
+    "authors": "Mostafa Dehghani et al.",
+    "year": 2019,
+    "venue": "ICLR 2019",
+    "arxiv": "arXiv:1807.03819",
+    "url": "https://arxiv.org/abs/1807.03819",
+    "relevance": "Introduces the Universal Transformer, which reuses the same self-attentive layer across recurrent depth steps and adds per-position dynamic halting, with algorithmic and language-task gains and a Turing-completeness argument under assumptions. Foundational reference for weight-looped / recurrent-depth Transformers.",
+    "verified": "arXiv API metadata (v3; comment 'Published at ICLR2019') and abstract checked; OpenReview forum HyzdRiR9Y7 indexed as ICLR 2019 Conference (web search result); arXiv abs URL returned HTTP 200 on 2026-12-26."
+  },
+  {
+    "key": "weiss2021thinking",
+    "title": "Thinking Like Transformers",
+    "authors": "Gail Weiss et al.",
+    "year": 2021,
+    "venue": "ICML 2021",
+    "arxiv": "arXiv:2106.06981",
+    "url": "https://arxiv.org/abs/2106.06981",
+    "relevance": "Defines RASP, a programming language for Transformer encoders, and relates task difficulty to required layers and attention heads. Supplies the algorithmic-expressivity vocabulary (RASP/RASP-L) used by later looped and length-generalization work.",
+    "verified": "arXiv API metadata (v2; comment 'ICML 2021') and abstract checked; author publication page and ICML 2021 citations found via web search; arXiv abs URL returned HTTP 200 on 2026-12-26."
+  },
+  {
+    "key": "giannou2023looped",
+    "title": "Looped Transformers as Programmable Computers",
+    "authors": "Angeliki Giannou et al.",
+    "year": 2023,
+    "venue": "ICML 2023 (PMLR 202, pp. 11398-11442)",
+    "arxiv": "arXiv:2301.13196",
+    "url": "https://arxiv.org/abs/2301.13196",
+    "relevance": "Constructs weights for a constant-depth looped Transformer that emulates a small instruction-set computer and iterative algorithms, with the input acting as instructions and memory. Key theoretical expressivity precedent for looped depth as general-purpose computation.",
+    "verified": "arXiv API metadata and abstract checked; PMLR v202 page giannou23a (title, authors, PMLR 202:11398-11442, 2023) fetched and confirmed; OpenReview search record lists ICML 2023 Poster; arXiv abs URL returned HTTP 200 on 2026-12-26. Note: PMLR abstract wording differs slightly from the arXiv v1 abstract."
+  },
+  {
+    "key": "turpin2023language",
+    "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+    "authors": "Miles Turpin et al.",
+    "year": 2023,
+    "venue": "NeurIPS 2023",
+    "arxiv": "arXiv:2305.04388",
+    "url": "https://arxiv.org/abs/2305.04388",
+    "relevance": "Shows that chain-of-thought explanations can systematically misrepresent the actual reasons for model predictions when inputs contain biasing features (accuracy drops up to 36% on BIG-Bench Hard tasks). Motivates caution when treating explicit CoT as a faithful window into latent computation.",
+    "verified": "arXiv API metadata (v2; comment 'NeurIPS 2023') and abstract checked; OpenReview search records list NeurIPS 2023 poster (forum bzs4uPLXvi); arXiv abs URL returned HTTP 200 on 2026-12-26."
+  },
+  {
+    "key": "li2024chain",
+    "title": "Chain of Thought Empowers Transformers to Solve Inherently Serial Problems",
+    "authors": "Zhiyuan Li et al.",
+    "year": 2024,
+    "venue": "ICLR 2024",
+    "arxiv": "arXiv:2402.12875",
+    "url": "https://arxiv.org/abs/2402.12875",
+    "relevance": "Shows constant-depth Transformers without CoT are limited to TC0 (AC0 with constant-bit precision), while T CoT steps let them solve any problem solvable by Boolean circuits of size T, including inherently serial tasks, with experiments confirming gains. Core theory for why serial test-time computation expands Transformer expressivity.",
+    "verified": "arXiv API metadata (v4; comment 'Accepted by ICLR 2024') and abstract checked; OpenReview search record lists ICLR 2024 poster (forum 3EWTEy9MTM); arXiv abs URL returned HTTP 200 on 2026-12-26."
+  },
+  {
+    "key": "merrill2024expressive",
+    "title": "The Expressive Power of Transformers with Chain of Thought",
+    "authors": "William Merrill, Ashish Sabharwal",
+    "year": 2024,
+    "venue": "ICLR 2024",
+    "arxiv": "arXiv:2310.07923",
+    "url": "https://arxiv.org/abs/2310.07923",
+    "relevance": "Gives complexity-theoretic characterizations of how the number of CoT/scratchpad steps changes decoder-only Transformer power (e.g., linear steps recognize regular languages; polynomial steps with generalized pre-norm capture P). Core expressivity reference for serial test-time computation.",
+    "verified": "arXiv API metadata (v5; comment 'ICLR camera ready') and abstract checked; OpenReview search record lists ICLR 2024 poster (forum NjNGlPh8Wh); arXiv abs URL returned HTTP 200 on 2026-12-26."
+  },
+  {
+    "key": "yang2024looped",
+    "title": "Looped Transformers are Better at Learning Learning Algorithms",
+    "authors": "Liu Yang et al.",
+    "year": 2024,
+    "venue": "ICLR 2024",
+    "arxiv": "arXiv:2311.12424",
+    "url": "https://arxiv.org/abs/2311.12424",
+    "relevance": "Trains a looped Transformer with a shared block on in-context data-fitting problems, matching standard Transformers while using under 10% of the parameters. Direct evidence that weight-looping can emulate iterative learning algorithms more parameter-efficiently.",
+    "verified": "arXiv API metadata (v3; comment 'Accepted for publication at ICLR 2024') and abstract checked; OpenReview search record lists ICLR 2024 poster (forum HHbRxoDTxE); arXiv abs URL returned HTTP 200 on 2026-12-26."
+  },
+  {
+    "key": "fan2025looped",
+    "title": "Looped Transformers for Length Generalization",
+    "authors": "Ying Fan et al.",
+    "year": 2025,
+    "venue": "ICLR 2025",
+    "arxiv": "arXiv:2409.15647",
+    "url": "https://arxiv.org/abs/2409.15647",
+    "relevance": "Trains looped Transformers with an adaptive number of steps on tasks with iterative RASP-L solutions and finds substantially improved length generalization over standard Transformers. Central empirical reference for weight-looping and length generalization.",
+    "verified": "arXiv API metadata (v5; comment 'ICLR 2025') and abstract checked; OpenReview search record lists ICLR 2025 Poster (forum 2edigk8yoU); arXiv abs URL returned HTTP 200 on 2026-12-26."
+  },
+  {
+    "key": "geiping2025huginn",
+    "title": "Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach",
+    "authors": "Jonas Geiping et al.",
+    "year": 2025,
+    "venue": "NeurIPS 2025 (Spotlight)",
+    "arxiv": "arXiv:2502.05171",
+    "url": "https://arxiv.org/abs/2502.05171",
+    "relevance": "Trains a 3.5B-parameter recurrent-depth language model (Huginn) that iterates a shared block to arbitrary test-time depth, improving reasoning benchmarks without CoT data. Main recent existence proof for recurrent-depth latent-reasoning language models.",
+    "verified": "arXiv API metadata (v2) and abstract checked; OpenReview search record labels NeurIPS 2025 spotlight (forum S3GhJooWIC) and the OpenReview forum page confirms title and authors; arXiv abs URL returned HTTP 200 on 2026-12-26."
+  },
+  {
+    "key": "hao2025coconut",
+    "title": "Training Large Language Models to Reason in a Continuous Latent Space",
+    "authors": "Shibo Hao et al.",
+    "year": 2025,
+    "venue": "COLM 2025",
+    "arxiv": "arXiv:2412.06769",
+    "url": "https://arxiv.org/abs/2412.06769",
+    "relevance": "Introduces Coconut, which feeds the last hidden state back as the next input embedding so the model reasons in continuous latent space instead of generating explicit CoT tokens, improving logical tasks that require search. Canonical latent-reasoning contrast to explicit CoT.",
+    "verified": "arXiv API metadata (v4; comment 'Accepted to COLM 2025') and abstract checked; OpenReview search record lists COLM 2025 (forum Itxz7S4Ip3; title uses singular 'Model'); arXiv abs URL returned HTTP 200 on 2026-12-26."
+  },
+  {
+    "key": "huang2025transformers",
+    "title": "Transformers Learn to Implement Multi-step Gradient Descent with Chain of Thought",
+    "authors": "Jianhao Huang et al.",
+    "year": 2025,
+    "venue": "ICLR 2025 (Spotlight)",
+    "arxiv": "arXiv:2502.21212",
+    "url": "https://arxiv.org/abs/2502.21212",
+    "relevance": "Proves a one-layer linear Transformer without CoT can implement only a single gradient-descent step, while with CoT it learns multi-step gradient descent on in-context linear regression, and finds looped Transformers further improve performance. Connects CoT, iterative algorithms, and weight-looping.",
+    "verified": "arXiv API metadata (v1; comment 'ICLR 2025 Spotlight') and abstract checked; OpenReview search record lists ICLR 2025 Spotlight (forum r3DF5sOo5B); arXiv abs URL returned HTTP 200 on 2026-12-26."
+  },
+  {
+    "key": "lu2025latentcot",
+    "title": "Latent Chain-of-Thought? Decoding the Depth-Recurrent Transformer",
+    "authors": "Wenquan Lu et al.",
+    "year": 2025,
+    "venue": "COLM 2025 Workshop (XLLM-Reason-Plan)",
+    "arxiv": "arXiv:2507.02199",
+    "url": "https://arxiv.org/abs/2507.02199",
+    "relevance": "Probes Huginn-3.5B with Logit Lens and Coda Lens on arithmetic and finds limited evidence of interpretable latent chain-of-thought, with probe results depending on layer and decoding method and only marginal gains from greater recurrence. Important counterweight to strong claims about latent reasoning in depth-recurrent LMs.",
+    "verified": "arXiv API metadata (v2; comment 'First Workshop on the Application of LLM Explainability to Reasoning and Planning at COLM 2025') and abstract checked; OpenReview search record lists XLLM-Reason-Plan (COLM 2025 workshop, forum roIQdXMuEj); arXiv abs URL returned HTTP 200 on 2026-12-26."
+  },
+  {
+    "key": "saunshi2025reasoning",
+    "title": "Reasoning with Latent Thoughts: On the Power of Looped Transformers",
+    "authors": "Nikunj Saunshi et al.",
+    "year": 2025,
+    "venue": "ICLR 2025",
+    "arxiv": "arXiv:2502.17416",
+    "url": "https://arxiv.org/abs/2502.17416",
+    "relevance": "Shows k-layer Transformers looped L times can nearly match kL-layer models on synthetic reasoning tasks (addition, p-hop induction, math), proves looped models can simulate T steps of CoT with T loops, and finds effective-depth scaling akin to inference-time CoT scaling. Key theoretical and empirical link between looping and latent thought.",
+    "verified": "arXiv API metadata (v1; comment 'ICLR 2025') and abstract checked; ICLR 2025 proceedings page (hash 2676109d...; title, authors, abstract match) fetched and confirmed; OpenReview search lists ICLR 2025 Poster; arXiv abs URL returned HTTP 200 on 2026-12-26."
+  },
+  {
+    "key": "snell2025scaling",
+    "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+    "authors": "Charlie Snell et al.",
+    "year": 2025,
+    "venue": "ICLR 2025 (Oral)",
+    "arxiv": "arXiv:2408.03314",
+    "url": "https://arxiv.org/abs/2408.03314",
+    "relevance": "Analyzes test-time compute scaling via verifier search and adaptive response revision, finding compute-optimal allocation can improve efficiency over best-of-N and beat a 14x larger model in FLOPs-matched comparisons on some prompts. Baseline framing for test-time compute against which latent/recurrent-depth scaling is compared.",
+    "verified": "arXiv API metadata (v1, Aug 2024; title as above; no venue comment) and abstract checked; OpenReview search record (forum 4FWAwZtd2n) lists the same authors as ICLR 2025 Oral under the title 'Scaling LLM Test-Time Compute Optimally Can be More Effective than Scaling Parameters for Reasoning'; arXiv abs URL returned HTTP 200 on 2026-12-26."
+  },
+  {
+    "key": "zhu2025ouro",
+    "title": "Scaling Latent Reasoning via Looped Language Models",
+    "authors": "Rui-Jie Zhu et al.",
+    "year": 2025,
+    "venue": "arXiv preprint",
+    "arxiv": "arXiv:2510.25741",
+    "url": "https://arxiv.org/abs/2510.25741",
+    "relevance": "Presents Ouro, 1.4B/2.6B pre-trained looped language models that perform iterative latent computation with learned, entropy-regularized depth allocation over 7.7T tokens and report competitive reasoning performance. Recent large-scale evidence for looped LMs and latent reasoning integrated into pre-training.",
+    "verified": "arXiv API metadata (v6; no venue comment; 33 authors; first posted 2025-10-29, updated 2026-10-11) and abstract checked; OpenReview search shows only a CoRR 2025/Public Article record (forum GMlyQPt7sW); no peer-reviewed venue found as of 2026-12-26; arXiv abs URL returned HTTP 200."
+  },
+  {
+    "key": "kohli2026loop",
+    "title": "Loop, Think, & Generalize: Implicit Reasoning in Recurrent-Depth Transformers",
+    "authors": "Harsh Kohli et al.",
+    "year": 2026,
+    "venue": "COLM 2026",
+    "arxiv": "arXiv:2604.07822",
+    "url": "https://arxiv.org/abs/2604.07822",
+    "relevance": "Controlled studies with from-scratch recurrent-depth Transformers find systematic compositional generalization via a three-stage grokking process and depth extrapolation unlocked by scaling inference-time recurrence, while excessive recurrence causes overthinking. Directly relevant to looped depth, composition, and test-time looping.",
+    "verified": "arXiv API metadata (v2; comment 'Accepted at COLM 2026') and abstract checked; OpenReview search lists COLM 2026 (forum 8fz7WRThKL); COLM 2026 proceedings PDF header states 'Published as a conference paper at COLM 2026' (web search result); arXiv abs URL returned HTTP 200 on 2026-12-26."
+  },
+  {
+    "key": "liang2026beyond",
+    "title": "Beyond the Training Horizon: Mechanisms and Limits of Length Generalization in Looped Transformers",
+    "authors": "Jia Liang et al.",
+    "year": 2026,
+    "venue": "arXiv preprint",
+    "arxiv": "arXiv:2609.33144",
+    "url": "https://arxiv.org/abs/2609.33144",
+    "relevance": "Mechanistically compares two looped-Transformer recurrence schemes on polynomial iteration, finite-state composition, and knowledge-graph traversal, showing recurrent states encode both content and computational status and that both schemes degrade at greater depths. Recent evidence on the mechanisms and limits of length generalization in looped Transformers.",
+    "verified": "arXiv API metadata (v1; comment '39 pages, 10 figures'; no venue) and abstract checked; OpenReview search shows a CoRR 2026 record plus an ICLR 2027 Conference Submission (under review, not published as of 2026-12-26); arXiv abs URL returned HTTP 200."
+  },
+  {
+    "key": "xu2026formal",
+    "title": "A Formal Comparison Between Chain of Thought and Latent Thought",
+    "authors": "Kevin Xu, Issei Sato",
+    "year": 2026,
+    "venue": "ICML 2026 (PMLR 306, pp. 141657-141685)",
+    "arxiv": "arXiv:2509.25239",
+    "url": "https://arxiv.org/abs/2509.25239",
+    "relevance": "Formally separates latent thought from CoT: latent thought admits efficient parallel computation where CoT is inherently sequential, while stochastic CoT decoding enables approximate counting and sampling. Useful theory for when depth-driven latent recursion versus explicit CoT is preferable.",
+    "verified": "arXiv API metadata (v3; comment 'Camera-ready version for ICML 2026'; earlier arXiv:2505.19245 is superseded) and abstract checked; PMLR v306 page xu26ar (PMLR 306:141657-141685, 2026) fetched and confirmed; OpenReview search lists ICML 2026 regular (forum d6BqyajwMj); arXiv abs URL returned HTTP 200 on 2026-12-26."
+  },
+  {
+    "key": "yang2026stars",
+    "title": "Stabilizing Recurrent Dynamics for Test-Time Scalable Latent Reasoning in Looped Language Models",
+    "authors": "Xiao-Wen Yang et al.",
+    "year": 2026,
+    "venue": "ICML 2026 (PMLR 306, pp. 144670-144682)",
+    "arxiv": "arXiv:2605.26733",
+    "url": "https://arxiv.org/abs/2605.26733",
+    "relevance": "Diagnoses why LoopLM performance often peaks then collapses with additional recurrence and proposes STARS, Jacobian spectral-radius regularization with random loop sampling that drives latent states toward stable fixed points for reliable test-time scaling. Directly relevant to test-time looping and stability of weight-looped LMs.",
+    "verified": "arXiv API metadata (v1; comment 'ICML 2026') and abstract checked; PMLR v306 page yang26t (PMLR 306:144670-144682, 2026) fetched and confirmed; OpenReview search lists ICML 2026 regular (forum tbdSfBMlbq); arXiv abs URL returned HTTP 200 on 2026-12-26."
+  }
+]

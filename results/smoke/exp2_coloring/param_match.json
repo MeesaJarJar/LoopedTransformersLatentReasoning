@@ -1,0 +1,30 @@
+{
+  "spec": {
+    "task": "coloring",
+    "variant": "standard",
+    "vocab_size": 29,
+    "max_seq_len": 96,
+    "d_model": 72,
+    "n_heads": 4,
+    "d_ff": 80,
+    "n_layers": 1,
+    "dropout": 0.0
+  },
+  "params": 44216,
+  "absolute_diff": 248,
+  "rel_diff": 0.005640465793304222,
+  "target_params": 43968,
+  "n_candidates_checked": 122,
+  "relative_diff_percent": 0.5640465793304221,
+  "target_model_spec": {
+    "task": "coloring",
+    "variant": "looped",
+    "vocab_size": 29,
+    "max_seq_len": 96,
+    "d_model": 64,
+    "n_heads": 4,
+    "d_ff": 128,
+    "n_layers": 8,
+    "dropout": 0.0
+  }
+}

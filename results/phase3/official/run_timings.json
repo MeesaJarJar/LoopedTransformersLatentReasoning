@@ -1,0 +1,152 @@
+{
+  "data_seconds": 0.23404510000545997,
+  "run:looped_adaptive_aux__s0": {
+    "wall_seconds": 115.51203269999678,
+    "train_seconds": 107.48683270000038,
+    "eval_seconds": 6.681182300002547,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:looped_adaptive_aux__s1": {
+    "wall_seconds": 115.38800009999977,
+    "train_seconds": 108.5366656000042,
+    "eval_seconds": 6.769466099998681,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:looped_adaptive_aux__s2": {
+    "wall_seconds": 116.8937678000002,
+    "train_seconds": 109.88225740000053,
+    "eval_seconds": 6.930131400004029,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:looped_adaptive__s0": {
+    "wall_seconds": 109.48339469999337,
+    "train_seconds": 101.92402410000068,
+    "eval_seconds": 7.346252299998014,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:looped_adaptive__s1": {
+    "wall_seconds": 106.8189005000022,
+    "train_seconds": 99.85894680000638,
+    "eval_seconds": 6.8814961000025505,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:looped_adaptive__s2": {
+    "wall_seconds": 101.79227479999827,
+    "train_seconds": 94.70180899999832,
+    "eval_seconds": 6.886077300005127,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:looped_r8__s0": {
+    "wall_seconds": 122.99540620000334,
+    "train_seconds": 116.82531300000119,
+    "eval_seconds": 6.090405499999179,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:looped_r8__s1": {
+    "wall_seconds": 122.3348588000008,
+    "train_seconds": 116.29028649999964,
+    "eval_seconds": 5.9685770999931265,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:looped_r8__s2": {
+    "wall_seconds": 122.90348220000305,
+    "train_seconds": 116.67348309999943,
+    "eval_seconds": 6.038147799998114,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:std_c_r8__s0": {
+    "wall_seconds": 133.98495469999762,
+    "train_seconds": 131.37396399999852,
+    "eval_seconds": 2.540251599995827,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:std_c_r8__s1": {
+    "wall_seconds": 132.14534650000132,
+    "train_seconds": 129.450952399995,
+    "eval_seconds": 2.505615600006422,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:std_c_r8__s2": {
+    "wall_seconds": 135.39838620000228,
+    "train_seconds": 132.79989370000112,
+    "eval_seconds": 2.52927279999858,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:cot_l2__s0": {
+    "wall_seconds": 41.04954279999947,
+    "train_seconds": 35.60420470000099,
+    "eval_seconds": 5.2398566999981995,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:cot_l2__s1": {
+    "wall_seconds": 42.30582389999472,
+    "train_seconds": 34.34812200000306,
+    "eval_seconds": 7.866829299993697,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:cot_l2__s2": {
+    "wall_seconds": 40.03747000000294,
+    "train_seconds": 34.57540020000306,
+    "eval_seconds": 5.246597600002133,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:halt_ponder_aux_b0__s0": {
+    "wall_seconds": 292.66955480000615,
+    "train_seconds": 291.26440910000383,
+    "eval_seconds": 1.343786600002204,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:halt_ponder_aux_b0__s1": {
+    "wall_seconds": 291.3463393999991,
+    "train_seconds": 289.74820570000156,
+    "eval_seconds": 1.3656848999962676,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:halt_ponder_aux_b0__s2": {
+    "wall_seconds": 275.27586330000486,
+    "train_seconds": 273.95313210000313,
+    "eval_seconds": 1.264222099998733,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:halt_bce_lh2__s0": {
+    "wall_seconds": 273.31214909999835,
+    "train_seconds": 272.0507587000029,
+    "eval_seconds": 1.2079343000004883,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:halt_bce_lh2__s1": {
+    "wall_seconds": 314.40050920000067,
+    "train_seconds": 312.8344719000015,
+    "eval_seconds": 1.437175400002161,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "run:halt_bce_lh2__s2": {
+    "wall_seconds": 421.53649179999775,
+    "train_seconds": 420.1959248999992,
+    "eval_seconds": 1.2837641000005533,
+    "device": "cpu",
+    "checkpoint_loaded": false
+  },
+  "total_seconds": 3428.0370740999933,
+  "summary_seconds": 0.14467080000031274
+}

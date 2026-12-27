@@ -1,0 +1,25 @@
+  <div class="prose">
+    <h3 id="sec-6-5"><span class="subsec-num">6.5</span>Erratum</h3>
+  </div>
+{% if p2.evidence.replication %}
+  <div class="prose">
+    <article class="erratum-card" id="erratum-cot-trace" aria-labelledby="erratum-title">
+      <div class="erratum-head">
+        <span class="erratum-tag">Erratum</span>
+        <h4 id="erratum-title">Maximum greedy CoT trace length on Phase 1 graph colouring: {{ p2.facts.erratum_official_max }} tokens, not {{ p2.facts.erratum_claimed_max }}</h4>
+      </div>
+      <p>Phase 1's <span class="mono">REPORT.md</span> summarised the colouring CoT model by saying that no test trace exceeded {{ p2.facts.erratum_claimed_max }} tokens and that the budget was never binding above about 23 tokens. While re-evaluating every saved colouring checkpoint for the Phase 2 KV sensitivity, the full trace-length histogram for the official seed ({{ p2.facts.rep_seed_official }}) showed a maximum of <strong>{{ p2.facts.erratum_official_max }} trace tokens</strong> ({{ p2.facts.erratum_official_max_count }} example), not {{ p2.facts.erratum_claimed_max }}. The Phase 1 result tables and JSON are generated from the checkpoint data and are unchanged; only the stated maximum was inaccurate.</p>
+      <p>The same histogram clarifies what is and is not identical between \(T = 32\) and \(T = 64\): on the official seed (maximum {{ p2.facts.erratum_official_max }} tokens; identical T=32/T=64: {{ p2.facts.erratum_official_t32_t64_identical }}) and on seed 20261228 (maximum {{ p2.facts.erratum_seed28_max }} tokens; identical T=32/T=64: {{ p2.facts.erratum_seed28_t32_t64_identical }}), the two budgets give the same histograms and validity. On seed 20261227, one example forced at 32 under T=32 instead emits its marker voluntarily at {{ p2.facts.erratum_seed27_t64_max }} under T=64 (forced count {{ p2.facts.erratum_seed27_t32_forced }} → {{ p2.facts.erratum_seed27_t64_forced }}, mean trace length {{ p2.facts.erratum_seed27_t32_mean }} → {{ p2.facts.erratum_seed27_t64_mean }}), with unchanged validity ({{ p2.facts.erratum_seed27_t32_valid }} → {{ p2.facts.erratum_seed27_t64_valid }}). The substantive reading of the Phase 1 section does not change: the mean trace is {{ p2.facts.erratum_official_mean }} tokens on the official seed, the marker terminates generation well before the budget, and T=64 remains non-binding on all three seeds (the seed-27 example emits voluntarily at {{ p2.facts.erratum_seed27_t64_max }} under T=64); what is exceptional is that T=32 forced it.</p>
+    </article>
+  </div>
+{% else %}
+  <div class="prose">
+    <div class="pending-card">
+      <div class="pending-head">
+        <h4>Erratum evidence pending</h4>
+        <span class="chip pending">Pending</span>
+      </div>
+      <p>The erratum requires the Phase 2 replication's KV-sensitivity histograms; load the full manifest to display it.</p>
+    </div>
+  </div>
+{% endif %}

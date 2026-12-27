@@ -1,0 +1,44 @@
+{
+  "data_seconds": 0.3179715000005672,
+  "conditions": {
+    "looped_halt_b0": {
+      "train_seconds": 72.33175050000136,
+      "eval_seconds": 0.12541009999404196,
+      "total_seconds": 72.52443160000257
+    },
+    "looped_halt_b0.02": {
+      "train_seconds": 79.26823290000175,
+      "eval_seconds": 0.11989590000302996,
+      "total_seconds": 79.42542820000381
+    },
+    "looped_halt_b0.05": {
+      "train_seconds": 71.55422629999521,
+      "eval_seconds": 0.11821619999682298,
+      "total_seconds": 71.7312305000014
+    },
+    "looped_halt_b0.1": {
+      "train_seconds": 67.88937040000019,
+      "eval_seconds": 0.11651950000668876,
+      "total_seconds": 68.05198599999858
+    },
+    "looped_halt_bce": {
+      "train_seconds": 70.81534699999611,
+      "eval_seconds": 0.13860879999992903,
+      "total_seconds": 70.95815279999806
+    },
+    "oracleK": {
+      "train_seconds": 23.618299200003094,
+      "eval_seconds": 0.039574000002176035,
+      "total_seconds": 23.6699265999996
+    },
+    "fixed12": {
+      "train_seconds": 59.04909669999324,
+      "eval_seconds": 0.10638730000209762,
+      "total_seconds": 59.16078820000257
+    }
+  },
+  "total_seconds": 446.001932500003,
+  "summary_seconds": 0.009395599998242687,
+  "reeval_seconds": 0.912387000003946,
+  "total_seconds_with_reeval": 446.91431950000697
+}

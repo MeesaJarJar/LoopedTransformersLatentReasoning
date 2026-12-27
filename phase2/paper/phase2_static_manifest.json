@@ -1,0 +1,9 @@
+{
+  "description": "Partial Phase 2 static manifest for the interactive paper preview: finalized and audited theory proof atlas plus verified literature. Optional results, replication, diagnostics and lab_notebook hooks are intentionally absent (pending).",
+  "theory": {
+    "proofs_json": "../theory/proofs.json"
+  },
+  "literature": {
+    "references_json": "../literature/references.json"
+  }
+}

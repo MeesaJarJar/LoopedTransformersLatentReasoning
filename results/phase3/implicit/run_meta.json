@@ -1,0 +1,275 @@
+{
+  "argv": [
+    "D:\\repos\\NovelAI\\looped-latent-poc\\phase3\\implicit\\run_pilot.py",
+    "--output-dir",
+    "results/phase3/implicit",
+    "--train-size",
+    "6000",
+    "--eval-size",
+    "2000",
+    "--epochs",
+    "40",
+    "--batch-size",
+    "128",
+    "--lr",
+    "2e-3",
+    "--t-max",
+    "12",
+    "--device",
+    "auto",
+    "--log-every",
+    "5"
+  ],
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "torch_version": "2.11.0+cu128",
+  "seed": 20261226,
+  "output_dir": "D:\\repos\\NovelAI\\looped-latent-poc\\results\\phase3\\implicit",
+  "device": {
+    "requested": "auto",
+    "torch_cuda_available": true,
+    "torch_version": "2.11.0+cu128",
+    "cuda_device_name": "NVIDIA GeForce RTX 4070",
+    "cuda_free_gb": 4.777,
+    "cuda_total_gb": 11.994,
+    "cuda_utilization_pct": 37.0,
+    "min_free_gb": 8.0,
+    "max_utilization_pct": 10.0,
+    "speed_check": true,
+    "tiny_speed_check": null,
+    "reason": "CUDA free memory 4.78 GiB < threshold 8.00 GiB; using CPU",
+    "selected": "cpu"
+  },
+  "conditions_present": [
+    "looped_halt_b0",
+    "looped_halt_b0.02",
+    "looped_halt_b0.05",
+    "looped_halt_b0.1",
+    "looped_halt_bce",
+    "oracleK",
+    "fixed12"
+  ],
+  "feasibility_note": "Requested K in {1..8} with g not in {s, f(s), ..., f^{K-1}(s)} is impossible for m=6 when K >= 6: K+1 distinct orbit states are required but only 6 values exist. We use the maximal feasible balanced range K in {1..5} and COUNT_1..COUNT_5; no unseen count tokens are used.",
+  "data_meta": {
+    "task": "implicit_target_stop_pointer_chasing_m6",
+    "m": 6,
+    "n_tables": 46656,
+    "vocab_size": 53,
+    "n_values": 6,
+    "max_count": 5,
+    "n_counts": 5,
+    "requested_max_count": 8,
+    "feasible_max_count": 5,
+    "feasibility_note": "Requested K in {1..8} with g not in {s, f(s), ..., f^{K-1}(s)} is impossible for m=6 when K >= 6: K+1 distinct orbit states are required but only 6 values exist. We use the maximal feasible balanced range K in {1..5} and COUNT_1..COUNT_5; no unseen count tokens are used.",
+    "prompt_len": 13,
+    "query_pos": 12,
+    "max_seq_len": 16,
+    "base_seed": 20261226,
+    "data_seed": 20261226,
+    "table_split_seed": 20261226,
+    "train_frac": 0.8,
+    "train_pool_size": 37325,
+    "eval_pool_size": 9331,
+    "train_pool_sha256": "d5bac51d3eefea6a748cc38c2e7fbf0b8bd92d418ee9ee920d6ca49b0b967fdc",
+    "eval_pool_sha256": "175f216ed659ff74a6a3007013d321f0b3276fd66411f87be0af9c06f88edf91",
+    "pool_partition": {
+      "union_size": 46656,
+      "intersection_size": 0,
+      "covers_all_tables": true
+    },
+    "k_values": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "requested_sizes": {
+      "train": 6000,
+      "iid": 2000
+    },
+    "sizes": {
+      "train": 6000,
+      "iid": 2000
+    },
+    "k_histograms": {
+      "train": {
+        "1": 1200,
+        "2": 1200,
+        "3": 1200,
+        "4": 1200,
+        "5": 1200
+      },
+      "iid": {
+        "1": 400,
+        "2": 400,
+        "3": 400,
+        "4": 400,
+        "5": 400
+      }
+    },
+    "target_histograms": {
+      "train": {
+        "0": 994,
+        "1": 998,
+        "2": 1033,
+        "3": 997,
+        "4": 1024,
+        "5": 954
+      },
+      "iid": {
+        "0": 348,
+        "1": 331,
+        "2": 321,
+        "3": 313,
+        "4": 361,
+        "5": 326
+      }
+    },
+    "unique_tables": {
+      "train": 5141,
+      "iid": 1645
+    },
+    "unique_prompts": {
+      "train": 6000,
+      "iid": 2000
+    },
+    "prompt_key": [
+      "table_id",
+      "start",
+      "target"
+    ],
+    "split_key_sha256": {
+      "train": "6faaf1159d3de229dca168e50e6a9fa9d96ea57b87b078e010af7c6af0511a2a",
+      "iid": "4ab8a3598c79f3c206dd01eda29d21c84328a73e13710045feb616df2d8676f2"
+    },
+    "overlap_counts": {
+      "train__iid_prompt_keys": 0,
+      "train__iid_tables": 0
+    },
+    "pool_overlap_count": 0,
+    "first_hit_verified_all": true,
+    "rejection_draws": {
+      "train": 116090,
+      "iid": 42788
+    },
+    "config_signature": {
+      "train_size": 6000,
+      "eval_size": 2000,
+      "k_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "train_frac": 0.8,
+      "data_seed": 20261226,
+      "table_split_seed": 20261226,
+      "base_seed": 20261226
+    }
+  },
+  "config": {
+    "pilot": "phase3_implicit_pilot",
+    "seed": 20261226,
+    "data": {
+      "train_size": 6000,
+      "eval_size": 2000,
+      "k_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "train_frac": 0.8,
+      "data_seed": 20261226,
+      "table_split_seed": 20261226
+    },
+    "training": {
+      "epochs": 40,
+      "batch_size": 128,
+      "lr": 0.002,
+      "weight_decay": 0.01,
+      "warmup_frac": 0.05,
+      "min_lr_frac": 0.05,
+      "grad_clip": 1.0
+    },
+    "model": {
+      "d_model": 64,
+      "n_heads": 4,
+      "d_ff": 128,
+      "dropout": 0.0,
+      "loop_enc_scale": 0.1,
+      "max_seq_len": 16,
+      "t_max": 12,
+      "n_layers": 12,
+      "vocab_size": 53,
+      "n_counts": 5,
+      "query_pos": 12
+    },
+    "conditions_present": [
+      "looped_halt_b0",
+      "looped_halt_b0.02",
+      "looped_halt_b0.05",
+      "looped_halt_b0.1",
+      "looped_halt_bce",
+      "oracleK",
+      "fixed12"
+    ],
+    "conditions_run_this_invocation": [
+      "looped_halt_b0",
+      "looped_halt_b0.02",
+      "looped_halt_b0.05",
+      "looped_halt_b0.1",
+      "looped_halt_bce",
+      "oracleK",
+      "fixed12"
+    ],
+    "primary_halt_threshold": 0.5
+  },
+  "timings": {
+    "data_seconds": 0.3179715000005672,
+    "conditions": {
+      "looped_halt_b0": {
+        "train_seconds": 72.33175050000136,
+        "eval_seconds": 0.12541009999404196,
+        "total_seconds": 72.52443160000257
+      },
+      "looped_halt_b0.02": {
+        "train_seconds": 79.26823290000175,
+        "eval_seconds": 0.11989590000302996,
+        "total_seconds": 79.42542820000381
+      },
+      "looped_halt_b0.05": {
+        "train_seconds": 71.55422629999521,
+        "eval_seconds": 0.11821619999682298,
+        "total_seconds": 71.7312305000014
+      },
+      "looped_halt_b0.1": {
+        "train_seconds": 67.88937040000019,
+        "eval_seconds": 0.11651950000668876,
+        "total_seconds": 68.05198599999858
+      },
+      "looped_halt_bce": {
+        "train_seconds": 70.81534699999611,
+        "eval_seconds": 0.13860879999992903,
+        "total_seconds": 70.95815279999806
+      },
+      "oracleK": {
+        "train_seconds": 23.618299200003094,
+        "eval_seconds": 0.039574000002176035,
+        "total_seconds": 23.6699265999996
+      },
+      "fixed12": {
+        "train_seconds": 59.04909669999324,
+        "eval_seconds": 0.10638730000209762,
+        "total_seconds": 59.16078820000257
+      }
+    },
+    "total_seconds": 446.001932500003,
+    "summary_seconds": 0.009395599998242687,
+    "reeval_seconds": 0.912387000003946,
+    "total_seconds_with_reeval": 446.91431950000697
+  }
+}

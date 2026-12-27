@@ -1,0 +1,7 @@
+k,n_clean_full,clean_full_fp_count,clean_full_fp_rate,n_clean_trunc,clean_trunc_fp_count,clean_trunc_fp_rate,n_corrupted,corrupted_detection_count,corrupted_detection_rate,corrupted_mean_failed_checks,corrupted_trunc_detection_rate,answer_preserving_rate
+all,1250,0,0.0,6250,0,0.0,31250,31250,1.0,1.651744,1.0,0.3408
+4,250,0,0.0,750,0,0.0,3750,3750,1.0,1.5506666666666666,1.0,0.28933333333333333
+5,250,0,0.0,1000,0,0.0,5000,5000,1.0,1.6152,1.0,0.3096
+6,250,0,0.0,1250,0,0.0,6250,6250,1.0,1.65984,1.0,0.34832
+7,250,0,0.0,1500,0,0.0,7500,7500,1.0,1.6681333333333332,1.0,0.3705333333333333
+8,250,0,0.0,1750,0,0.0,8750,8750,1.0,1.6961142857142857,1.0,0.34982857142857143

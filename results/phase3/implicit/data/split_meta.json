@@ -1,0 +1,119 @@
+{
+  "task": "implicit_target_stop_pointer_chasing_m6",
+  "m": 6,
+  "n_tables": 46656,
+  "vocab_size": 53,
+  "n_values": 6,
+  "max_count": 5,
+  "n_counts": 5,
+  "requested_max_count": 8,
+  "feasible_max_count": 5,
+  "feasibility_note": "Requested K in {1..8} with g not in {s, f(s), ..., f^{K-1}(s)} is impossible for m=6 when K >= 6: K+1 distinct orbit states are required but only 6 values exist. We use the maximal feasible balanced range K in {1..5} and COUNT_1..COUNT_5; no unseen count tokens are used.",
+  "prompt_len": 13,
+  "query_pos": 12,
+  "max_seq_len": 16,
+  "base_seed": 20261226,
+  "data_seed": 20261226,
+  "table_split_seed": 20261226,
+  "train_frac": 0.8,
+  "train_pool_size": 37325,
+  "eval_pool_size": 9331,
+  "train_pool_sha256": "d5bac51d3eefea6a748cc38c2e7fbf0b8bd92d418ee9ee920d6ca49b0b967fdc",
+  "eval_pool_sha256": "175f216ed659ff74a6a3007013d321f0b3276fd66411f87be0af9c06f88edf91",
+  "pool_partition": {
+    "union_size": 46656,
+    "intersection_size": 0,
+    "covers_all_tables": true
+  },
+  "k_values": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "requested_sizes": {
+    "train": 6000,
+    "iid": 2000
+  },
+  "sizes": {
+    "train": 6000,
+    "iid": 2000
+  },
+  "k_histograms": {
+    "train": {
+      "1": 1200,
+      "2": 1200,
+      "3": 1200,
+      "4": 1200,
+      "5": 1200
+    },
+    "iid": {
+      "1": 400,
+      "2": 400,
+      "3": 400,
+      "4": 400,
+      "5": 400
+    }
+  },
+  "target_histograms": {
+    "train": {
+      "0": 994,
+      "1": 998,
+      "2": 1033,
+      "3": 997,
+      "4": 1024,
+      "5": 954
+    },
+    "iid": {
+      "0": 348,
+      "1": 331,
+      "2": 321,
+      "3": 313,
+      "4": 361,
+      "5": 326
+    }
+  },
+  "unique_tables": {
+    "train": 5141,
+    "iid": 1645
+  },
+  "unique_prompts": {
+    "train": 6000,
+    "iid": 2000
+  },
+  "prompt_key": [
+    "table_id",
+    "start",
+    "target"
+  ],
+  "split_key_sha256": {
+    "train": "6faaf1159d3de229dca168e50e6a9fa9d96ea57b87b078e010af7c6af0511a2a",
+    "iid": "4ab8a3598c79f3c206dd01eda29d21c84328a73e13710045feb616df2d8676f2"
+  },
+  "overlap_counts": {
+    "train__iid_prompt_keys": 0,
+    "train__iid_tables": 0
+  },
+  "pool_overlap_count": 0,
+  "first_hit_verified_all": true,
+  "rejection_draws": {
+    "train": 116090,
+    "iid": 42788
+  },
+  "config_signature": {
+    "train_size": 6000,
+    "eval_size": 2000,
+    "k_values": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "train_frac": 0.8,
+    "data_seed": 20261226,
+    "table_split_seed": 20261226,
+    "base_seed": 20261226
+  }
+}

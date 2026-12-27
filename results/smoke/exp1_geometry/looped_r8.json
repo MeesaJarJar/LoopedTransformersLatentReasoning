@@ -1,0 +1,93 @@
+{
+  "experiment": "exp1_geometry",
+  "condition": "looped_r8",
+  "kind": "looped",
+  "mode": "direct",
+  "model_spec": {
+    "task": "geometry",
+    "variant": "looped",
+    "vocab_size": 131,
+    "max_seq_len": 24,
+    "d_model": 64,
+    "n_heads": 4,
+    "d_ff": 128,
+    "n_layers": 8,
+    "dropout": 0.0
+  },
+  "params": 52416,
+  "num_blocks": 8,
+  "loops": 8,
+  "train_seed": 1734,
+  "device": "cuda",
+  "train_seconds": 1.3590160999992804,
+  "eval_seconds": 0.027627500001472072,
+  "hist": {
+    "epochs": 6,
+    "batch_size": 64,
+    "steps": 60,
+    "n_samples": 640,
+    "seed": 1734,
+    "device": "cuda",
+    "train_seconds": 1.3590160999992804,
+    "final_loss": 3.229852557182312,
+    "loss_history": [
+      {
+        "epoch": 1,
+        "mean_loss": 4.374821066856384,
+        "lr": 0.0019301693638540617,
+        "epoch_seconds": 0.2906569999995554
+      },
+      {
+        "epoch": 2,
+        "mean_loss": 3.4912105321884157,
+        "lr": 0.0016126234900317312,
+        "epoch_seconds": 0.21925730000111798
+      },
+      {
+        "epoch": 3,
+        "mean_loss": 3.277226781845093,
+        "lr": 0.0011284503781987159,
+        "epoch_seconds": 0.12795589999950607
+      },
+      {
+        "epoch": 4,
+        "mean_loss": 3.241914081573486,
+        "lr": 0.0006210433096046552,
+        "epoch_seconds": 0.14520289999927627
+      },
+      {
+        "epoch": 5,
+        "mean_loss": 3.232764792442322,
+        "lr": 0.0002406765616035894,
+        "epoch_seconds": 0.2903554999993503
+      },
+      {
+        "epoch": 6,
+        "mean_loss": 3.229852557182312,
+        "lr": 0.0001,
+        "epoch_seconds": 0.28499939999892376
+      }
+    ]
+  },
+  "metrics": {
+    "iid": {
+      "n": 200,
+      "exact_match": 0.0,
+      "cell_accuracy": 0.03666666666666667,
+      "mean_inference_flops": 25734016.0,
+      "mean_forward_calls": 3.0,
+      "family_exact_match": {
+        "d4_only": 0.0,
+        "translation": 0.0
+      }
+    },
+    "ood": {
+      "n": 200,
+      "exact_match": 0.0,
+      "cell_accuracy": 0.04666666666666667,
+      "mean_inference_flops": 25734016.0,
+      "mean_forward_calls": 3.0
+    }
+  },
+  "param_match": null
+}

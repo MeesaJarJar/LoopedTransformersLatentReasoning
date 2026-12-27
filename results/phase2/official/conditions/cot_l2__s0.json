@@ -1,0 +1,2574 @@
+{
+  "run_id": "cot_l2__s0",
+  "condition_id": "cot_l2",
+  "seed_index": 0,
+  "seed": 20261268,
+  "target_kind": "cot",
+  "cond": {
+    "id": "cot_l2",
+    "arch": "standard",
+    "target": "cot",
+    "seed_offset": 42,
+    "n_layers": 2,
+    "hrt": null,
+    "param_match": null,
+    "aux": null,
+    "training_mode": "default",
+    "eval_mode": "fixed_t",
+    "loop_sweep": null,
+    "raw": {
+      "id": "cot_l2",
+      "arch": "standard",
+      "n_layers": 2,
+      "target": "cot",
+      "seed_offset": 42
+    },
+    "variant": "standard",
+    "spec_dict": {
+      "task": "pointer_chasing",
+      "variant": "standard",
+      "vocab_size": 50,
+      "max_seq_len": 48,
+      "d_model": 64,
+      "n_heads": 4,
+      "d_ff": 128,
+      "n_layers": 2,
+      "dropout": 0.0,
+      "loop_enc_scale": 0.1
+    },
+    "spec": {
+      "task": "pointer_chasing",
+      "variant": "standard",
+      "vocab_size": 50,
+      "max_seq_len": 48,
+      "d_model": 64,
+      "n_heads": 4,
+      "d_ff": 128,
+      "n_layers": 2,
+      "dropout": 0.0,
+      "loop_enc_scale": 0.1
+    },
+    "params": 73472,
+    "d_model": 64,
+    "d_ff": 128,
+    "headline_t": 2,
+    "headline_mode": "fixed_t"
+  },
+  "model_spec": {
+    "task": "pointer_chasing",
+    "variant": "standard",
+    "vocab_size": 50,
+    "max_seq_len": 48,
+    "d_model": 64,
+    "n_heads": 4,
+    "d_ff": 128,
+    "n_layers": 2,
+    "dropout": 0.0,
+    "loop_enc_scale": 0.1
+  },
+  "params": 73472,
+  "train_device": "cpu",
+  "eval_device": "cpu",
+  "checkpoint_loaded": false,
+  "train": {
+    "epochs": 20,
+    "batch_size": 128,
+    "steps": 2720,
+    "steps_per_epoch": 136,
+    "n_samples": 17368,
+    "seed": 20261268,
+    "device": "cpu",
+    "lr": 0.002,
+    "weight_decay": 0.01,
+    "warmup_frac": 0.05,
+    "min_lr_frac": 0.05,
+    "grad_clip": 1.0,
+    "hrt": null,
+    "adaptive": false,
+    "aux": null,
+    "train_seconds": 32.756075400000555,
+    "final_loss": 0.057184849605512095,
+    "loss_history": [
+      {
+        "epoch": 1,
+        "mean_loss": 2.4721684438340805,
+        "lr": 0.002,
+        "epoch_seconds": 1.629883300000074
+      },
+      {
+        "epoch": 2,
+        "mean_loss": 1.4110361065934687,
+        "lr": 0.0019870432382325864,
+        "epoch_seconds": 1.6399206000023696
+      },
+      {
+        "epoch": 3,
+        "mean_loss": 1.0536479590570225,
+        "lr": 0.0019485263796156027,
+        "epoch_seconds": 1.6366202000026533
+      },
+      {
+        "epoch": 4,
+        "mean_loss": 0.5953986085951328,
+        "lr": 0.0018855000636461645,
+        "epoch_seconds": 1.6289498000005551
+      },
+      {
+        "epoch": 5,
+        "mean_loss": 0.24918259614530733,
+        "lr": 0.001799683483926574,
+        "epoch_seconds": 1.62616799999887
+      },
+      {
+        "epoch": 6,
+        "mean_loss": 0.1716713294496431,
+        "lr": 0.0016934174930444542,
+        "epoch_seconds": 1.623513799997454
+      },
+      {
+        "epoch": 7,
+        "mean_loss": 0.12401668508263196,
+        "lr": 0.0015696007502163057,
+        "epoch_seconds": 1.6721847000007983
+      },
+      {
+        "epoch": 8,
+        "mean_loss": 0.10276793937801439,
+        "lr": 0.0014316106534203214,
+        "epoch_seconds": 1.6286954000024707
+      },
+      {
+        "epoch": 9,
+        "mean_loss": 0.09607976513421711,
+        "lr": 0.0012832112127837594,
+        "epoch_seconds": 1.7257008000015048
+      },
+      {
+        "epoch": 10,
+        "mean_loss": 0.08955832118825878,
+        "lr": 0.0011284503781987159,
+        "epoch_seconds": 1.6290794999986247
+      },
+      {
+        "epoch": 11,
+        "mean_loss": 0.08298693441183251,
+        "lr": 0.0009715496218012843,
+        "epoch_seconds": 1.6264956000013626
+      },
+      {
+        "epoch": 12,
+        "mean_loss": 0.07886677388759221,
+        "lr": 0.0008167887872162408,
+        "epoch_seconds": 1.6440808000006655
+      },
+      {
+        "epoch": 13,
+        "mean_loss": 0.07359353587140932,
+        "lr": 0.0006683893465796792,
+        "epoch_seconds": 1.6363684999996622
+      },
+      {
+        "epoch": 14,
+        "mean_loss": 0.07030475901111084,
+        "lr": 0.0005303992497836946,
+        "epoch_seconds": 1.6240117999986978
+      },
+      {
+        "epoch": 15,
+        "mean_loss": 0.06646311967907582,
+        "lr": 0.00040658250695554623,
+        "epoch_seconds": 1.646835799998371
+      },
+      {
+        "epoch": 16,
+        "mean_loss": 0.06377573377069305,
+        "lr": 0.00030031651607342625,
+        "epoch_seconds": 1.6257216000012704
+      },
+      {
+        "epoch": 17,
+        "mean_loss": 0.061672940946129316,
+        "lr": 0.0002144999363538355,
+        "epoch_seconds": 1.629404400002386
+      },
+      {
+        "epoch": 18,
+        "mean_loss": 0.060119600610478836,
+        "lr": 0.0001514736203843971,
+        "epoch_seconds": 1.6241375999998127
+      },
+      {
+        "epoch": 19,
+        "mean_loss": 0.05858012927038705,
+        "lr": 0.0001129567617674138,
+        "epoch_seconds": 1.6254961999984516
+      },
+      {
+        "epoch": 20,
+        "mean_loss": 0.057184849605512095,
+        "lr": 0.0001,
+        "epoch_seconds": 1.620633300000918
+      }
+    ]
+  },
+  "sample_stats": {
+    "n_examples": 12000,
+    "n_samples": 17368,
+    "n_full": 12000,
+    "n_truncated": 5368,
+    "truncation_fraction": 0.5,
+    "cutoff_budgets": [
+      0,
+      1,
+      2,
+      4,
+      8,
+      12,
+      16
+    ],
+    "cutoff_histogram": {
+      "0": 2219,
+      "1": 1503,
+      "2": 1099,
+      "4": 547
+    }
+  },
+  "train_seconds": 32.756075400000555,
+  "eval_seconds": 6.255753900000855,
+  "total_seconds": 39.01182930000141,
+  "checkpoint": "D:\\repos\\NovelAI\\looped-latent-poc\\results\\phase2\\official\\checkpoints\\cot_l2__s0.pt",
+  "data_seed": 20261226,
+  "evaluation": {
+    "cot": {
+      "budgets": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        12,
+        16
+      ],
+      "splits": {
+        "iid": {
+          "n": 2000,
+          "by_budget": {
+            "0": {
+              "budget": 0,
+              "n": 2000,
+              "overall": {
+                "n": 2000,
+                "final_accuracy": 0.6405,
+                "mean_trace_len": 0.0,
+                "marker_emitted_rate": 0.0,
+                "forced_marker_rate": 1.0,
+                "trace_prefix_exact_rate": 1.0,
+                "trace_prefix_exact_nonempty_rate": null,
+                "trace_full_exact_rate": 0.125,
+                "trace_step_accuracy_micro": null,
+                "trace_step_fraction_mean_nonempty": null,
+                "mean_steps_correct": 0.0,
+                "mean_steps_emitted": 0.0
+              },
+              "by_k": {
+                "1": {
+                  "n": 250,
+                  "final_accuracy": 1.0,
+                  "mean_trace_len": 0.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": null,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": null,
+                  "trace_step_fraction_mean_nonempty": null,
+                  "mean_steps_correct": 0.0,
+                  "mean_steps_emitted": 0.0
+                },
+                "2": {
+                  "n": 250,
+                  "final_accuracy": 0.536,
+                  "mean_trace_len": 0.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": null,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": null,
+                  "trace_step_fraction_mean_nonempty": null,
+                  "mean_steps_correct": 0.0,
+                  "mean_steps_emitted": 0.0
+                },
+                "3": {
+                  "n": 250,
+                  "final_accuracy": 0.608,
+                  "mean_trace_len": 0.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": null,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": null,
+                  "trace_step_fraction_mean_nonempty": null,
+                  "mean_steps_correct": 0.0,
+                  "mean_steps_emitted": 0.0
+                },
+                "4": {
+                  "n": 250,
+                  "final_accuracy": 0.584,
+                  "mean_trace_len": 0.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": null,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": null,
+                  "trace_step_fraction_mean_nonempty": null,
+                  "mean_steps_correct": 0.0,
+                  "mean_steps_emitted": 0.0
+                },
+                "5": {
+                  "n": 250,
+                  "final_accuracy": 0.624,
+                  "mean_trace_len": 0.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": null,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": null,
+                  "trace_step_fraction_mean_nonempty": null,
+                  "mean_steps_correct": 0.0,
+                  "mean_steps_emitted": 0.0
+                },
+                "6": {
+                  "n": 250,
+                  "final_accuracy": 0.584,
+                  "mean_trace_len": 0.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": null,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": null,
+                  "trace_step_fraction_mean_nonempty": null,
+                  "mean_steps_correct": 0.0,
+                  "mean_steps_emitted": 0.0
+                },
+                "7": {
+                  "n": 250,
+                  "final_accuracy": 0.652,
+                  "mean_trace_len": 0.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": null,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": null,
+                  "trace_step_fraction_mean_nonempty": null,
+                  "mean_steps_correct": 0.0,
+                  "mean_steps_emitted": 0.0
+                },
+                "8": {
+                  "n": 250,
+                  "final_accuracy": 0.536,
+                  "mean_trace_len": 0.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": null,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": null,
+                  "trace_step_fraction_mean_nonempty": null,
+                  "mean_steps_correct": 0.0,
+                  "mean_steps_emitted": 0.0
+                }
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 2565248.0,
+                "mean_kv_cache_flops": 2451200.0,
+                "total_no_cache_flops": 5130496000.0,
+                "total_kv_cache_flops": 4902400000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "1": {
+              "budget": 1,
+              "n": 2000,
+              "overall": {
+                "n": 2000,
+                "final_accuracy": 0.7245,
+                "mean_trace_len": 0.875,
+                "marker_emitted_rate": 0.125,
+                "forced_marker_rate": 0.875,
+                "trace_prefix_exact_rate": 1.0,
+                "trace_prefix_exact_nonempty_rate": 1.0,
+                "trace_full_exact_rate": 0.25,
+                "trace_step_accuracy_micro": 1.0,
+                "trace_step_fraction_mean_nonempty": 1.0,
+                "mean_steps_correct": 0.875,
+                "mean_steps_emitted": 0.875
+              },
+              "by_k": {
+                "1": {
+                  "n": 250,
+                  "final_accuracy": 1.0,
+                  "mean_trace_len": 0.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": null,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": null,
+                  "trace_step_fraction_mean_nonempty": null,
+                  "mean_steps_correct": 0.0,
+                  "mean_steps_emitted": 0.0
+                },
+                "2": {
+                  "n": 250,
+                  "final_accuracy": 1.0,
+                  "mean_trace_len": 1.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 1.0,
+                  "mean_steps_emitted": 1.0
+                },
+                "3": {
+                  "n": 250,
+                  "final_accuracy": 0.588,
+                  "mean_trace_len": 1.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 1.0,
+                  "mean_steps_emitted": 1.0
+                },
+                "4": {
+                  "n": 250,
+                  "final_accuracy": 0.636,
+                  "mean_trace_len": 1.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 1.0,
+                  "mean_steps_emitted": 1.0
+                },
+                "5": {
+                  "n": 250,
+                  "final_accuracy": 0.616,
+                  "mean_trace_len": 1.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 1.0,
+                  "mean_steps_emitted": 1.0
+                },
+                "6": {
+                  "n": 250,
+                  "final_accuracy": 0.624,
+                  "mean_trace_len": 1.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 1.0,
+                  "mean_steps_emitted": 1.0
+                },
+                "7": {
+                  "n": 250,
+                  "final_accuracy": 0.588,
+                  "mean_trace_len": 1.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 1.0,
+                  "mean_steps_emitted": 1.0
+                },
+                "8": {
+                  "n": 250,
+                  "final_accuracy": 0.744,
+                  "mean_trace_len": 1.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 1.0,
+                  "mean_steps_emitted": 1.0
+                }
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 5112480.0,
+                "mean_kv_cache_flops": 2580800.0,
+                "total_no_cache_flops": 10224960000.0,
+                "total_kv_cache_flops": 5161600000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "2": {
+              "budget": 2,
+              "n": 2000,
+              "overall": {
+                "n": 2000,
+                "final_accuracy": 0.7865,
+                "mean_trace_len": 1.625,
+                "marker_emitted_rate": 0.25,
+                "forced_marker_rate": 0.75,
+                "trace_prefix_exact_rate": 1.0,
+                "trace_prefix_exact_nonempty_rate": 1.0,
+                "trace_full_exact_rate": 0.375,
+                "trace_step_accuracy_micro": 1.0,
+                "trace_step_fraction_mean_nonempty": 1.0,
+                "mean_steps_correct": 1.625,
+                "mean_steps_emitted": 1.625
+              },
+              "by_k": {
+                "1": {
+                  "n": 250,
+                  "final_accuracy": 1.0,
+                  "mean_trace_len": 0.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": null,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": null,
+                  "trace_step_fraction_mean_nonempty": null,
+                  "mean_steps_correct": 0.0,
+                  "mean_steps_emitted": 0.0
+                },
+                "2": {
+                  "n": 250,
+                  "final_accuracy": 1.0,
+                  "mean_trace_len": 1.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 1.0,
+                  "mean_steps_emitted": 1.0
+                },
+                "3": {
+                  "n": 250,
+                  "final_accuracy": 0.996,
+                  "mean_trace_len": 2.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 2.0,
+                  "mean_steps_emitted": 2.0
+                },
+                "4": {
+                  "n": 250,
+                  "final_accuracy": 0.612,
+                  "mean_trace_len": 2.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 2.0,
+                  "mean_steps_emitted": 2.0
+                },
+                "5": {
+                  "n": 250,
+                  "final_accuracy": 0.684,
+                  "mean_trace_len": 2.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 2.0,
+                  "mean_steps_emitted": 2.0
+                },
+                "6": {
+                  "n": 250,
+                  "final_accuracy": 0.636,
+                  "mean_trace_len": 2.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 2.0,
+                  "mean_steps_emitted": 2.0
+                },
+                "7": {
+                  "n": 250,
+                  "final_accuracy": 0.7,
+                  "mean_trace_len": 2.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 2.0,
+                  "mean_steps_emitted": 2.0
+                },
+                "8": {
+                  "n": 250,
+                  "final_accuracy": 0.664,
+                  "mean_trace_len": 2.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 2.0,
+                  "mean_steps_emitted": 2.0
+                }
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 7543072.0,
+                "mean_kv_cache_flops": 2692576.0,
+                "total_no_cache_flops": 15086144000.0,
+                "total_kv_cache_flops": 5385152000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "4": {
+              "budget": 4,
+              "n": 2000,
+              "overall": {
+                "n": 2000,
+                "final_accuracy": 0.887,
+                "mean_trace_len": 2.75,
+                "marker_emitted_rate": 0.5,
+                "forced_marker_rate": 0.5,
+                "trace_prefix_exact_rate": 1.0,
+                "trace_prefix_exact_nonempty_rate": 1.0,
+                "trace_full_exact_rate": 0.625,
+                "trace_step_accuracy_micro": 1.0,
+                "trace_step_fraction_mean_nonempty": 1.0,
+                "mean_steps_correct": 2.75,
+                "mean_steps_emitted": 2.75
+              },
+              "by_k": {
+                "1": {
+                  "n": 250,
+                  "final_accuracy": 1.0,
+                  "mean_trace_len": 0.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": null,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": null,
+                  "trace_step_fraction_mean_nonempty": null,
+                  "mean_steps_correct": 0.0,
+                  "mean_steps_emitted": 0.0
+                },
+                "2": {
+                  "n": 250,
+                  "final_accuracy": 1.0,
+                  "mean_trace_len": 1.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 1.0,
+                  "mean_steps_emitted": 1.0
+                },
+                "3": {
+                  "n": 250,
+                  "final_accuracy": 0.996,
+                  "mean_trace_len": 2.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 2.0,
+                  "mean_steps_emitted": 2.0
+                },
+                "4": {
+                  "n": 250,
+                  "final_accuracy": 0.992,
+                  "mean_trace_len": 3.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 3.0,
+                  "mean_steps_emitted": 3.0
+                },
+                "5": {
+                  "n": 250,
+                  "final_accuracy": 1.0,
+                  "mean_trace_len": 4.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 4.0,
+                  "mean_steps_emitted": 4.0
+                },
+                "6": {
+                  "n": 250,
+                  "final_accuracy": 0.668,
+                  "mean_trace_len": 4.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 4.0,
+                  "mean_steps_emitted": 4.0
+                },
+                "7": {
+                  "n": 250,
+                  "final_accuracy": 0.7,
+                  "mean_trace_len": 4.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 4.0,
+                  "mean_steps_emitted": 4.0
+                },
+                "8": {
+                  "n": 250,
+                  "final_accuracy": 0.74,
+                  "mean_trace_len": 4.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 4.0,
+                  "mean_steps_emitted": 4.0
+                }
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 11827008.0,
+                "mean_kv_cache_flops": 2861888.0,
+                "total_no_cache_flops": 23654016000.0,
+                "total_kv_cache_flops": 5723776000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "8": {
+              "budget": 8,
+              "n": 2000,
+              "overall": {
+                "n": 2000,
+                "final_accuracy": 0.9965,
+                "mean_trace_len": 3.5,
+                "marker_emitted_rate": 1.0,
+                "forced_marker_rate": 0.0,
+                "trace_prefix_exact_rate": 1.0,
+                "trace_prefix_exact_nonempty_rate": 1.0,
+                "trace_full_exact_rate": 1.0,
+                "trace_step_accuracy_micro": 1.0,
+                "trace_step_fraction_mean_nonempty": 1.0,
+                "mean_steps_correct": 3.5,
+                "mean_steps_emitted": 3.5
+              },
+              "by_k": {
+                "1": {
+                  "n": 250,
+                  "final_accuracy": 1.0,
+                  "mean_trace_len": 0.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": null,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": null,
+                  "trace_step_fraction_mean_nonempty": null,
+                  "mean_steps_correct": 0.0,
+                  "mean_steps_emitted": 0.0
+                },
+                "2": {
+                  "n": 250,
+                  "final_accuracy": 1.0,
+                  "mean_trace_len": 1.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 1.0,
+                  "mean_steps_emitted": 1.0
+                },
+                "3": {
+                  "n": 250,
+                  "final_accuracy": 0.996,
+                  "mean_trace_len": 2.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 2.0,
+                  "mean_steps_emitted": 2.0
+                },
+                "4": {
+                  "n": 250,
+                  "final_accuracy": 0.992,
+                  "mean_trace_len": 3.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 3.0,
+                  "mean_steps_emitted": 3.0
+                },
+                "5": {
+                  "n": 250,
+                  "final_accuracy": 1.0,
+                  "mean_trace_len": 4.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 4.0,
+                  "mean_steps_emitted": 4.0
+                },
+                "6": {
+                  "n": 250,
+                  "final_accuracy": 1.0,
+                  "mean_trace_len": 5.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 5.0,
+                  "mean_steps_emitted": 5.0
+                },
+                "7": {
+                  "n": 250,
+                  "final_accuracy": 0.996,
+                  "mean_trace_len": 6.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 6.0,
+                  "mean_steps_emitted": 6.0
+                },
+                "8": {
+                  "n": 250,
+                  "final_accuracy": 0.988,
+                  "mean_trace_len": 7.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 7.0,
+                  "mean_steps_emitted": 7.0
+                }
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 16444416.0,
+                "mean_kv_cache_flops": 2978176.0,
+                "total_no_cache_flops": 32888832000.0,
+                "total_kv_cache_flops": 5956352000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "12": {
+              "budget": 12,
+              "n": 2000,
+              "overall": {
+                "n": 2000,
+                "final_accuracy": 0.9965,
+                "mean_trace_len": 3.5,
+                "marker_emitted_rate": 1.0,
+                "forced_marker_rate": 0.0,
+                "trace_prefix_exact_rate": 1.0,
+                "trace_prefix_exact_nonempty_rate": 1.0,
+                "trace_full_exact_rate": 1.0,
+                "trace_step_accuracy_micro": 1.0,
+                "trace_step_fraction_mean_nonempty": 1.0,
+                "mean_steps_correct": 3.5,
+                "mean_steps_emitted": 3.5
+              },
+              "by_k": {
+                "1": {
+                  "n": 250,
+                  "final_accuracy": 1.0,
+                  "mean_trace_len": 0.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": null,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": null,
+                  "trace_step_fraction_mean_nonempty": null,
+                  "mean_steps_correct": 0.0,
+                  "mean_steps_emitted": 0.0
+                },
+                "2": {
+                  "n": 250,
+                  "final_accuracy": 1.0,
+                  "mean_trace_len": 1.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 1.0,
+                  "mean_steps_emitted": 1.0
+                },
+                "3": {
+                  "n": 250,
+                  "final_accuracy": 0.996,
+                  "mean_trace_len": 2.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 2.0,
+                  "mean_steps_emitted": 2.0
+                },
+                "4": {
+                  "n": 250,
+                  "final_accuracy": 0.992,
+                  "mean_trace_len": 3.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 3.0,
+                  "mean_steps_emitted": 3.0
+                },
+                "5": {
+                  "n": 250,
+                  "final_accuracy": 1.0,
+                  "mean_trace_len": 4.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 4.0,
+                  "mean_steps_emitted": 4.0
+                },
+                "6": {
+                  "n": 250,
+                  "final_accuracy": 1.0,
+                  "mean_trace_len": 5.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 5.0,
+                  "mean_steps_emitted": 5.0
+                },
+                "7": {
+                  "n": 250,
+                  "final_accuracy": 0.996,
+                  "mean_trace_len": 6.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 6.0,
+                  "mean_steps_emitted": 6.0
+                },
+                "8": {
+                  "n": 250,
+                  "final_accuracy": 0.988,
+                  "mean_trace_len": 7.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 7.0,
+                  "mean_steps_emitted": 7.0
+                }
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 16444416.0,
+                "mean_kv_cache_flops": 2978176.0,
+                "total_no_cache_flops": 32888832000.0,
+                "total_kv_cache_flops": 5956352000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "16": {
+              "budget": 16,
+              "n": 2000,
+              "overall": {
+                "n": 2000,
+                "final_accuracy": 0.9965,
+                "mean_trace_len": 3.5,
+                "marker_emitted_rate": 1.0,
+                "forced_marker_rate": 0.0,
+                "trace_prefix_exact_rate": 1.0,
+                "trace_prefix_exact_nonempty_rate": 1.0,
+                "trace_full_exact_rate": 1.0,
+                "trace_step_accuracy_micro": 1.0,
+                "trace_step_fraction_mean_nonempty": 1.0,
+                "mean_steps_correct": 3.5,
+                "mean_steps_emitted": 3.5
+              },
+              "by_k": {
+                "1": {
+                  "n": 250,
+                  "final_accuracy": 1.0,
+                  "mean_trace_len": 0.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": null,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": null,
+                  "trace_step_fraction_mean_nonempty": null,
+                  "mean_steps_correct": 0.0,
+                  "mean_steps_emitted": 0.0
+                },
+                "2": {
+                  "n": 250,
+                  "final_accuracy": 1.0,
+                  "mean_trace_len": 1.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 1.0,
+                  "mean_steps_emitted": 1.0
+                },
+                "3": {
+                  "n": 250,
+                  "final_accuracy": 0.996,
+                  "mean_trace_len": 2.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 2.0,
+                  "mean_steps_emitted": 2.0
+                },
+                "4": {
+                  "n": 250,
+                  "final_accuracy": 0.992,
+                  "mean_trace_len": 3.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 3.0,
+                  "mean_steps_emitted": 3.0
+                },
+                "5": {
+                  "n": 250,
+                  "final_accuracy": 1.0,
+                  "mean_trace_len": 4.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 4.0,
+                  "mean_steps_emitted": 4.0
+                },
+                "6": {
+                  "n": 250,
+                  "final_accuracy": 1.0,
+                  "mean_trace_len": 5.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 5.0,
+                  "mean_steps_emitted": 5.0
+                },
+                "7": {
+                  "n": 250,
+                  "final_accuracy": 0.996,
+                  "mean_trace_len": 6.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 6.0,
+                  "mean_steps_emitted": 6.0
+                },
+                "8": {
+                  "n": 250,
+                  "final_accuracy": 0.988,
+                  "mean_trace_len": 7.0,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 1.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 7.0,
+                  "mean_steps_emitted": 7.0
+                }
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 16444416.0,
+                "mean_kv_cache_flops": 2978176.0,
+                "total_no_cache_flops": 32888832000.0,
+                "total_kv_cache_flops": 5956352000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            }
+          }
+        },
+        "ood_mid": {
+          "n": 2000,
+          "by_budget": {
+            "0": {
+              "budget": 0,
+              "n": 2000,
+              "overall": {
+                "n": 2000,
+                "final_accuracy": 0.535,
+                "mean_trace_len": 0.0,
+                "marker_emitted_rate": 0.0,
+                "forced_marker_rate": 1.0,
+                "trace_prefix_exact_rate": 1.0,
+                "trace_prefix_exact_nonempty_rate": null,
+                "trace_full_exact_rate": 0.0,
+                "trace_step_accuracy_micro": null,
+                "trace_step_fraction_mean_nonempty": null,
+                "mean_steps_correct": 0.0,
+                "mean_steps_emitted": 0.0
+              },
+              "by_k": {
+                "9": {
+                  "n": 500,
+                  "final_accuracy": 0.564,
+                  "mean_trace_len": 0.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": null,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": null,
+                  "trace_step_fraction_mean_nonempty": null,
+                  "mean_steps_correct": 0.0,
+                  "mean_steps_emitted": 0.0
+                },
+                "10": {
+                  "n": 500,
+                  "final_accuracy": 0.556,
+                  "mean_trace_len": 0.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": null,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": null,
+                  "trace_step_fraction_mean_nonempty": null,
+                  "mean_steps_correct": 0.0,
+                  "mean_steps_emitted": 0.0
+                },
+                "11": {
+                  "n": 500,
+                  "final_accuracy": 0.47,
+                  "mean_trace_len": 0.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": null,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": null,
+                  "trace_step_fraction_mean_nonempty": null,
+                  "mean_steps_correct": 0.0,
+                  "mean_steps_emitted": 0.0
+                },
+                "12": {
+                  "n": 500,
+                  "final_accuracy": 0.55,
+                  "mean_trace_len": 0.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": null,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": null,
+                  "trace_step_fraction_mean_nonempty": null,
+                  "mean_steps_correct": 0.0,
+                  "mean_steps_emitted": 0.0
+                }
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 3513984.0,
+                "mean_kv_cache_flops": 3358464.0,
+                "total_no_cache_flops": 7027968000.0,
+                "total_kv_cache_flops": 6716928000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "1": {
+              "budget": 1,
+              "n": 2000,
+              "overall": {
+                "n": 2000,
+                "final_accuracy": 0.554,
+                "mean_trace_len": 1.0,
+                "marker_emitted_rate": 0.0,
+                "forced_marker_rate": 1.0,
+                "trace_prefix_exact_rate": 0.8225,
+                "trace_prefix_exact_nonempty_rate": 0.8225,
+                "trace_full_exact_rate": 0.0,
+                "trace_step_accuracy_micro": 0.8225,
+                "trace_step_fraction_mean_nonempty": 0.8225,
+                "mean_steps_correct": 0.8225,
+                "mean_steps_emitted": 1.0
+              },
+              "by_k": {
+                "9": {
+                  "n": 500,
+                  "final_accuracy": 0.558,
+                  "mean_trace_len": 1.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 1.0,
+                  "mean_steps_emitted": 1.0
+                },
+                "10": {
+                  "n": 500,
+                  "final_accuracy": 0.538,
+                  "mean_trace_len": 1.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 0.888,
+                  "trace_prefix_exact_nonempty_rate": 0.888,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.888,
+                  "trace_step_fraction_mean_nonempty": 0.888,
+                  "mean_steps_correct": 0.888,
+                  "mean_steps_emitted": 1.0
+                },
+                "11": {
+                  "n": 500,
+                  "final_accuracy": 0.554,
+                  "mean_trace_len": 1.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 0.694,
+                  "trace_prefix_exact_nonempty_rate": 0.694,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.694,
+                  "trace_step_fraction_mean_nonempty": 0.694,
+                  "mean_steps_correct": 0.694,
+                  "mean_steps_emitted": 1.0
+                },
+                "12": {
+                  "n": 500,
+                  "final_accuracy": 0.566,
+                  "mean_trace_len": 1.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 0.708,
+                  "trace_prefix_exact_nonempty_rate": 0.708,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.708,
+                  "trace_step_fraction_mean_nonempty": 0.708,
+                  "mean_steps_correct": 0.708,
+                  "mean_steps_emitted": 1.0
+                }
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 7028992.0,
+                "mean_kv_cache_flops": 3508480.0,
+                "total_no_cache_flops": 14057984000.0,
+                "total_kv_cache_flops": 7016960000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "2": {
+              "budget": 2,
+              "n": 2000,
+              "overall": {
+                "n": 2000,
+                "final_accuracy": 0.5925,
+                "mean_trace_len": 2.0,
+                "marker_emitted_rate": 0.0,
+                "forced_marker_rate": 1.0,
+                "trace_prefix_exact_rate": 0.8225,
+                "trace_prefix_exact_nonempty_rate": 0.8225,
+                "trace_full_exact_rate": 0.0,
+                "trace_step_accuracy_micro": 0.83675,
+                "trace_step_fraction_mean_nonempty": 0.83675,
+                "mean_steps_correct": 1.6735,
+                "mean_steps_emitted": 2.0
+              },
+              "by_k": {
+                "9": {
+                  "n": 500,
+                  "final_accuracy": 0.552,
+                  "mean_trace_len": 2.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 2.0,
+                  "mean_steps_emitted": 2.0
+                },
+                "10": {
+                  "n": 500,
+                  "final_accuracy": 0.624,
+                  "mean_trace_len": 2.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 0.888,
+                  "trace_prefix_exact_nonempty_rate": 0.888,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.903,
+                  "trace_step_fraction_mean_nonempty": 0.903,
+                  "mean_steps_correct": 1.806,
+                  "mean_steps_emitted": 2.0
+                },
+                "11": {
+                  "n": 500,
+                  "final_accuracy": 0.622,
+                  "mean_trace_len": 2.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 0.694,
+                  "trace_prefix_exact_nonempty_rate": 0.694,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.716,
+                  "trace_step_fraction_mean_nonempty": 0.716,
+                  "mean_steps_correct": 1.432,
+                  "mean_steps_emitted": 2.0
+                },
+                "12": {
+                  "n": 500,
+                  "final_accuracy": 0.572,
+                  "mean_trace_len": 2.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 0.708,
+                  "trace_prefix_exact_nonempty_rate": 0.708,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.728,
+                  "trace_step_fraction_mean_nonempty": 0.728,
+                  "mean_steps_correct": 1.456,
+                  "mean_steps_emitted": 2.0
+                }
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 10706048.0,
+                "mean_kv_cache_flops": 3659008.0,
+                "total_no_cache_flops": 21412096000.0,
+                "total_kv_cache_flops": 7318016000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "4": {
+              "budget": 4,
+              "n": 2000,
+              "overall": {
+                "n": 2000,
+                "final_accuracy": 0.6375,
+                "mean_trace_len": 3.993,
+                "marker_emitted_rate": 0.007,
+                "forced_marker_rate": 0.993,
+                "trace_prefix_exact_rate": 0.8225,
+                "trace_prefix_exact_nonempty_rate": 0.8225,
+                "trace_full_exact_rate": 0.0,
+                "trace_step_accuracy_micro": 0.8561232156273478,
+                "trace_step_fraction_mean_nonempty": 0.85575,
+                "mean_steps_correct": 3.4185,
+                "mean_steps_emitted": 3.993
+              },
+              "by_k": {
+                "9": {
+                  "n": 500,
+                  "final_accuracy": 0.692,
+                  "mean_trace_len": 4.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": 1.0,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 1.0,
+                  "trace_step_fraction_mean_nonempty": 1.0,
+                  "mean_steps_correct": 4.0,
+                  "mean_steps_emitted": 4.0
+                },
+                "10": {
+                  "n": 500,
+                  "final_accuracy": 0.626,
+                  "mean_trace_len": 4.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 0.888,
+                  "trace_prefix_exact_nonempty_rate": 0.888,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.917,
+                  "trace_step_fraction_mean_nonempty": 0.917,
+                  "mean_steps_correct": 3.668,
+                  "mean_steps_emitted": 4.0
+                },
+                "11": {
+                  "n": 500,
+                  "final_accuracy": 0.656,
+                  "mean_trace_len": 4.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 0.694,
+                  "trace_prefix_exact_nonempty_rate": 0.694,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.749,
+                  "trace_step_fraction_mean_nonempty": 0.749,
+                  "mean_steps_correct": 2.996,
+                  "mean_steps_emitted": 4.0
+                },
+                "12": {
+                  "n": 500,
+                  "final_accuracy": 0.576,
+                  "mean_trace_len": 3.972,
+                  "marker_emitted_rate": 0.028,
+                  "forced_marker_rate": 0.972,
+                  "trace_prefix_exact_rate": 0.708,
+                  "trace_prefix_exact_nonempty_rate": 0.708,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.7578046324269889,
+                  "trace_step_fraction_mean_nonempty": 0.757,
+                  "mean_steps_correct": 3.01,
+                  "mean_steps_emitted": 3.972
+                }
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 18549233.408,
+                "mean_kv_cache_flops": 3960578.56,
+                "total_no_cache_flops": 37098466816.0,
+                "total_kv_cache_flops": 7921157120.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "8": {
+              "budget": 8,
+              "n": 2000,
+              "overall": {
+                "n": 2000,
+                "final_accuracy": 0.587,
+                "mean_trace_len": 5.8685,
+                "marker_emitted_rate": 0.9075,
+                "forced_marker_rate": 0.0925,
+                "trace_prefix_exact_rate": 0.819,
+                "trace_prefix_exact_nonempty_rate": 0.819,
+                "trace_full_exact_rate": 0.0275,
+                "trace_step_accuracy_micro": 0.8825935077106586,
+                "trace_step_fraction_mean_nonempty": 0.8601773809523809,
+                "mean_steps_correct": 5.1795,
+                "mean_steps_emitted": 5.8685
+              },
+              "by_k": {
+                "9": {
+                  "n": 500,
+                  "final_accuracy": 0.532,
+                  "mean_trace_len": 7.116,
+                  "marker_emitted_rate": 0.884,
+                  "forced_marker_rate": 0.116,
+                  "trace_prefix_exact_rate": 0.994,
+                  "trace_prefix_exact_nonempty_rate": 0.994,
+                  "trace_full_exact_rate": 0.11,
+                  "trace_step_accuracy_micro": 0.9991568296795953,
+                  "trace_step_fraction_mean_nonempty": 0.99925,
+                  "mean_steps_correct": 7.11,
+                  "mean_steps_emitted": 7.116
+                },
+                "10": {
+                  "n": 500,
+                  "final_accuracy": 0.642,
+                  "mean_trace_len": 6.702,
+                  "marker_emitted_rate": 0.848,
+                  "forced_marker_rate": 0.152,
+                  "trace_prefix_exact_rate": 0.884,
+                  "trace_prefix_exact_nonempty_rate": 0.884,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.9268874962697702,
+                  "trace_step_fraction_mean_nonempty": 0.9232142857142857,
+                  "mean_steps_correct": 6.212,
+                  "mean_steps_emitted": 6.702
+                },
+                "11": {
+                  "n": 500,
+                  "final_accuracy": 0.594,
+                  "mean_trace_len": 5.436,
+                  "marker_emitted_rate": 0.94,
+                  "forced_marker_rate": 0.06,
+                  "trace_prefix_exact_rate": 0.69,
+                  "trace_prefix_exact_nonempty_rate": 0.69,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.7637969094922737,
+                  "trace_step_fraction_mean_nonempty": 0.7594452380952381,
+                  "mean_steps_correct": 4.152,
+                  "mean_steps_emitted": 5.436
+                },
+                "12": {
+                  "n": 500,
+                  "final_accuracy": 0.58,
+                  "mean_trace_len": 4.22,
+                  "marker_emitted_rate": 0.958,
+                  "forced_marker_rate": 0.042,
+                  "trace_prefix_exact_rate": 0.708,
+                  "trace_prefix_exact_nonempty_rate": 0.708,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.7687203791469195,
+                  "trace_step_fraction_mean_nonempty": 0.7587999999999999,
+                  "mean_steps_correct": 3.244,
+                  "mean_steps_emitted": 4.22
+                }
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 30303463.552,
+                "mean_kv_cache_flops": 4251773.696,
+                "total_no_cache_flops": 60606927104.0,
+                "total_kv_cache_flops": 8503547392.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "12": {
+              "budget": 12,
+              "n": 2000,
+              "overall": {
+                "n": 2000,
+                "final_accuracy": 0.582,
+                "mean_trace_len": 6.1125,
+                "marker_emitted_rate": 0.939,
+                "forced_marker_rate": 0.061,
+                "trace_prefix_exact_rate": 0.762,
+                "trace_prefix_exact_nonempty_rate": 0.762,
+                "trace_full_exact_rate": 0.0275,
+                "trace_step_accuracy_micro": 0.8631492842535787,
+                "trace_step_fraction_mean_nonempty": 0.848302380952381,
+                "mean_steps_correct": 5.276,
+                "mean_steps_emitted": 6.1125
+              },
+              "by_k": {
+                "9": {
+                  "n": 500,
+                  "final_accuracy": 0.532,
+                  "mean_trace_len": 7.116,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 0.994,
+                  "trace_prefix_exact_nonempty_rate": 0.994,
+                  "trace_full_exact_rate": 0.11,
+                  "trace_step_accuracy_micro": 0.9991568296795953,
+                  "trace_step_fraction_mean_nonempty": 0.99925,
+                  "mean_steps_correct": 7.11,
+                  "mean_steps_emitted": 7.116
+                },
+                "10": {
+                  "n": 500,
+                  "final_accuracy": 0.63,
+                  "mean_trace_len": 7.27,
+                  "marker_emitted_rate": 0.858,
+                  "forced_marker_rate": 0.142,
+                  "trace_prefix_exact_rate": 0.746,
+                  "trace_prefix_exact_nonempty_rate": 0.746,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.8737276478679504,
+                  "trace_step_fraction_mean_nonempty": 0.8879642857142857,
+                  "mean_steps_correct": 6.352,
+                  "mean_steps_emitted": 7.27
+                },
+                "11": {
+                  "n": 500,
+                  "final_accuracy": 0.586,
+                  "mean_trace_len": 5.676,
+                  "marker_emitted_rate": 0.94,
+                  "forced_marker_rate": 0.06,
+                  "trace_prefix_exact_rate": 0.638,
+                  "trace_prefix_exact_nonempty_rate": 0.638,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.7526427061310782,
+                  "trace_step_fraction_mean_nonempty": 0.7501952380952382,
+                  "mean_steps_correct": 4.272,
+                  "mean_steps_emitted": 5.676
+                },
+                "12": {
+                  "n": 500,
+                  "final_accuracy": 0.58,
+                  "mean_trace_len": 4.388,
+                  "marker_emitted_rate": 0.958,
+                  "forced_marker_rate": 0.042,
+                  "trace_prefix_exact_rate": 0.67,
+                  "trace_prefix_exact_nonempty_rate": 0.67,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.768003646308113,
+                  "trace_step_fraction_mean_nonempty": 0.7557999999999999,
+                  "mean_steps_correct": 3.37,
+                  "mean_steps_emitted": 4.388
+                }
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 31690246.272,
+                "mean_kv_cache_flops": 4289777.28,
+                "total_no_cache_flops": 63380492544.0,
+                "total_kv_cache_flops": 8579554560.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "16": {
+              "budget": 16,
+              "n": 2000,
+              "overall": {
+                "n": 2000,
+                "final_accuracy": 0.584,
+                "mean_trace_len": 6.351,
+                "marker_emitted_rate": 0.9415,
+                "forced_marker_rate": 0.0585,
+                "trace_prefix_exact_rate": 0.762,
+                "trace_prefix_exact_nonempty_rate": 0.762,
+                "trace_full_exact_rate": 0.0275,
+                "trace_step_accuracy_micro": 0.8307353172728704,
+                "trace_step_fraction_mean_nonempty": 0.8365592490842492,
+                "mean_steps_correct": 5.276,
+                "mean_steps_emitted": 6.351
+              },
+              "by_k": {
+                "9": {
+                  "n": 500,
+                  "final_accuracy": 0.532,
+                  "mean_trace_len": 7.116,
+                  "marker_emitted_rate": 1.0,
+                  "forced_marker_rate": 0.0,
+                  "trace_prefix_exact_rate": 0.994,
+                  "trace_prefix_exact_nonempty_rate": 0.994,
+                  "trace_full_exact_rate": 0.11,
+                  "trace_step_accuracy_micro": 0.9991568296795953,
+                  "trace_step_fraction_mean_nonempty": 0.99925,
+                  "mean_steps_correct": 7.11,
+                  "mean_steps_emitted": 7.116
+                },
+                "10": {
+                  "n": 500,
+                  "final_accuracy": 0.638,
+                  "mean_trace_len": 7.816,
+                  "marker_emitted_rate": 0.868,
+                  "forced_marker_rate": 0.132,
+                  "trace_prefix_exact_rate": 0.746,
+                  "trace_prefix_exact_nonempty_rate": 0.746,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.812691914022518,
+                  "trace_step_fraction_mean_nonempty": 0.8624917582417582,
+                  "mean_steps_correct": 6.352,
+                  "mean_steps_emitted": 7.816
+                },
+                "11": {
+                  "n": 500,
+                  "final_accuracy": 0.586,
+                  "mean_trace_len": 5.916,
+                  "marker_emitted_rate": 0.94,
+                  "forced_marker_rate": 0.06,
+                  "trace_prefix_exact_rate": 0.638,
+                  "trace_prefix_exact_nonempty_rate": 0.638,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.7221095334685599,
+                  "trace_step_fraction_mean_nonempty": 0.7380702380952381,
+                  "mean_steps_correct": 4.272,
+                  "mean_steps_emitted": 5.916
+                },
+                "12": {
+                  "n": 500,
+                  "final_accuracy": 0.58,
+                  "mean_trace_len": 4.556,
+                  "marker_emitted_rate": 0.958,
+                  "forced_marker_rate": 0.042,
+                  "trace_prefix_exact_rate": 0.67,
+                  "trace_prefix_exact_nonempty_rate": 0.67,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.7396839332748024,
+                  "trace_step_fraction_mean_nonempty": 0.746425,
+                  "mean_steps_correct": 3.37,
+                  "mean_steps_emitted": 4.556
+                }
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 33088464.0,
+                "mean_kv_cache_flops": 4327230.848,
+                "total_no_cache_flops": 66176928000.0,
+                "total_kv_cache_flops": 8654461696.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            }
+          }
+        },
+        "ood_long": {
+          "n": 2000,
+          "by_budget": {
+            "0": {
+              "budget": 0,
+              "n": 2000,
+              "overall": {
+                "n": 2000,
+                "final_accuracy": 0.4765,
+                "mean_trace_len": 0.0,
+                "marker_emitted_rate": 0.0,
+                "forced_marker_rate": 1.0,
+                "trace_prefix_exact_rate": 1.0,
+                "trace_prefix_exact_nonempty_rate": null,
+                "trace_full_exact_rate": 0.0,
+                "trace_step_accuracy_micro": null,
+                "trace_step_fraction_mean_nonempty": null,
+                "mean_steps_correct": 0.0,
+                "mean_steps_emitted": 0.0
+              },
+              "by_k": {
+                "13": {
+                  "n": 500,
+                  "final_accuracy": 0.518,
+                  "mean_trace_len": 0.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": null,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": null,
+                  "trace_step_fraction_mean_nonempty": null,
+                  "mean_steps_correct": 0.0,
+                  "mean_steps_emitted": 0.0
+                },
+                "14": {
+                  "n": 500,
+                  "final_accuracy": 0.476,
+                  "mean_trace_len": 0.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": null,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": null,
+                  "trace_step_fraction_mean_nonempty": null,
+                  "mean_steps_correct": 0.0,
+                  "mean_steps_emitted": 0.0
+                },
+                "15": {
+                  "n": 500,
+                  "final_accuracy": 0.46,
+                  "mean_trace_len": 0.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": null,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": null,
+                  "trace_step_fraction_mean_nonempty": null,
+                  "mean_steps_correct": 0.0,
+                  "mean_steps_emitted": 0.0
+                },
+                "16": {
+                  "n": 500,
+                  "final_accuracy": 0.452,
+                  "mean_trace_len": 0.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 1.0,
+                  "trace_prefix_exact_nonempty_rate": null,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": null,
+                  "trace_step_fraction_mean_nonempty": null,
+                  "mean_steps_correct": 0.0,
+                  "mean_steps_emitted": 0.0
+                }
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 4168320.0,
+                "mean_kv_cache_flops": 3985152.0,
+                "total_no_cache_flops": 8336640000.0,
+                "total_kv_cache_flops": 7970304000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "1": {
+              "budget": 1,
+              "n": 2000,
+              "overall": {
+                "n": 2000,
+                "final_accuracy": 0.5725,
+                "mean_trace_len": 1.0,
+                "marker_emitted_rate": 0.0,
+                "forced_marker_rate": 1.0,
+                "trace_prefix_exact_rate": 0.81,
+                "trace_prefix_exact_nonempty_rate": 0.81,
+                "trace_full_exact_rate": 0.0,
+                "trace_step_accuracy_micro": 0.81,
+                "trace_step_fraction_mean_nonempty": 0.81,
+                "mean_steps_correct": 0.81,
+                "mean_steps_emitted": 1.0
+              },
+              "by_k": {
+                "13": {
+                  "n": 500,
+                  "final_accuracy": 0.468,
+                  "mean_trace_len": 1.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 0.802,
+                  "trace_prefix_exact_nonempty_rate": 0.802,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.802,
+                  "trace_step_fraction_mean_nonempty": 0.802,
+                  "mean_steps_correct": 0.802,
+                  "mean_steps_emitted": 1.0
+                },
+                "14": {
+                  "n": 500,
+                  "final_accuracy": 0.784,
+                  "mean_trace_len": 1.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 0.834,
+                  "trace_prefix_exact_nonempty_rate": 0.834,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.834,
+                  "trace_step_fraction_mean_nonempty": 0.834,
+                  "mean_steps_correct": 0.834,
+                  "mean_steps_emitted": 1.0
+                },
+                "15": {
+                  "n": 500,
+                  "final_accuracy": 0.484,
+                  "mean_trace_len": 1.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 0.8,
+                  "trace_prefix_exact_nonempty_rate": 0.8,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.8,
+                  "trace_step_fraction_mean_nonempty": 0.8,
+                  "mean_steps_correct": 0.8,
+                  "mean_steps_emitted": 1.0
+                },
+                "16": {
+                  "n": 500,
+                  "final_accuracy": 0.554,
+                  "mean_trace_len": 1.0,
+                  "marker_emitted_rate": 0.0,
+                  "forced_marker_rate": 1.0,
+                  "trace_prefix_exact_rate": 0.804,
+                  "trace_prefix_exact_nonempty_rate": 0.804,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.804,
+                  "trace_step_fraction_mean_nonempty": 0.804,
+                  "mean_steps_correct": 0.804,
+                  "mean_steps_emitted": 1.0
+                }
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 8337664.0,
+                "mean_kv_cache_flops": 4137216.0,
+                "total_no_cache_flops": 16675328000.0,
+                "total_kv_cache_flops": 8274432000.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "2": {
+              "budget": 2,
+              "n": 2000,
+              "overall": {
+                "n": 2000,
+                "final_accuracy": 0.583,
+                "mean_trace_len": 1.6545,
+                "marker_emitted_rate": 0.3455,
+                "forced_marker_rate": 0.6545,
+                "trace_prefix_exact_rate": 0.8075,
+                "trace_prefix_exact_nonempty_rate": 0.8075,
+                "trace_full_exact_rate": 0.0,
+                "trace_step_accuracy_micro": 0.8210939860985191,
+                "trace_step_fraction_mean_nonempty": 0.8185,
+                "mean_steps_correct": 1.3585,
+                "mean_steps_emitted": 1.6545
+              },
+              "by_k": {
+                "13": {
+                  "n": 500,
+                  "final_accuracy": 0.678,
+                  "mean_trace_len": 1.994,
+                  "marker_emitted_rate": 0.006,
+                  "forced_marker_rate": 0.994,
+                  "trace_prefix_exact_rate": 0.802,
+                  "trace_prefix_exact_nonempty_rate": 0.802,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.8184553660982948,
+                  "trace_step_fraction_mean_nonempty": 0.819,
+                  "mean_steps_correct": 1.632,
+                  "mean_steps_emitted": 1.994
+                },
+                "14": {
+                  "n": 500,
+                  "final_accuracy": 0.576,
+                  "mean_trace_len": 1.946,
+                  "marker_emitted_rate": 0.054,
+                  "forced_marker_rate": 0.946,
+                  "trace_prefix_exact_rate": 0.834,
+                  "trace_prefix_exact_nonempty_rate": 0.834,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.8427543679342241,
+                  "trace_step_fraction_mean_nonempty": 0.843,
+                  "mean_steps_correct": 1.64,
+                  "mean_steps_emitted": 1.946
+                },
+                "15": {
+                  "n": 500,
+                  "final_accuracy": 0.526,
+                  "mean_trace_len": 1.534,
+                  "marker_emitted_rate": 0.466,
+                  "forced_marker_rate": 0.534,
+                  "trace_prefix_exact_rate": 0.798,
+                  "trace_prefix_exact_nonempty_rate": 0.798,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.8070404172099087,
+                  "trace_step_fraction_mean_nonempty": 0.809,
+                  "mean_steps_correct": 1.238,
+                  "mean_steps_emitted": 1.534
+                },
+                "16": {
+                  "n": 500,
+                  "final_accuracy": 0.552,
+                  "mean_trace_len": 1.144,
+                  "marker_emitted_rate": 0.856,
+                  "forced_marker_rate": 0.144,
+                  "trace_prefix_exact_rate": 0.796,
+                  "trace_prefix_exact_nonempty_rate": 0.796,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.8076923076923077,
+                  "trace_step_fraction_mean_nonempty": 0.803,
+                  "mean_steps_correct": 0.924,
+                  "mean_steps_emitted": 1.144
+                }
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 12615016.32,
+                "mean_kv_cache_flops": 4239098.624,
+                "total_no_cache_flops": 25230032640.0,
+                "total_kv_cache_flops": 8478197248.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "4": {
+              "budget": 4,
+              "n": 2000,
+              "overall": {
+                "n": 2000,
+                "final_accuracy": 0.5815,
+                "mean_trace_len": 2.0175,
+                "marker_emitted_rate": 0.8935,
+                "forced_marker_rate": 0.1065,
+                "trace_prefix_exact_rate": 0.806,
+                "trace_prefix_exact_nonempty_rate": 0.806,
+                "trace_full_exact_rate": 0.0,
+                "trace_step_accuracy_micro": 0.8324659231722429,
+                "trace_step_fraction_mean_nonempty": 0.8211666666666666,
+                "mean_steps_correct": 1.6795,
+                "mean_steps_emitted": 2.0175
+              },
+              "by_k": {
+                "13": {
+                  "n": 500,
+                  "final_accuracy": 0.666,
+                  "mean_trace_len": 2.632,
+                  "marker_emitted_rate": 0.93,
+                  "forced_marker_rate": 0.07,
+                  "trace_prefix_exact_rate": 0.8,
+                  "trace_prefix_exact_nonempty_rate": 0.8,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.8267477203647416,
+                  "trace_step_fraction_mean_nonempty": 0.8245,
+                  "mean_steps_correct": 2.176,
+                  "mean_steps_emitted": 2.632
+                },
+                "14": {
+                  "n": 500,
+                  "final_accuracy": 0.596,
+                  "mean_trace_len": 2.17,
+                  "marker_emitted_rate": 0.932,
+                  "forced_marker_rate": 0.068,
+                  "trace_prefix_exact_rate": 0.83,
+                  "trace_prefix_exact_nonempty_rate": 0.83,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.8506912442396314,
+                  "trace_step_fraction_mean_nonempty": 0.8416666666666667,
+                  "mean_steps_correct": 1.846,
+                  "mean_steps_emitted": 2.17
+                },
+                "15": {
+                  "n": 500,
+                  "final_accuracy": 0.526,
+                  "mean_trace_len": 1.932,
+                  "marker_emitted_rate": 0.808,
+                  "forced_marker_rate": 0.192,
+                  "trace_prefix_exact_rate": 0.798,
+                  "trace_prefix_exact_nonempty_rate": 0.798,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.8260869565217391,
+                  "trace_step_fraction_mean_nonempty": 0.812,
+                  "mean_steps_correct": 1.596,
+                  "mean_steps_emitted": 1.932
+                },
+                "16": {
+                  "n": 500,
+                  "final_accuracy": 0.538,
+                  "mean_trace_len": 1.336,
+                  "marker_emitted_rate": 0.904,
+                  "forced_marker_rate": 0.096,
+                  "trace_prefix_exact_rate": 0.796,
+                  "trace_prefix_exact_nonempty_rate": 0.796,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.8233532934131736,
+                  "trace_step_fraction_mean_nonempty": 0.8065,
+                  "mean_steps_correct": 1.1,
+                  "mean_steps_emitted": 1.336
+                }
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 16577264.512,
+                "mean_kv_cache_flops": 4298156.8,
+                "total_no_cache_flops": 33154529024.0,
+                "total_kv_cache_flops": 8596313600.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "8": {
+              "budget": 8,
+              "n": 2000,
+              "overall": {
+                "n": 2000,
+                "final_accuracy": 0.5655,
+                "mean_trace_len": 2.3795,
+                "marker_emitted_rate": 0.9095,
+                "forced_marker_rate": 0.0905,
+                "trace_prefix_exact_rate": 0.8035,
+                "trace_prefix_exact_nonempty_rate": 0.8035,
+                "trace_full_exact_rate": 0.0,
+                "trace_step_accuracy_micro": 0.8466064299222525,
+                "trace_step_fraction_mean_nonempty": 0.8223541666666666,
+                "mean_steps_correct": 2.0145,
+                "mean_steps_emitted": 2.3795
+              },
+              "by_k": {
+                "13": {
+                  "n": 500,
+                  "final_accuracy": 0.666,
+                  "mean_trace_len": 2.664,
+                  "marker_emitted_rate": 0.992,
+                  "forced_marker_rate": 0.008,
+                  "trace_prefix_exact_rate": 0.8,
+                  "trace_prefix_exact_nonempty_rate": 0.8,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.8288288288288288,
+                  "trace_step_fraction_mean_nonempty": 0.8245,
+                  "mean_steps_correct": 2.208,
+                  "mean_steps_emitted": 2.664
+                },
+                "14": {
+                  "n": 500,
+                  "final_accuracy": 0.578,
+                  "mean_trace_len": 2.434,
+                  "marker_emitted_rate": 0.934,
+                  "forced_marker_rate": 0.066,
+                  "trace_prefix_exact_rate": 0.83,
+                  "trace_prefix_exact_nonempty_rate": 0.83,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.8635990139687757,
+                  "trace_step_fraction_mean_nonempty": 0.8416666666666667,
+                  "mean_steps_correct": 2.102,
+                  "mean_steps_emitted": 2.434
+                },
+                "15": {
+                  "n": 500,
+                  "final_accuracy": 0.486,
+                  "mean_trace_len": 2.7,
+                  "marker_emitted_rate": 0.808,
+                  "forced_marker_rate": 0.192,
+                  "trace_prefix_exact_rate": 0.794,
+                  "trace_prefix_exact_nonempty_rate": 0.794,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.8466666666666667,
+                  "trace_step_fraction_mean_nonempty": 0.81375,
+                  "mean_steps_correct": 2.286,
+                  "mean_steps_emitted": 2.7
+                },
+                "16": {
+                  "n": 500,
+                  "final_accuracy": 0.532,
+                  "mean_trace_len": 1.72,
+                  "marker_emitted_rate": 0.904,
+                  "forced_marker_rate": 0.096,
+                  "trace_prefix_exact_rate": 0.79,
+                  "trace_prefix_exact_nonempty_rate": 0.79,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.85,
+                  "trace_step_fraction_mean_nonempty": 0.8095,
+                  "mean_steps_correct": 1.462,
+                  "mean_steps_emitted": 1.72
+                }
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 18526256.64,
+                "mean_kv_cache_flops": 4354425.6,
+                "total_no_cache_flops": 37052513280.0,
+                "total_kv_cache_flops": 8708851200.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "12": {
+              "budget": 12,
+              "n": 2000,
+              "overall": {
+                "n": 2000,
+                "final_accuracy": 0.574,
+                "mean_trace_len": 2.7385,
+                "marker_emitted_rate": 0.9105,
+                "forced_marker_rate": 0.0895,
+                "trace_prefix_exact_rate": 0.7985,
+                "trace_prefix_exact_nonempty_rate": 0.7985,
+                "trace_full_exact_rate": 0.002,
+                "trace_step_accuracy_micro": 0.8537520540441847,
+                "trace_step_fraction_mean_nonempty": 0.8219749999999999,
+                "mean_steps_correct": 2.338,
+                "mean_steps_emitted": 2.7385
+              },
+              "by_k": {
+                "13": {
+                  "n": 500,
+                  "final_accuracy": 0.666,
+                  "mean_trace_len": 2.696,
+                  "marker_emitted_rate": 0.992,
+                  "forced_marker_rate": 0.008,
+                  "trace_prefix_exact_rate": 0.8,
+                  "trace_prefix_exact_nonempty_rate": 0.8,
+                  "trace_full_exact_rate": 0.008,
+                  "trace_step_accuracy_micro": 0.8308605341246291,
+                  "trace_step_fraction_mean_nonempty": 0.8245,
+                  "mean_steps_correct": 2.24,
+                  "mean_steps_emitted": 2.696
+                },
+                "14": {
+                  "n": 500,
+                  "final_accuracy": 0.588,
+                  "mean_trace_len": 2.698,
+                  "marker_emitted_rate": 0.934,
+                  "forced_marker_rate": 0.066,
+                  "trace_prefix_exact_rate": 0.83,
+                  "trace_prefix_exact_nonempty_rate": 0.83,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.8739807264640475,
+                  "trace_step_fraction_mean_nonempty": 0.8416666666666667,
+                  "mean_steps_correct": 2.358,
+                  "mean_steps_emitted": 2.698
+                },
+                "15": {
+                  "n": 500,
+                  "final_accuracy": 0.51,
+                  "mean_trace_len": 3.464,
+                  "marker_emitted_rate": 0.81,
+                  "forced_marker_rate": 0.19,
+                  "trace_prefix_exact_rate": 0.778,
+                  "trace_prefix_exact_nonempty_rate": 0.778,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.848729792147806,
+                  "trace_step_fraction_mean_nonempty": 0.8113999999999999,
+                  "mean_steps_correct": 2.94,
+                  "mean_steps_emitted": 3.464
+                },
+                "16": {
+                  "n": 500,
+                  "final_accuracy": 0.532,
+                  "mean_trace_len": 2.096,
+                  "marker_emitted_rate": 0.906,
+                  "forced_marker_rate": 0.094,
+                  "trace_prefix_exact_rate": 0.786,
+                  "trace_prefix_exact_nonempty_rate": 0.786,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.8654580152671756,
+                  "trace_step_fraction_mean_nonempty": 0.8103333333333332,
+                  "mean_steps_correct": 1.814,
+                  "mean_steps_emitted": 2.096
+                }
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 20643783.68,
+                "mean_kv_cache_flops": 4410866.688,
+                "total_no_cache_flops": 41287567360.0,
+                "total_kv_cache_flops": 8821733376.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            },
+            "16": {
+              "budget": 16,
+              "n": 2000,
+              "overall": {
+                "n": 2000,
+                "final_accuracy": 0.54,
+                "mean_trace_len": 3.0965,
+                "marker_emitted_rate": 0.9105,
+                "forced_marker_rate": 0.0895,
+                "trace_prefix_exact_rate": 0.729,
+                "trace_prefix_exact_nonempty_rate": 0.729,
+                "trace_full_exact_rate": 0.0,
+                "trace_step_accuracy_micro": 0.8067172614241886,
+                "trace_step_fraction_mean_nonempty": 0.8115791666666666,
+                "mean_steps_correct": 2.498,
+                "mean_steps_emitted": 3.0965
+              },
+              "by_k": {
+                "13": {
+                  "n": 500,
+                  "final_accuracy": 0.666,
+                  "mean_trace_len": 2.728,
+                  "marker_emitted_rate": 0.992,
+                  "forced_marker_rate": 0.008,
+                  "trace_prefix_exact_rate": 0.792,
+                  "trace_prefix_exact_nonempty_rate": 0.792,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.8211143695014663,
+                  "trace_step_fraction_mean_nonempty": 0.8225,
+                  "mean_steps_correct": 2.24,
+                  "mean_steps_emitted": 2.728
+                },
+                "14": {
+                  "n": 500,
+                  "final_accuracy": 0.57,
+                  "mean_trace_len": 2.962,
+                  "marker_emitted_rate": 0.934,
+                  "forced_marker_rate": 0.066,
+                  "trace_prefix_exact_rate": 0.766,
+                  "trace_prefix_exact_nonempty_rate": 0.766,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.8176907494935854,
+                  "trace_step_fraction_mean_nonempty": 0.8296666666666667,
+                  "mean_steps_correct": 2.422,
+                  "mean_steps_emitted": 2.962
+                },
+                "15": {
+                  "n": 500,
+                  "final_accuracy": 0.432,
+                  "mean_trace_len": 4.224,
+                  "marker_emitted_rate": 0.81,
+                  "forced_marker_rate": 0.19,
+                  "trace_prefix_exact_rate": 0.638,
+                  "trace_prefix_exact_nonempty_rate": 0.638,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.7708333333333334,
+                  "trace_step_fraction_mean_nonempty": 0.78915,
+                  "mean_steps_correct": 3.256,
+                  "mean_steps_emitted": 4.224
+                },
+                "16": {
+                  "n": 500,
+                  "final_accuracy": 0.492,
+                  "mean_trace_len": 2.472,
+                  "marker_emitted_rate": 0.906,
+                  "forced_marker_rate": 0.094,
+                  "trace_prefix_exact_rate": 0.72,
+                  "trace_prefix_exact_nonempty_rate": 0.72,
+                  "trace_full_exact_rate": 0.0,
+                  "trace_step_accuracy_micro": 0.8389967637540453,
+                  "trace_step_fraction_mean_nonempty": 0.805,
+                  "mean_steps_correct": 2.074,
+                  "mean_steps_emitted": 2.472
+                }
+              },
+              "cost": {
+                "cost_kind_no_cache": "no_kv_cache_actual",
+                "cost_kind_kv_cache": "kv_cache_optimistic_hypothetical",
+                "mean_no_cache_flops": 23004740.352,
+                "mean_kv_cache_flops": 4467877.888,
+                "total_no_cache_flops": 46009480704.0,
+                "total_kv_cache_flops": 8935755776.0
+              },
+              "cost_conventions": {
+                "flop_convention": "1 multiply-add = 2 FLOPs; matmuls only (QKV, attention scores, attention weighted sum, output proj, FFN, LM head)",
+                "excluded": "embeddings, sinusoidal encodings, LayerNorm, softmax, GELU, dropout, bias adds, sampling",
+                "no_cache": "matches actual no-cache generation: every forward call runs all blocks over the full growing context and the head over all positions",
+                "kv_cache_hypothetical": "not implemented at runtime: prefill counts all prompt tokens through all blocks plus a last-position head only when a token is sampled from prefill (trace budget > 0); every incremental step counts per-token projections/FFN + attention over the current cache; head only at positions sampled from; forced/emitted tokens extend the cache and are processed as context; final emitted answer token is not processed",
+                "direct": "single forward call at prompt length P (no generated token is fed back; the one-token answer ends decoding)"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

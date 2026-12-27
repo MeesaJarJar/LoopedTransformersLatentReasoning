@@ -1,0 +1,348 @@
+{% from "macros.html.j2" import toc_items, cite with context %}<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Latent Loops, Written Thoughts, and the Geometry of Reasoning — the Phase 3 final interactive research atlas on weight-looped Transformers, explicit chain-of-thought, clean table-disjoint evaluation, learned halting, real KV-cache costs, causal monitoring, and the geometry of reasoning.">
+  <title>{{ title }}</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("atlas-theme");
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+{{ assets.css|safe }}
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: { fontCache: 'global', scale: 1.0 },
+      options: {
+        enableMenu: false,
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+</head>
+<body id="top">
+  <a class="visually-hidden" href="#main">Skip to content</a>
+  <div class="read-progress" id="read-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="read-progress-bar"></i></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" aria-label="Latent Reasoning Atlas{% if phase2.lab_notebook.loaded and p3.lab_notebook.loaded %}, final atlas{% elif facts.p3_enabled and facts.p3_official_pending %}, Phase 3 Atlas{% elif phase2.lab_notebook.loaded %}, final atlas{% endif %}">
+        <span class="brand-mark" aria-hidden="true">∿</span>
+        <span>Latent Reasoning Atlas</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-phase">{% if phase2.lab_notebook.loaded and p3.lab_notebook.loaded %}Final Atlas{% elif facts.p3_enabled and facts.p3_official_pending %}Phase 3 Atlas{% elif phase2.lab_notebook.loaded %}Final Atlas{% else %}Preview{% endif %}</span>
+        <span class="brand-sep brand-long">/</span>
+        <span class="brand-long">Interactive monograph</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+          <span class="btn-text"><span class="theme-label-light">Dark</span><span class="theme-label-dark">Light</span></span>
+        </button>
+        <button type="button" class="icon-btn" id="print-button" aria-label="Print or save as PDF">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
+          <span class="btn-text">Print</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <details class="mobile-toc no-print" id="mobile-toc">
+    <summary><span>Contents</span><span id="mobile-toc-percent">0% read</span></summary>
+    <nav class="mobile-toc-panel" aria-label="Mobile table of contents">
+      {{ toc_items(toc, mobile=True) }}
+    </nav>
+  </details>
+
+  <div class="shell">
+    <aside class="toc no-print" aria-label="Table of contents">
+      <nav class="toc-inner" aria-label="Sections">
+        <div class="toc-head">
+          <span class="toc-label">Contents</span>
+          <span class="toc-percent" id="toc-percent">0%</span>
+        </div>
+        {{ toc_items(toc) }}
+        <div class="toc-tip">
+          <strong>Reading note</strong>
+          {% if p2.evidence.results and p2.evidence.replication and p2.evidence.diagnostics %}Phase 1 is a single-seed official run; Phase 2 adds three-seed pointer-chasing results (one shared dataset), seed-0 loop-state diagnostics with a trajectory explorer, a three-seed colouring replication with cache-aware cost sensitivity{% if p2.evidence.stretch %}, a compact exploratory single-seed D4 word-reduction stretch{% endif %}{% if phase2.lab_notebook.loaded %}, and the Phase 2 chronological lab notebook in §10.3{% endif %}. Theory and references come from verified artifacts.{% if p3.enabled %} Phase 3 adds a {{ facts.p3_theory_count }}-item theory addendum ({{ facts.theory_total_count }} proof cards total), the official 3-seed clean table-disjoint benchmark and learned-halting study, the real KV-cache cost lab, causal monitoring experiments, an exploratory implicit-depth negative pilot{% if p3.lab_notebook.loaded %} and the Phase 3 continuation lab notebook{% endif %}; the official run is {% if p3.official.pending %}pending in this build.{% else %}integrated in §7.2.{% endif %}{% endif %} {% if phase2.lab_notebook.loaded %}All planned Phase 2{% if p3.enabled %} and Phase 3{% endif %} workstreams are integrated; the exploratory stretch and implicit-depth pilot are clearly separated from the official findings.{% else %}The full lab notebook remains pending{% if not p2.evidence.stretch %}, along with the reserved stretch slot{% endif %}.{% endif %}{% elif theory.loaded and literature.loaded %}Phase 1 results come from the official run; theory and references are integrated from verified artifacts. Dashed blocks mark empirical Phase 2 results, replication, diagnostics and notes still pending.{% else %}Phase 1 model numbers are drawn from the official run. Phase 2 blocks with dashed borders are placeholders awaiting artifacts.{% endif %}
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main" id="main">
+      <article class="paper">
+        <!-- ============================================================
+             HERO / TITLE BLOCK
+             ============================================================ -->
+        <header class="hero">
+          <div class="hero-grid">
+            <div class="hero-title-block">
+              <div class="hero-kicker">Interactive research monograph · {% if p3.enabled %}Phase 3 Final Atlas{% if p3.official.pending %} · official clean-split run pending{% endif %}{% else %}Phase 2 {% if phase2.lab_notebook.loaded %}final atlas{% else %}preview{% endif %}{% endif %}</div>
+              <h1>Latent Loops, Written Thoughts, and the Geometry of Reasoning:<span class="title-tail">A Mathematical &amp; Mechanistic Atlas</span></h1>
+              <p class="hero-subtitle">{{ subtitle }}. {% if p2.evidence.results and p2.evidence.replication and p2.evidence.diagnostics %}A verified Phase 1 evidence base (single seed), a finalized {{ facts.theory_count }}-item Phase 2 proof atlas{% if facts.p3_enabled %} plus a {{ facts.p3_theory_count }}-item Phase 3 addendum ({{ facts.theory_total_count }} proof cards total){% endif %}, a {{ facts.reference_count }}-entry verified literature synthesis, five interactive mathematical exhibits, {{ p2.facts.p2_n_runs }} Phase 2 pointer-chasing runs across three seeds, seed-0 loop-state diagnostics with an interactive trajectory explorer, a three-seed colouring replication with cache-aware cost sensitivity{% if p2.evidence.stretch %}, a clearly labelled exploratory single-seed D4 word-reduction stretch{% endif %}{% if p3.enabled %}, the official 3-seed clean table-disjoint benchmark and learned-halting study ({{ p3.official.official_facts.n_runs if p3.evidence.official else '21' }} runs), a real KV-cache cost and latency lab, causal patching/corruption monitoring experiments, an exploratory implicit-depth negative pilot{% if p3.official.pending %} (official clean-split run pending in this build){% endif %}{% endif %}{% if phase2.lab_notebook.loaded %}, and the integrated chronological lab notebooks{% endif %}.{% if p3.enabled and not p3.official.pending %} The official Phase 3 results are fully integrated in §7.2; all planned Phase 1–3 workstreams are complete and no pending placeholder remains.{% endif %}{% elif theory.loaded and literature.loaded %}A verified Phase 1 evidence base, a finalized {{ facts.theory_count }}-item proof atlas, a {{ facts.reference_count }}-entry verified literature synthesis, and five interactive mathematical exhibits—with empirical Phase 2 results still pending.{% else %}A verified Phase 1 evidence base, a methods skeleton, and five interactive mathematical exhibits—explicitly separated from Phase 2 results still in production.{% endif %}</p>
+              <dl class="hero-meta">
+                <div>
+                  <dt>Edition</dt>
+                  <dd>{% if facts.p3_enabled %}Phase 3 Final Atlas{% if facts.p3_official_pending %} · prep edition{% endif %}{% else %}Phase 2 {% if phase2.lab_notebook.loaded %}Final Atlas{% else %}Preview{% endif %}{% endif %}<span class="meta-sub">{% if p2.evidence.results and p2.evidence.replication and p2.evidence.diagnostics %}Research edition · theory + empirical{% if phase2.lab_notebook.loaded %} + notebooks{% endif %}{% if facts.p3_enabled %} + Phase 3 clean split, halting, costs, monitoring &amp; pilot{% if facts.p3_official_pending %} · official pending{% endif %}{% endif %}{% elif theory.loaded and literature.loaded %}Research edition · theory + references{% else %}Research edition · framework preview{% endif %}</span></dd>
+                </div>
+                <div>
+                  <dt>Date</dt>
+                  <dd>{{ paper_date }}<span class="meta-sub">Phase 1 official run date</span></dd>
+                </div>
+                <div>
+                  <dt>Evidence</dt>
+                  <dd>{% if p2.evidence.results and p2.evidence.replication and p2.evidence.diagnostics %}Phase 1 + Phase 2{% if p3.evidence.official %} + Phase 3{% endif %} official runs<span class="meta-sub">single-seed Phase 1 · 3-seed Phase 2{% if p3.evidence.official %} · 3-seed clean-split Phase 3{% endif %}</span>{% else %}Phase 1 official run<span class="meta-sub">{% if theory.loaded and literature.loaded %}+ proof atlas + verified references{% else %}+ illustrative math exhibits{% endif %}</span>{% endif %}</dd>
+                </div>
+                <div>
+                  <dt>{% if facts.p3_enabled %}Phase 2 + 3 data{% else %}Phase 2 data{% endif %}</dt>
+                  <dd>{% if p2.evidence.results and p2.evidence.replication and p2.evidence.diagnostics %}{{ p2.facts.p2_n_runs }} Phase 2 runs + replication{% if p2.evidence.stretch %} + D4 stretch{% endif %}{% if facts.p3_enabled %} + {{ p3.official.official_facts.n_runs if p3.evidence.official else '—' }} Phase 3 official runs + cost/monitoring/implicit{% endif %}<span class="meta-sub">{% if phase2.lab_notebook.loaded %}all Phase 1–3 workstreams integrated{% if p3.lab_notebook.loaded %} · two notebooks{% endif %}{% else %}diagnostics integrated · lab notes pending{% endif %}{% if facts.p3_enabled %}; official Phase 3 halting run {% if facts.p3_official_pending %}pending{% else %}integrated{% endif %}{% endif %}</span>{% elif theory.loaded and literature.loaded %}Theory + refs ready<span class="meta-sub">empirical data pending</span>{% else %}Pending<span class="meta-sub">theory · replication · diagnostics</span>{% endif %}</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="emblem-wrap" aria-hidden="true">
+              <svg class="emblem" viewBox="0 0 260 260" role="img" aria-label="Emblem: three coloured points on a five-by-five lattice inside four looping arcs">
+                <defs>
+                  <marker id="em-arr-a" viewBox="0 0 8 8" refX="6.4" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3d5a98"/></marker>
+                  <marker id="em-arr-b" viewBox="0 0 8 8" refX="6.4" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#117873"/></marker>
+                  <marker id="em-arr-c" viewBox="0 0 8 8" refX="6.4" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#b4761c"/></marker>
+                  <marker id="em-arr-d" viewBox="0 0 8 8" refX="6.4" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#b8ad98"/></marker>
+                </defs>
+                <circle class="em-ring" cx="130" cy="130" r="118"/>
+                <circle class="em-ring-dash" cx="130" cy="130" r="96"/>
+                <path class="em-arc em-arc-a" d="M130 12 A118 118 0 0 1 248 130" marker-end="url(#em-arr-a)"/>
+                <path class="em-arc em-arc-b" d="M248 130 A118 118 0 0 1 130 248" marker-end="url(#em-arr-b)"/>
+                <path class="em-arc em-arc-c" d="M130 248 A118 118 0 0 1 12 130" marker-end="url(#em-arr-c)"/>
+                <path class="em-arc em-arc-d" d="M12 130 A118 118 0 0 1 130 12" marker-end="url(#em-arr-d)"/>
+                <!-- 5×5 lattice, 24px cells starting at (70,70) -->
+                <g class="em-grid">
+                  {% for i in range(6) %}
+                  <line x1="{{ 70 + i * 24 }}" y1="70" x2="{{ 70 + i * 24 }}" y2="190"/>
+                  <line x1="70" y1="{{ 70 + i * 24 }}" x2="190" y2="{{ 70 + i * 24 }}"/>
+                  {% endfor %}
+                </g>
+                <rect class="em-grid-strong" x="70" y="70" width="120" height="120" fill="none"/>
+                <!-- transformation chord A -> B inside the lattice -->
+                <path class="em-loop" d="M106 106 C140 74, 170 92, 154 154" stroke-dasharray="3 4"/>
+                <path class="em-loop" d="M106 106 L154 154" />
+                <circle cx="106" cy="106" r="8.5" fill="#3d5a98" class="em-dot"/>
+                <circle cx="154" cy="106" r="8.5" fill="#b4761c" class="em-dot"/>
+                <circle cx="130" cy="154" r="8.5" fill="#117873" class="em-dot"/>
+                <text x="106" y="106" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, sans-serif" font-size="8" font-weight="700" fill="#fff">0</text>
+                <text x="154" y="106" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, sans-serif" font-size="8" font-weight="700" fill="#fff">1</text>
+                <text x="130" y="154" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, sans-serif" font-size="8" font-weight="700" fill="#fff">2</text>
+                <text class="em-label" x="130" y="226" text-anchor="middle">ONE BLOCK · R PASSES</text>
+              </svg>
+              <div class="emblem-caption">A : B :: C : D on a 5×5 lattice</div>
+            </div>
+          </div>
+        </header>
+
+        <!-- ============================================================
+             FRONT MATTER
+             ============================================================ -->
+        <div class="frontmatter prose">
+          <section class="abstract" aria-label="Abstract">
+            <span class="label">Abstract</span>
+            <p>Can a Transformer reason without writing its thoughts? This monograph studies a deliberately small version of that question: a weight-looped Transformer that applies one shared block \(R\) times in latent space, emits an answer directly, and never produces an intermediate chain of thought (CoT). We situate the question against a public argument that a sharp move in AI capability charts signals an approaching intelligence explosion, and explain why a single high-leverage benchmark point is motivation to study mechanisms, not evidence for a forecast. Phase 1 (single seed) trained tiny models (≈44k–286k parameters) on two synthetic tasks—a 5×5 coloured-point geometry analogy built from \(D_4\) rotations/reflections plus translations, and 3-colouring of 6-node graphs—against compute-matched untied and parameter-matched wide baselines. It found that looped models can solve in-distribution geometry without CoT but compute-matched untied depth is comparable or better overall; zero-shot composition fails for every model; and explicit CoT on colouring raises the validity ceiling at a finite analytic FLOP multiplier. {% if p2.evidence.results and p2.evidence.replication and p2.evidence.diagnostics %}Phase 2 adds three empirical workstreams. On pointer chasing ({{ p2.facts.p2_n_conditions }} conditions × {{ p2.facts.p2_n_seeds }} seeds = {{ p2.facts.p2_n_runs }} runs, one shared dataset), oracle-horizon / k-conditioned looping with training-only auxiliary readouts reaches <strong>{{ p2.facts.aa_iid_nonc }} IID, {{ p2.facts.aa_mid_nonc }} OOD_MID and {{ p2.facts.aa_long_nonc }} OOD_LONG</strong> genuinely at \(t = k\), whereas fixed R8's raw OOD_LONG {{ p2.facts.l8_long_raw }} falls to {{ p2.facts.l8_long_nonc }} non-coincident. Auxiliary supervision improves IID (paired {{ p2.facts.aa_gain_iid }}; per-seed {{ p2.facts.aa_gain_iid_perseed }}) and loop-state readability but OOD gains are not distinguishable at \(n = 3\) and early-loop readability is partly by construction. Explicit CoT is far stronger IID ({{ p2.facts.cot2_t8_iid }} at \(T = 8\), full trace exact) but shallow OOD (raw OOD_LONG {{ p2.facts.cot2_t8_long }} with early markers, full chain 0%). Seed-0 diagnostics chart loop-wise logit lens, probes, attention and trajectories (with an interactive explorer); a three-seed colouring replication ({{ p2.facts.rep_nc_50pct_loop_rng }} at 50% no-cache, {{ p2.facts.rep_nc_80pct_loop_rng }} at 80%) and an optimistic KV-cache sensitivity show the Phase 1 cost gap is implementation- and cache-dependent. {% if p2.evidence.stretch %} An exploratory single-seed D4 group-word reduction stretch is reported separately in §6.6: k-conditioned+aux reaches {{ p2.facts.stretch_aa_iid }} IID and {{ p2.facts.stretch_aa_mid }} OOD_MID before collapsing to chance at L≥7; it is not part of the official study.{% endif %} The finalized Phase 2 proof atlas ({{ facts.theory_count }} items){% if facts.p3_enabled %} and the {{ facts.p3_theory_count }}-item Phase 3 theory addendum ({{ facts.theory_total_count }} proof cards total){% endif %}, the {{ facts.reference_count }}-entry verified literature synthesis and five mathematical exhibits complete the volume.{% if p3.enabled and p3.evidence.official %}{% set of = p3.official.official_facts %} The audited Phase 3 clean table-disjoint benchmark ({{ of.n_runs }} runs = {{ of.n_conditions }} conditions × {{ of.n_seeds }} seeds; CPU {{ of.wall_min }} min) preserves the qualitative picture: adaptive-aux reaches <strong>{{ of.aa_iid_raw_pm }} IID / {{ of.aa_mid_raw_pm }} OOD_MID / {{ of.aa_long_raw_pm }} OOD_LONG</strong> at t=k, fixed looped R8 and compute-matched standard R8 stay near {{ of.fixed_nonc_ood_range }} non-coincident OOD, and CoT T=8 reaches <strong>{{ of.cot8_iid_pm }} IID</strong> (full trace exact {{ of.cot8_iid_full }}) but only {{ of.cot8_mid_pm }}/{{ of.cot8_long_pm }} raw OOD with early exits. Learned halting is not solved: the Ponder-style + aux arm reaches {{ of.ponder_iid_raw_pm }} raw IID at t*={{ of.ponder_iid_tstar }} versus k=4.50 and ~{{ of.ponder_iid_flops_ratio }} IID FLOPs (worse genuine OOD {{ of.ponder_mid_nonc_1 }}/{{ of.ponder_long_nonc_1 }}), while HALT-BCE learns {{ of.bce_iid_exact }} exact IID halting but answers only {{ of.bce_iid_raw_pm }} and fails OOD horizons. The real KV-cache lab verifies 89,985/89,986 exact parity (one diagnosed float32 near-tie) but measures only ~{{ p3.cost.facts.t8_16_measured_speed }} CPU speedup across T∈{8,12,16} versus analytic {{ p3.cost.facts.t8_16_analytic_speed }} on the same budgets (measured/analytic ratio {{ p3.cost.facts.meas_over_analytic_8_16 }}), with T=0 slower; toy causal patching/monitoring shows latent states are causal but context-tangled and state-only probes are blind by construction; the implicit-depth pilot is negative at this budget. Both chronological lab notebooks in §10.3 record decisions, audits, reproducibility and limitations.{% elif p3.enabled %} The Phase 3 edition adds the theory addendum, real-cost lab, causal monitoring experiments and exploratory implicit-depth pilot; the official clean-split and learned-halting run is pending in this build.{% elif phase2.lab_notebook.loaded %} The chronological lab notebook in §10.3 records the full research chronology, decisions, reproducibility steps and limitations.{% endif %}{% elif theory.loaded and literature.loaded %}This Phase 2 preview edition presents the verified Phase 1 evidence, the finalized {{ facts.theory_count }}-item proof atlas, the {{ facts.reference_count }}-entry verified literature synthesis, and five interactive mathematical exhibits. Empirical Phase 2 results, replication, diagnostics, and lab notes remain pending for the final build.{% else %}This Phase 2 preview edition presents the verified Phase 1 evidence, a methods skeleton, and five interactive mathematical exhibits. Phase 2 proofs, literature synthesis, replication, diagnostics, and lab notes are marked as pending and will be integrated in the final build.{% endif %}</p>
+          </section>
+
+          <div class="front-panels" id="front-panels" aria-label="At-a-glance summaries">
+            <section class="front-panel front-panel--tldr" id="tldr-main" aria-labelledby="tldr-main-title">
+              <h2 class="front-panel-title" id="tldr-main-title">TL;DR — main findings</h2>
+              <ul class="tldr-list">
+                <li><strong>Looping is useful, but not magic.</strong> Phase 1 found no consistent advantage over compute-matched standard models on geometry or coloring; held-out geometry compositions stayed near chance for every model.</li>
+                <li><strong>Latent iteration genuinely works in the new pointer-chasing task — partially.</strong> Looped models run for exactly <code>k</code> steps reached <strong>69.2% IID, 63.9% OOD-mid, 61.1% OOD-long</strong> (chance 16.7%), flat out to <code>k=16</code>. Fixed-R8 looped models scored only <strong>~35% non-coincident OOD</strong>; compute-matched standard R8 scored <strong>54.8% IID / ~31–33% OOD</strong>.</li>
+                <li><strong>CoT still wins in-distribution, but not out-of-distribution.</strong> The CoT baseline reached <strong>99.4% IID</strong> with exact traces, yet fell to <strong>62.4 ± 12.8% OOD-mid</strong> and <strong>54.4% raw OOD-long</strong>, often emitting early answer markers instead of finishing the chain.</li>
+                <li><strong>Latent is cheaper per answer in this toy setup — but not “orders of magnitude.”</strong> Coloring replication gave <strong>~9.6×</strong> no-cache cost ratio at 50% validity and <strong>~35.8×</strong> at 80% for CoT vs looped; an optimistic KV-cache estimate cuts the 80% gap to <strong>~11.5×</strong>. Still finite toy ratios, not production economics.</li>
+                <li><strong>Latent outputs are more diverse under the fixed-valid protocol.</strong> Looped R1 produced <strong>2.68</strong> distinct valid colorings vs <strong>1.09</strong> for high-budget CoT, but this is conditional on valid samples, raw validity differs, and it is not evidence of open-ended creativity.</li>
+                <li><strong>The monitoring concern remains unresolved.</strong> Toy probes show latent states are only partially readable; the process-supervised model’s early-loop readability is partly by construction. CoT exposes its written steps; latent computation does not. No real misalignment or safety claim is tested.</li>
+                <li><strong>The main mathematical point:</strong> looping reduces block parameters and enables test-time depth control, but at fixed loop count it cannot exceed what an untied stack of the same blocks can compute. The wins come from parameter sharing, training inductive bias, and adaptive horizon — not free compute or implied exponential progress.</li>
+                <li><strong>Clean unseen-table benchmark holds qualitatively.</strong> With no table shared between train and eval, adaptive-aux scored <strong>66.5 ± 1.8% IID / 64.0 ± 1.3% OOD-mid / 59.6 ± 2.2% OOD-long</strong> (t=k) versus adaptive-only <strong>59.1 / 57.9 / 54.9%</strong>; fixed looped R8 and compute-matched standard R8 stayed at <strong>~33–35% non-coincident OOD</strong>; CoT reached <strong>93.0% IID</strong> (trace exact 97.1%) but only <strong>58.3% / 46.7%</strong> OOD raw with early exits. Deltas vs Phase 2 combine clean-split and pool changes, so they are descriptive, not one-factor causal.</li>
+                <li><strong>Learned halting is not solved.</strong> Ponder-style + aux reached <strong>74.3% raw IID</strong> (74.0% non-coincident) but used <strong>~9.7 loops vs 4.5 needed</strong>, cost <strong>~2.04× IID FLOPs</strong>, and did worse on genuine OOD (55.5% / 45.3%); Halt-BCE learned <strong>99.8% exact IID halting</strong> but answered only <strong>43.8%</strong> and failed OOD horizons. No halting arm dominates the oracle-horizon baseline, and an implicit-depth pilot (K≤5 forced by m=6) was negative at this budget.</li>
+                <li><strong>Real KV caching helps far less than FLOPs predict.</strong> Cached CoT decoding matched no-cache greedy outputs on <strong>89,985 / 89,986</strong> examples (single float32 near-tie diagnosed), but real single-stream CPU speedup is only <strong>~1.3–1.5×</strong> at T=8–16 (T=0 is slower) versus analytic <strong>~4–8×</strong>. At raw 50% validity, real cached CoT still costs <strong>1.33–2.40×</strong> more than direct forward-only latency; 80% is unreached by both curves in every cell.</li>
+                <li><strong>Latent loop states are causal but tangled, and toy monitors differ.</strong> Swapping a loop-t hidden state moved answers, yet the ideal “carry the donor's current iterate” prediction held only <strong>17.1–31.4%</strong> of the time (seed means; donor continuation 48.7–53.9% at t=3). A stepwise checker caught <strong>100%</strong> of single-token CoT trace corruptions (by construction), while a state-only probe could not detect a clean donor-state patch (AUROC 0.5 by construction). No real safety or deception claim is tested.</li>
+              </ul>
+            </section>
+
+            <section class="front-panel front-panel--eli5" id="eli5-main" aria-labelledby="eli5-main-title">
+              <h2 class="front-panel-title" id="eli5-main-title">ELI5 — the whole thing in very simple words</h2>
+              <div class="eli5-body">
+                <p>Imagine solving a maze in your head. One way is to say every move out loud: “left, up, up, right…” That is <strong>chain-of-thought</strong> — writing your thinking down, step by step. Another way is to stay quiet and reuse the same little mental trick again and again until you reach the end. That is what a <strong>looped transformer</strong> tries to do: it runs the same thinking block over and over inside its hidden numbers (<strong>latent space</strong>) before giving one final answer.</p>
+                <p>We built tiny toy brains and gave them small puzzles. In the arrow game, you see six arrows (for example, 3 → 5 and 5 → 2), a starting number, and how many arrows to follow. The quiet looped brain learned to follow the arrows in its head: it got about 6 out of 10 right even on longer chains than it practiced. The “talk-it-out” brain got almost every practice-style puzzle right, but when the chains got longer and it had to write out many steps, its answers got shaky.</p>
+                <p>The quiet brain also gave more different valid answers and used less computer work per answer in one toy test — but not always, and not by a huge amount. And being quiet has a catch: you cannot see the steps. The talk-it-out brain leaves a trail we can check; the quiet brain needed special guesswork tools just to read part of what it was doing.</p>
+                <p>Finally, this does <strong>not</strong> mean computers are about to explode in intelligence. Reusing one thinking block is like using the same tool several times — helpful and sometimes cheaper, but not a magic new brain. The puzzles were made up and very small, and the real world is much messier.</p>
+                <p><strong>Phase 3, even simpler:</strong> When we gave the brain brand-new arrow maps, the main results mostly held. We then asked the quiet brain to decide for itself when to stop. It mostly couldn't: one version stopped almost immediately, another always took about ten steps and cost twice as much, and a supervised version stopped at the right time on practice sizes but gave many wrong answers and failed on longer ones. We also built the real “fast memory” for writing out steps; it matched the slow version almost perfectly but was only ~1.3–1.5× faster, not 5–8×, because this brain is so tiny that Python overhead dominates. Swapping hidden thoughts between examples gave a mix of both stories rather than a clean pointer — latent thoughts are real but tangled. None of this proves learned stopping is impossible; these tiny models, objectives, and budgets just weren't enough.</p>
+                <section class="eli5-phase3" id="eli5-phase3" aria-labelledby="eli5-phase3-title">
+                  <h3 class="eli5-phase3-title" id="eli5-phase3-title">ELI5 — the latest Phase 3 findings in plain words</h3>
+                  <p class="eli5-phase3-intro">Think of the model as a tiny brain solving arrow puzzles: you see six arrows, a starting number, and how many arrows to follow.</p>
+                  <ol class="eli5-phase3-points">
+                    <li><strong>It still can’t tell when to stop on its own.</strong> We asked the quiet, loop-reusing brain to decide for itself when it had thought enough. One version basically gave up after one step. Another took about ten steps whether it needed them or not, so it did twice the work. A more supervised version stopped at the right time on practice puzzles, but often got the answer wrong and had no idea how long to think on longer ones. So we can tell the brain “run this many loops”; it hasn’t learned to decide that for itself.</li>
+                    <li><strong>The main result held up on brand-new puzzles.</strong> We made sure the test puzzles used arrow maps the brain had never seen during practice. The best quiet brain still did best among the quiet brains, and the “say every step out loud” brain dropped from almost perfect to about <strong>93%</strong> and stayed weak on longer chains. So the earlier result wasn’t just memorising the practice maps — though some scores did fall.</li>
+                    <li><strong>Real “fast memory” helped much less than the math suggested.</strong> For the talk-it-out brain, we built a real cache so it didn’t have to reread everything after every word. It gave the same answer on <strong>89,985 of 89,986</strong> tries, but it was only about <strong>1.3–1.5 times faster</strong> at longer answers, not the <strong>4–8 times</strong> the arithmetic suggested. This brain is so tiny that Python overhead costs more than the math. At 50% correct, cached talk-it-out was still about <strong>1.3–2.4 times slower</strong> than the quiet one-shot brain.</li>
+                    <li><strong>You can swap its hidden thoughts, and it gets confused like a mix of two stories.</strong> When we swapped the quiet brain’s hidden “current thought” mid-puzzle with a thought from another puzzle, its answer changed — but it behaved like a blend of both puzzles, not like a clean pointer being moved. A simple checker reading written steps caught every tampered step in our toy setup; a checker looking only at the hidden thought couldn’t, because the swapped thought was itself a normal thought from another puzzle. Hidden thoughts are real, but tangled.</li>
+                    <li><strong>A harder “stop when you reach the target” puzzle mostly failed.</strong> We also tried a simpler-sounding puzzle with no step count given: follow the arrows until you hit the target, then report how many steps it took. The tiny brain didn’t learn it well. That test was small and limited, so it doesn’t prove it’s impossible.</li>
+                  </ol>
+                  <p class="eli5-phase3-bottom"><strong>Bottom line:</strong> looping genuinely helps a little, but these tiny models still don’t know when to stop, their measured speedups are much smaller than the FLOP arithmetic suggests, and their hidden thoughts are harder to inspect. It’s a useful map of what these small looping networks can and can’t do — not proof that AI is about to explode.</p>
+                </section>
+              </div>
+            </section>
+          </div>
+
+          <div class="keywords" aria-label="Keywords">
+            <span class="kw-label">Keywords</span>
+            <span class="kw">weight tying</span>
+            <span class="kw">latent reasoning</span>
+            <span class="kw">looped Transformers</span>
+            <span class="kw">chain-of-thought</span>
+            <span class="kw">compositional generalisation</span>
+            <span class="kw">mechanistic interpretability</span>
+          </div>
+
+          <section class="guide-box" aria-labelledby="guide-title">
+            <span class="label" id="guide-title">How to read this paper</span>
+            <p class="small" style="margin-bottom:0">Every substantive statement is tagged by the kind of warrant it carries. The tags are deliberately strict: an empirical result comes from a specified trained model and protocol; a toy is not evidence about models; an unsupplied legacy slot implies no result.</p>
+            <div class="guide-grid">
+              <div class="guide-item">
+                <span class="chip theorem">Theorem</span>
+                <p><strong>Proved mathematical claim.</strong> {% if theory.loaded %}A statement proved on paper under its stated assumptions. The {{ facts.theory_count }} Phase 2 items in §6.1{% if facts.p3_enabled %} and {{ facts.p3_theory_count }} Phase 3 items in §7.1 ({{ facts.theory_total_count }} proof cards total){% endif %} are proved; proof-only general claims are not machine-checked.{% else %}A general statement with a proof in the Phase 2 proof atlas, including its assumptions. None are populated in this preview.{% endif %}</p>
+              </div>
+              <div class="guide-item">
+                <span class="chip checked">Machine-checked</span>
+                <p><strong>Finite claim checked by an artifact.</strong> {% if theory.loaded %}check_theory.py checks finite instances, exact counts and numerical spot cases (19/19 checks passed, C01–C19){% if facts.p3_enabled %}; check_phase3_theory.py checks the Phase 3 addendum (8/8 checks passed, D01–D08){% endif %}. Each card separates that scope from the proof-only general statement; “finite check passed” is never a badge for the universal quantifier.{% else %}A bounded claim checked by a named artifact; the verification pointer must travel with the badge. Reserved for Phase 2.{% endif %}</p>
+              </div>
+              <div class="guide-item">
+                <span class="chip empirical">Empirical</span>
+                <p><strong>Measured outcome.</strong> A result tied to a model, task, seed and protocol. Phase 1 is a single-seed official run (geometry, colouring, diversity, final-layer probes); Phase 2 adds three-seed pointer-chasing runs on one shared dataset, seed-0 loop-state diagnostics, and a three-seed colouring replication; Phase 3 adds the audited official 3-seed clean table-disjoint benchmark and learned-halting study, measured real KV-cache CPU latency, and toy causal-monitoring and implicit-depth pilots. Seed SDs/ranges over three seeds are descriptive, not confidence intervals.</p>
+              </div>
+              <div class="guide-item">
+                <span class="chip toy">Illustrative toy</span>
+                <p><strong>Deterministic or seeded construction.</strong> A mathematical laboratory that clarifies an object or caveat; it is not evidence about trained Transformer behaviour.</p>
+              </div>
+              <div class="guide-item" style="grid-column:1 / -1">
+                {% if phase2.lab_notebook.loaded %}
+                <span class="chip done">Integrated</span>
+                <p><strong>All planned workstreams integrated.</strong> Both chronological lab notebooks are rendered in §10.3 (Phase 2 hand-off chronology and Phase 3 final continuation, with validation ledgers, decisions, reproducibility and limitations), with no provisional placeholder. {% if p2.evidence.stretch %}The exploratory D4 stretch in §6.6 and the implicit-depth pilot in §7.5 remain clearly separated from the official results;{% endif %} no real misalignment, safety, frontier-scale or forecasting claim is supported by the evidence assembled here.</p>
+                {% else %}
+                <span class="chip pending">Pending</span>
+                <p><strong>Reserved slot, no claim.</strong> Only the full chronological lab notebook remains pending. {% if p2.evidence.stretch %}The exploratory D4 stretch in §6.6 is supplied and labelled as single-seed exploratory evidence, clearly separated from the official results;{% else %}The optional <span class="mono">results/phase2/stretch/</span> slot remains reserved and no claim depends on it;{% endif %} the lab-notebook placeholder in §10.3 carries no implied empirical finding.</p>
+                {% endif %}
+              </div>
+            </div>
+          </section>
+
+          <section class="roadmap-box" aria-labelledby="roadmap-title">
+            <span class="label" id="roadmap-title">{% if p3.enabled %}Phase 2 + Phase 3 integration roadmap{% else %}Phase 2 integration roadmap{% endif %}</span>
+            <p class="roadmap-intro">{% if p2.evidence.results and p2.evidence.replication and p2.evidence.diagnostics %}Theory, literature, pointer-chasing results, loop-state diagnostics, the colouring replication{% if p2.evidence.stretch %}, the exploratory D4 stretch{% endif %}{% if phase2.lab_notebook.loaded %} and the chronological lab notebooks{% endif %} have all been integrated from artifact files through <span class="mono">phase2_manifest.json</span>.{% if phase2.lab_notebook.loaded %} No planned workstream is outstanding.{% else %} The lab notebook and the optional stretch slot are the only reserved items remaining.{% endif %}{% if p3.enabled %} <strong>Phase 3 final edition:</strong> the theory addendum, real-cost lab, causal monitoring, implicit-depth pilot and official 3-seed clean-split + learned-halting run are loaded from audited Phase 3 artifacts; all Phase 3 workstreams are {{ 'pending' if p3.official.pending else 'integrated' }} (see §7).{% endif %}{% elif theory.loaded and literature.loaded %}Theory and references are integrated as a partial Phase 2 preview. Empirical results, replication and diagnostics remain pending for the final single-file atlas.{% else %}This preview is the framework, not the finished Phase 2 monograph. Artifact groups are still pending and will replace the placeholders in the final single-file atlas:{% endif %}</p>
+            <div class="roadmap-grid">
+              <a class="roadmap-card" href="#sec-6-1">
+                <span class="rc-top"><span class="rc-title">Theory &amp; proof atlas</span>{% if theory.loaded %}<span class="chip done">Integrated</span>{% else %}<span class="chip pending">Pending</span>{% endif %}</span>
+                <span class="rc-desc">{% if theory.loaded %}{{ facts.theory_count }} proof cards from <span class="mono">phase2/theory/proofs.json</span>, with proof-only / finite-check separation, checker result and exhibit cross-links.{% else %}Proof cards from <span class="mono">phase2/theory/proofs.json</span>, with machine-check records and widget hints.{% endif %}</span>
+              </a>
+              <a class="roadmap-card" href="#sec-6-2">
+                <span class="rc-top"><span class="rc-title">Results, diagnostics &amp; replication</span>{% if p2.evidence.results and p2.evidence.replication and p2.evidence.diagnostics %}<span class="chip done">Integrated</span>{% else %}<span class="chip pending">Pending</span>{% endif %}</span>
+                <span class="rc-desc">{% if p2.evidence.results and p2.evidence.replication and p2.evidence.diagnostics %}{{ p2.facts.p2_n_runs }} pointer-chasing runs (3 seeds), seed-0 loop-state diagnostics with a trajectory explorer, a 3-seed colouring replication with cache-aware cost sensitivity{% if p2.evidence.stretch %}, and an exploratory single-seed D4 stretch.{% else %}.{% endif %}{% else %}Pointer-chasing tables/figures, loop-state diagnostics, three-seed replication and cache-aware cost sensitivity.{% endif %}</span>
+              </a>
+              <a class="roadmap-card" href="#sec-9">
+                <span class="rc-top"><span class="rc-title">Literature &amp; references</span>{% if literature.loaded %}<span class="chip done">Integrated</span>{% else %}<span class="chip pending">Pending</span>{% endif %}</span>
+                <span class="rc-desc">{% if literature.loaded %}{{ facts.reference_count }} verified references and a themed related-work synthesis; every citation resolves to a reference anchor.{% else %}Verified citations to anchor the background synthesis and reference list.{% endif %}</span>
+              </a>
+              {% if p3.enabled %}
+              <a class="roadmap-card" href="#sec-7">
+                <span class="rc-top"><span class="rc-title">Phase 3: clean split, halting, costs &amp; monitoring</span>{% if p3.evidence.official %}<span class="chip done">Integrated</span>{% else %}<span class="chip pending">Official pending</span>{% endif %}</span>
+                <span class="rc-desc">{% if p3.evidence.official %}{{ p3.official.official_facts.n_runs }} official clean-split runs (3 seeds) with learned halting, trace metrics and clean-vs-Phase-2 comparison; real KV-cache parity and CPU latency lab; toy causal patching/corruption monitoring; exploratory implicit-depth negative pilot; {{ facts.p3_theory_count }} proofs.{% else %}Design and pilot for the clean table-disjoint benchmark, real-cost lab, causal monitoring and implicit-depth pilot; official clean-split results pending.{% endif %}</span>
+              </a>
+              {% endif %}
+              <a class="roadmap-card" href="#sec-10-3">
+                <span class="rc-top"><span class="rc-title">Lab notebooks &amp; provenance</span>{% if phase2.lab_notebook.loaded and p3.lab_notebook.loaded %}<span class="chip done">Integrated</span>{% elif phase2.lab_notebook.loaded %}<span class="chip done">Phase 2 loaded</span>{% else %}<span class="chip pending">Provisional</span>{% endif %}</span>
+                <span class="rc-desc">{% if phase2.lab_notebook.loaded %}The Phase 2 chronology (8 dated entries) and validation ledger{% if p3.lab_notebook.loaded %} plus the Phase 3 continuation notebook (7 entries, final build status, ledger, reproducibility and limitations){% endif %} are rendered in §10.3 alongside artifact provenance.{% else %}Provisional provenance for all integrated artifacts; full chronological research notes remain pending.{% endif %}</span>
+              </a>
+            </div>
+            {% if p3.enabled %}
+            <div class="p3-front-note" id="p3-front-status">
+              <div class="p3-front-head">
+                <span class="chip done">Phase 3 Final Atlas</span>
+                <strong>Integrated in this edition:</strong> official clean-split + learned halting, theory addendum, real-cost lab, causal monitoring, implicit-depth pilot and Phase 3 lab notebook.
+                {% if p3.official.pending %}<span class="chip pending">Official Phase 3 run pending</span>{% else %}<span class="chip done">Official Phase 3 run integrated</span>{% endif %}
+              </div>
+              <p class="p3-front-line">{% if p3.official.pending %}The official 3-seed clean-split + learned-halting run (<span class="mono">results/phase3/official/summary.json</span>) is still in progress; §7.2 shows the design and a separately labelled single-seed pilot only, and no official Phase 3 numbers are claimed.{% else %}The audited official 3-seed clean-split + learned-halting results ({{ p3.official.official_facts.n_runs }} runs) are loaded from <span class="mono">results/phase3/official/summary.json</span>; §7.2 reports baselines, CoT trace metrics, halting, clean-vs-Phase-2 deltas and the active halting/compute explorer.{% endif %}</p>
+              <p class="p3-front-links"><a href="#sec-7-1">7.1 Theory addendum ({{ facts.p3_theory_count }} items)</a> · <a href="#sec-7-2">7.2 Clean split &amp; learned halting</a> · <a href="#sec-7-3">7.3 Real-cost lab</a> · <a href="#sec-7-4">7.4 Causal monitoring</a> · <a href="#sec-7-5">7.5 Implicit-depth pilot</a></p>
+            </div>
+            {% endif %}
+          </section>
+        </div>
+
+        {% include "sections/01_intro.html.j2" %}
+        {% include "sections/02_background.html.j2" %}
+        {% include "sections/03_methods.html.j2" %}
+        {% include "sections/04_results.html.j2" %}
+        {% include "sections/05_exhibits.html.j2" %}
+        {% include "sections/06_phase2.html.j2" %}
+        {% if p3.enabled %}{% include "sections/07_phase3.html.j2" %}{% endif %}
+        {% include "sections/07_discussion.html.j2" %}
+        {% include "sections/08_references.html.j2" %}
+        {% include "sections/09_appendix.html.j2" %}
+      </article>
+
+      <footer class="site-footer">
+        <div class="footer-row">
+          <p><strong>Latent Loops, Written Thoughts, and the Geometry of Reasoning: A Mathematical &amp; Mechanistic Atlas</strong> — {% if p3.enabled %}Phase 3 Final Atlas{% if p3.official.pending %} (official clean-split run pending){% endif %}{% else %}Phase 2 {% if phase2.lab_notebook.loaded %}final atlas{% else %}preview build{% endif %}{% endif %}, generated {{ build_time }} from verified Phase 1 official artifacts{% if theory.loaded and literature.loaded %}, the finalized {{ facts.theory_count }}-item Phase 2 proof atlas{% if facts.p3_enabled %} plus the {{ facts.p3_theory_count }}-item Phase 3 addendum ({{ facts.theory_total_count }} proof cards total){% endif %} and {{ facts.reference_count }} verified references{% endif %}{% if p2.evidence.results and p2.evidence.replication and p2.evidence.diagnostics %}, official Phase 2 pointer-chasing results, seed-0 diagnostics and the three-seed colouring replication{% endif %}{% if p2.evidence.stretch %}, an exploratory single-seed D4 stretch{% endif %}{% if p3.enabled %}{% if p3.evidence.official %}, the audited official Phase 3 clean-split + learned-halting 3-seed results ({{ p3.official.official_facts.n_runs }} runs){% endif %}, the real-cost lab, causal monitoring and exploratory implicit-depth pilot{% endif %}{% if phase2.lab_notebook.loaded %}, and the integrated chronological lab notebooks{% endif %}. {% if p2.evidence.results and p2.evidence.replication and p2.evidence.diagnostics %}{% if p3.enabled and p3.evidence.official %}All planned Phase 1–3 workstreams are integrated; the official Phase 3 clean-split + learned-halting run is loaded and validated, with no pending placeholder remaining.{% elif phase2.lab_notebook.loaded %}All planned Phase 2 workstreams are integrated.{% else %}Only the full lab notebook remains pending.{% endif %}{% if p3.enabled and p3.official.pending %} Phase 3 pre-official workstreams are loaded; the official clean-split + learned-halting run is pending.{% endif %}{% elif theory.loaded and literature.loaded %}Empirical Phase 2 results, replication, diagnostics and full lab notes remain pending.{% else %}Phase 2 slots are pending.{% endif %}</p>
+          <p><a href="#top">Back to top ↑</a></p>
+        </div>
+        <p>Single-file offline HTML: Plotly {{ facts.plotly_py_version }} (plotly.js v{{ facts.plotly_js_version }}) and MathJax {{ facts.mathjax_version }} are inlined; no network requests are needed. Data lineage: <span class="mono">results/default/summary.json</span> ({{ facts.summary_sha }}…){% if theory.loaded %} · <span class="mono">phase2/theory/proofs.json</span> ({{ facts.theory_sha }}…){% endif %}{% if literature.loaded %} · <span class="mono">phase2/literature/references.json</span> ({{ facts.literature_sha }}…){% endif %}{% if p2.evidence.results %} · <span class="mono">results/phase2/official/summary.json</span>{% endif %}{% if p2.evidence.replication %} · <span class="mono">replication_summary.json</span> + <span class="mono">kv_sensitivity.json</span>{% endif %}{% if p2.evidence.diagnostics %} · <span class="mono">results/phase2/official/diagnostics/</span>{% endif %}{% if p2.evidence.stretch %} · <span class="mono">results/phase2/stretch/summary.json</span> (exploratory){% endif %}{% if phase2.lab_notebook.loaded %} · <span class="mono">phase2/LAB_NOTEBOOK.md</span> ({{ lab_notebook_meta.sha256[:12] }}…){% endif %}{% if p3.enabled %} · <span class="mono">phase3/theory/proofs_phase3.json</span>{% if p3.evidence.cost %} · <span class="mono">results/phase3/cost/latency_summary.json</span>{% endif %}{% if p3.evidence.monitoring %} · <span class="mono">results/phase3/monitoring/monitoring_summary.json</span>{% endif %}{% if p3.evidence.implicit %} · <span class="mono">results/phase3/implicit/summary.json</span>{% endif %}{% if p3.evidence.official %} · <span class="mono">results/phase3/official/summary.json</span> ({{ p3.official.official_sha256[:12] }}…){% else %} · official Phase 3 summary pending{% endif %}{% if p3.lab_notebook.loaded %} · <span class="mono">phase3/LAB_NOTEBOOK_PHASE3.md</span> ({{ p3_lab_notebook_meta.sha256[:12] }}…){% endif %}{% endif %}.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Inlined data and libraries: the file is self-contained and offline-capable. -->
+  <script type="application/json" id="paper-figures">{{ figures_json|safe }}</script>
+  <script type="application/json" id="p2-trajectory-data">{% if p2.trajectory_json %}{{ p2.trajectory_json|safe }}{% endif %}</script>
+  <script type="application/json" id="p2-comparison-data">{% if p2.comparison_json %}{{ p2.comparison_json|safe }}{% endif %}</script>
+  {% if p3.enabled %}
+  <script type="application/json" id="p3-cost-data">{% if p3.cost %}{{ p3.cost.payload_json|safe }}{% endif %}</script>
+  <script type="application/json" id="p3-monitoring-data">{% if p3.monitoring %}{{ p3.monitoring.payload_json|safe }}{% endif %}</script>
+  {% if p3.evidence.official %}<script type="application/json" id="p3-halting-data">{{ p3.official.halting_payload_json|safe }}</script>{% endif %}
+  {% endif %}
+  <script>
+    window.ATLAS_FIGURES = JSON.parse(document.getElementById("paper-figures").textContent);
+  </script>
+  <script>
+{{ assets.plotly_js|safe }}
+  </script>
+  <script>
+{{ assets.mathjax_js|safe }}
+  </script>
+  <script>
+{{ assets.charts_js|safe }}
+  </script>
+  <script>
+{{ assets.exhibits_js|safe }}
+  </script>
+  <script>
+{{ assets.trajectory_js|safe }}
+  </script>
+  <script>
+{{ assets.comparison_js|safe }}
+  </script>
+  {% if p3.enabled %}
+  <script>
+{{ assets.phase3_js|safe }}
+  </script>
+  {% endif %}
+  <script>
+{{ assets.paper_js|safe }}
+  </script>
+</body>
+</html>

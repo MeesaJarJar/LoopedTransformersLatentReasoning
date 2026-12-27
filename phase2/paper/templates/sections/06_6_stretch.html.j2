@@ -1,0 +1,59 @@
+{% from "macros.html.j2" import data_table, plot_card with context %}
+  <div class="prose">
+    <h3 id="sec-6-6"><span class="subsec-num">6.6</span>Exploratory stretch: D4 group-word reduction <span class="chip toy">Exploratory · single seed</span></h3>
+  </div>
+{% if p2.evidence.stretch and p2.stretch %}
+  <div class="prose">
+    <div class="callout callout--warn" id="stretch-scope-callout">
+      <span class="callout-label">Exploratory only · not part of the official Phase 2 study</span>
+      <p>This compact stretch probe tests whether the group structure behind the Phase 1 geometry task (the dihedral group \(D_4\)) supports a different kind of latent iteration: reducing a word of \(D_4\) generators. It is a <strong>single-seed</strong> exploratory pilot (seed {{ p2.facts.stretch_seed }}, CPU), with no multi-seed variance estimates, a non-uniform split forced by the finite word universe, and a post-hoc calibrated training schedule. It is reported here as a tentative, mixed signal and does not alter any conclusion from the official pointer-chasing or colouring studies.</p>
+    </div>
+
+    <p><strong>Task and connection to §6.1.</strong> The \(D_4\) group (order {{ p2.facts.stretch_group_order }}) is the same {{ p2.facts.stretch_group_order }}-element rotation/reflection group used for the geometry analogy in Sections 3–4, imported from <span class="mono">src/tasks_geometry.py</span>. A word \([g_1,\ldots,g_L]\) means apply \(g_1\), then \(g_2\), …, then \(g_L\): \(x_0 = I\) and \(x_t = g_t \circ x_{t-1}\); the target is \(x_L\). The operation is non-commutative ({{ p2.facts.stretch_d4_noncomm }}), so a model cannot reorder generators. Inputs are tokenized as <span class="mono">BOS WORD g1 … gL QUERY</span> in a {{ p2.facts.stretch_vocab_size }}-token vocabulary; direct models output one group element, while CoT emits the intermediate products, an <span class="mono">ANSWER_MARK</span>, and the final element. The closure/associativity/identity/inverse checks pass exhaustively ({{ p2.facts.stretch_d4_pairs }} group pairs, {{ p2.facts.stretch_d4_assoc }} associativity triples). Models use \(d_{\mathrm{model}} = {{ p2.facts.stretch_d_model }}\), {{ p2.facts.stretch_n_heads }} heads, \(d_{\mathrm{ff}} = {{ p2.facts.stretch_d_ff }}\), fixed sinusoidal positional and loop-step encodings (<span class="mono">loop_enc_scale = {{ p2.facts.stretch_loop_enc_scale }}</span>), and five conditions: <span class="mono">looped_adaptive</span> (oracle-horizon \(t = L\)), <span class="mono">looped_adaptive_aux</span> (same plus training-only partial-product readout supervision), <span class="mono">looped_r8</span> (fixed 8 loops), <span class="mono">std_c_r8</span> (8 untied blocks), and <span class="mono">cot_l2</span> (2-block standard CoT). As in §6.2, the artifact's “adaptive” condition name denotes oracle-horizon / k-conditioned looping supplied by the prompt length; no halting is learned, and aux readouts are used only in training.</p>
+
+    <p><strong>Data split and calibration deviations, stated explicitly.</strong> The literal brief asked for uniform lengths \(L \in \{1,2,3,4\}\) and {{ p2.facts.stretch_train_size }} training words plus {{ p2.facts.stretch_eval_size }} disjoint IID words, but the \(L \le 4\) universe contains only 8 words of length 1 and 64 of length 2 ({{ p2.facts.stretch_universe }} total). The feasible deterministic split therefore uses {{ p2.facts.stretch_hist_train }} for train (n = {{ p2.facts.stretch_train_size }}) and {{ p2.facts.stretch_hist_iid }} for IID (n = {{ p2.facts.stretch_eval_size }}), leaving {{ p2.facts.stretch_universe_unused }} L=4 words unused; OOD_MID uses {{ p2.facts.stretch_hist_mid }} and OOD_LONG uses {{ p2.facts.stretch_hist_long }} (all balanced by length, all overlaps and within-split duplicates zero). The IID overall score is dominated by L=4 ({{ p2.facts.stretch_aa_unseen_L4 }} of {{ p2.facts.stretch_eval_size }} examples are unseen L=4 words), and L=1/L=2 cells have only 4/32 examples. On calibration: the initial {{ p2.facts.stretch_initial_direct_epochs }}/{{ p2.facts.stretch_initial_cot_epochs }}-epoch schedule (preserved under <span class="mono">results/phase2/stretch/calibration/s30/</span>) left every condition near chance (IID: direct {{ p2.facts.stretch_initial_direct_iid }}, aux {{ p2.facts.stretch_initial_aux_iid }}, CoT {{ p2.facts.stretch_initial_cot_iid }}); the final run uses a post-hoc calibrated {{ p2.facts.stretch_direct_epochs }} direct epochs / {{ p2.facts.stretch_cot_epochs }} CoT epochs on the same seed. This is a documented exploratory schedule extension, not a pre-registered test. The final run took {{ p2.facts.stretch_wall_min }} min ({{ p2.facts.stretch_wall_s }} s) on {{ p2.facts.stretch_device }}; with calibration the total was about {{ p2.facts.stretch_total_incl_min }} min CPU; {{ p2.facts.stretch_tests }} stretch tests pass ({{ p2.facts.stretch_combined_tests }} combined with the existing Phase 2 suite).</p>
+  </div>
+
+  {% if p2.tables.phase2_stretch_headline %}
+  {{ data_table(p2.tables.phase2_stretch_headline) }}
+  {% endif %}
+
+  <figure class="figure-wide" id="fig-16">
+    <div class="chart-grid">
+      {{ plot_card("fig-p2-stretch", "Exploratory D4 stretch: accuracy by word length L (single seed)", "Line chart of accuracy by word length L from 1 to 8 for five D4 word-reduction conditions in a single-seed exploratory pilot, with IID L1-4, OOD_MID L5-6 and OOD_LONG L7-8 separated and chance at 12.5 percent.") }}
+    </div>
+    <figcaption class="figcaption"><span class="fig-label">Figure 16.</span> Exploratory D4 word-reduction stretch (single seed, not part of the official Phase 2 study): accuracy by word length \(L\) for the five conditions. L=1–4 is IID (n = {{ p2.facts.stretch_iid_L1_n }} / {{ p2.facts.stretch_iid_L2_n }} / {{ p2.facts.stretch_iid_L3_n }} / {{ p2.facts.stretch_iid_L4_n }}), L=5–6 is OOD_MID (n={{ p2.facts.stretch_mid_L5_n }}/{{ p2.facts.stretch_mid_L6_n }}), L=7–8 is OOD_LONG (n={{ p2.facts.stretch_long_L7_n }}/{{ p2.facts.stretch_long_L8_n }}); the dotted line marks the {{ p2.facts.stretch_chance }} chance level. <span class="mono">looped_adaptive_aux</span> is perfect through L=4 and reaches {{ p2.facts.stretch_aa_mid5 }} at L=5 before collapsing at L=6 ({{ p2.facts.stretch_aa_mid6 }}) and to chance for L≥7. CoT is strong at L=4 but weak at shorter IID lengths and OOD; single-seed cells are noisy.</figcaption>
+  </figure>
+
+  {% if p2.tables.phase2_stretch_by_length %}
+  {{ data_table(p2.tables.phase2_stretch_by_length) }}
+  {% endif %}
+
+  <div class="prose">
+    <p><strong>Reading the stretch signal — mixed / partial positive.</strong> <span class="mono">looped_adaptive_aux</span> learns all IID lengths perfectly ({{ p2.facts.stretch_aa_iid }} overall and macro-by-L, including all {{ p2.facts.stretch_aa_unseen_L4 }} unseen L=4 words; its supervised loop-state readout is {{ p2.facts.stretch_aa_readout_iid }} at t=1..4 on IID), extrapolates one length step to L=5 ({{ p2.facts.stretch_aa_mid5 }}), and then collapses at L=6 ({{ p2.facts.stretch_aa_mid6 }}) and to chance for L=7–8 ({{ p2.facts.stretch_aa_long7 }} / {{ p2.facts.stretch_aa_long8 }}, overall {{ p2.facts.stretch_aa_long }}); OOD_MID overall is {{ p2.facts.stretch_aa_mid }}. The other direct conditions are weak: <span class="mono">looped_adaptive</span> reaches {{ p2.facts.stretch_ad_iid }} IID / {{ p2.facts.stretch_ad_mid }} OOD_MID / {{ p2.facts.stretch_ad_long }} OOD_LONG; <span class="mono">std_c_r8</span> {{ p2.facts.stretch_stdc_iid }} / {{ p2.facts.stretch_stdc_mid }} / {{ p2.facts.stretch_stdc_long }}; and <span class="mono">looped_r8</span> {{ p2.facts.stretch_l8_iid }} / {{ p2.facts.stretch_l8_mid }} / {{ p2.facts.stretch_l8_long }} ({{ 'collapsed to the constant output ELEM(' + p2.facts.stretch_l8_const_elem + ')' if p2.facts.stretch_l8_constant == 'yes' else 'near chance' }}). CoT reaches {{ p2.facts.stretch_cot_iid }} IID final accuracy, and its IID trace is almost perfect ({{ p2.facts.stretch_cot_full }} full exact, {{ p2.facts.stretch_cot_step }} step accuracy), but final answers fail on short IID lengths (L=1 {{ p2.facts.stretch_cot_L1 }} with n={{ p2.facts.stretch_cot_L1_n }}, L=2 {{ p2.facts.stretch_cot_L2 }}, L=3 {{ p2.facts.stretch_cot_L3 }}, L=4 {{ p2.facts.stretch_cot_L4 }}) and OOD collapses ({{ p2.facts.stretch_cot_mid }} OOD_MID, {{ p2.facts.stretch_cot_long }} OOD_LONG) with early voluntary markers (mean trace {{ p2.facts.stretch_cot_mid_trace }} vs {{ p2.facts.stretch_cot_mid_true_trace }} needed on OOD_MID; {{ p2.facts.stretch_cot_long_trace }} vs {{ p2.facts.stretch_cot_long_true_trace }} on OOD_LONG). On OOD_LONG the non-empty prefix exact rate is {{ p2.facts.stretch_cot_long_nonempty_prefix }}, while the all-prefix figure of {{ p2.facts.stretch_cot_long_all_prefix }} is inflated by empty traces; {{ p2.facts.stretch_cot_long_early }} emit early markers and full-chain exact is {{ p2.facts.stretch_cot_long_full }}. {{ p2.facts.stretch_cot_t16_note }} The tentative signal is therefore not “latent loops solve D4 words”: it is that <em>training-only partial-product readout supervision helps a k-conditioned loop learn short group words and one-length extrapolation, but the learned procedure still collapses on longer compositions, and a better CoT trace does not guarantee a length-generalising final answer.</em> With one seed, a tiny model, a post-hoc schedule and a non-uniform split, this remains exploratory.</p>
+  </div>
+
+  <div class="prose">
+    <div class="stretch-slot" id="stretch-slot">
+      <div class="stretch-head">
+        <div>
+          <span class="traj-kicker">Optional stretch artifact · supplied</span>
+          <h4>Provenance · <span class="mono">results/phase2/stretch/</span></h4>
+        </div>
+        <span class="chip done">Exploratory</span>
+      </div>
+      <p>Supplied through the optional manifest key <span class="mono">stretch</span>: <span class="mono">summary.json</span> + <span class="mono">summary.md</span>, <span class="mono">data/split_meta.json</span>, <span class="mono">calibration/calibration_summary.json</span>, and <span class="mono">phase2/STRETCH_NOTES.md</span>; the preserved initial-schedule run lives under <span class="mono">calibration/s30/</span>. No claim in Sections 1–4 or 6.1–6.5 depends on this exploratory probe.</p>
+    </div>
+  </div>
+{% else %}
+  <div class="prose">
+    <div class="pending-card">
+      <div class="pending-head">
+        <h4>Exploratory stretch not supplied</h4>
+        <span class="chip pending">Reserved</span>
+      </div>
+      <p>No stretch artifact is supplied in this build. The optional slot under <span class="mono">results/phase2/stretch/</span> is reserved, no claim depends on it, and the rest of the atlas is unchanged. Malformed provided paths fail visibly when a stretch payload is supplied.</p>
+      <div class="pending-meta"><code>optional manifest key → stretch</code><span>· reserved</span></div>
+    </div>
+  </div>
+{% endif %}

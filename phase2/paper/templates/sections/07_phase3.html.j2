@@ -1,0 +1,640 @@
+{% from "macros.html.j2" import plot_card with context %}
+<section class="paper-section" id="sec-7" data-toc-section data-phase3-section>
+  <div class="section-head prose">
+    <div class="section-num">Section 7</div>
+    <h2>Phase 3 — Learned Halting, Real Costs, and Causal Monitoring</h2>
+    <p class="section-dek">The final Phase 3 pass asks whether learned halting can replace the supplied oracle horizon on a clean table-disjoint split, measures what a real KV cache actually speeds up on CPU, probes latent states with causal patching and trace corruption, and records an exploratory implicit-depth negative pilot. All Phase 3 workstreams are integrated from audited artifacts: the official 3-seed clean split + learned-halting run ({{ p3.official.official_facts.n_runs if p3.evidence.official else '—' }} runs), the real-cost lab, the toy causal-monitoring study, the implicit-depth pilot, the {{ p3.theory.count if p3.theory.loaded else 0 }}-item theory addendum and the Phase 3 continuation lab notebook.</p>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="prose">
+    <div class="callout callout--finding p3-status-banner" id="p3-preview-banner">
+      <span class="callout-label">Phase 3 Atlas · final integrated edition</span>
+      <p>{% if p3.official.pending %}<strong>Official 3-seed clean-split + learned-halting run: in progress — pending.</strong> This build is missing the official summary; the theory addendum, real-cost lab, causal monitoring and implicit pilot are integrated, while §7.2 shows the design and a separately labelled single-seed pilot only.{% else %}<strong>Official Phase 3 clean-split + learned-halting run: integrated.</strong> Loaded from <span class="mono">results/phase3/official/summary.json</span> ({{ p3.official.official_facts.name }}; {{ p3.official.official_facts.n_runs }} runs = {{ p3.official.official_facts.n_conditions }} conditions × {{ p3.official.official_facts.n_seeds }} seeds; CPU {{ p3.official.official_facts.wall_min }} min; independent audit 0 issues). See §7.2 for baseline, halting, compute, clean-vs-Phase-2 comparison and the interactive halting/compute explorer.{% endif %}</p>
+      <p class="p3-small-note">Phase 3 theory checker D01–D08 {{ p3.theory.checker_passed if p3.theory.loaded else 0 }}/{{ p3.theory.checker_ids|length if p3.theory.loaded else 8 }} passed (independent re-audit PASS; cleanups applied). Cost artifact schema <span class="mono">{{ p3.cost.facts.schema if p3.evidence.cost else '—' }}</span>, quiet CPU rerun primary with shared-load robustness runs retained. All Phase 3 data are read dynamically from audited artifacts; no Phase 1 or Phase 2 research result was changed.</p>
+    </div>
+
+    <figure class="table-frame table-wide" id="table-p3-status">
+      <figcaption class="table-caption"><span class="tbl-label">Table 21.</span> Phase 3 workstream status in this final edition. All five workstreams are integrated; the official clean-split run and Phase 3 notebook are loaded from audited artifacts.</figcaption>
+      <div class="table-scroll">
+        <table class="data" aria-label="Phase 3 workstream status">
+          <thead><tr><th scope="col" class="left">Workstream</th><th scope="col" class="left">Artifact hook</th><th scope="col" class="left">Status</th><th scope="col" class="left">What is shown</th></tr></thead>
+          <tbody>
+            <tr><td class="left"><strong>Theory addendum</strong></td><td class="left"><span class="mono">phase3/theory/proofs_phase3.json</span></td><td class="left"><span class="chip done">Integrated</span></td><td class="left">{{ p3.theory.count if p3.theory.loaded else 0 }} proof cards (19 Phase 2 + 7 Phase 3 = {{ facts.theory_total_count }} total); checker D01–D08 {{ p3.theory.checker_passed if p3.theory.loaded else 0 }}/{{ p3.theory.checker_ids|length if p3.theory.loaded else 8 }}; independent re-audit PASS.</td></tr>
+            <tr><td class="left"><strong>Clean split + learned halting</strong></td><td class="left"><span class="mono">results/phase3/official/summary.json</span></td><td class="left">{% if p3.evidence.official %}<span class="chip done">Integrated</span>{% else %}<span class="chip pending">Pending — official run</span>{% endif %}</td><td class="left">{{ 'Official 3-seed baseline, CoT T=8 trace metrics, halting/compute, clean-vs-Phase-2 comparison, caveats and interactive explorer.' if p3.evidence.official else 'Design, clean-split pools, condition list, pending card and clearly labelled single-seed pilot (not official).' }}</td></tr>
+            <tr><td class="left"><strong>Real-cost lab</strong></td><td class="left"><span class="mono">results/phase3/cost/latency_summary.json</span></td><td class="left">{% if p3.evidence.cost %}<span class="chip done">Integrated</span>{% else %}<span class="chip pending">Pending</span>{% endif %}</td><td class="left">KV-cache parity verification, measured no-cache vs real cached CPU latency, analytic FLOPs, speedup comparison, matched-validity ratios and caveats (quiet CPU rerun primary).</td></tr>
+            <tr><td class="left"><strong>Causal monitoring</strong></td><td class="left"><span class="mono">results/phase3/monitoring/monitoring_summary.json</span></td><td class="left">{% if p3.evidence.monitoring %}<span class="chip done">Integrated</span>{% else %}<span class="chip pending">Pending</span>{% endif %}</td><td class="left">Toy patching outcomes/controls with pair inspector, state-only probe baseline, CoT corruption verifier/tables and hidden-probe note; no safety claim.</td></tr>
+            <tr><td class="left"><strong>Implicit-depth pilot</strong></td><td class="left"><span class="mono">results/phase3/implicit/summary.json</span></td><td class="left">{% if p3.evidence.implicit %}<span class="chip done">Exploratory</span>{% else %}<span class="chip pending">Pending</span>{% endif %}</td><td class="left">Single-seed negative/mixed pilot table and chart with mandatory feasibility/objective/caveat notes; not a headline claim.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+
+    <!-- ============================================================
+         7.1 PHASE 3 THEORY ADDENDUM
+         ============================================================ -->
+    <h3 id="sec-7-1"><span class="subsec-num">7.1</span>Phase 3 theory addendum <span class="chip {% if p3.theory.loaded %}done{% else %}pending{% endif %}">{{ '7 items · D01–D08 8/8 · re-audit PASS' if p3.theory.loaded else 'Pending' }}</span></h3>
+    {% if p3.theory.loaded %}
+    <p class="lede">Seven new results extend the Phase 2 proof atlas without changing it: four cards on halting distributions and stopping rules (including two threshold rules that are <em>not</em> equivalent), two on KV caching and latent patching, and one on clean table-disjoint evaluation.</p>
+
+    <div class="callout callout--finding" id="p3-theory-summary">
+      <span class="callout-label">Combined proof-atlas summary</span>
+      <p><strong>Phase 2 theory: {{ facts.theory_count }} proof cards</strong> (checker C01–C19, <strong>19/19</strong> passed). <strong>Phase 3 addendum: {{ p3.theory.count }} proof cards</strong> (checker D01–D08, <strong>{{ p3.theory.checker_passed }}/{{ p3.theory.checker_ids|length }}</strong> passed). <strong>Total: {{ facts.theory_total_count }} proof cards.</strong> Both sets use the same proof-card schema and keep proof-only general claims separate from finite checks.</p>
+      <div class="theory-summary-chips p3-theory-chips">
+        <span class="chip theorem">{{ p3.theory.kind_counts.get('theorem', 0) }} theorem</span>
+        <span class="chip checked">{{ p3.theory.kind_counts.get('lemma', 0) }} lemma</span>
+        <span class="chip empirical">{{ p3.theory.kind_counts.get('proposition', 0) }} propositions</span>
+        <span class="chip toy">{{ p3.theory.groups|length }} themes</span>
+      </div>
+      <p class="p3-small-note">Source: <span class="mono">phase3/theory/proofs_phase3.json</span> · SHA-256 <span class="mono">{{ facts.p3_theory_sha }}…</span> · authored notes <span class="mono">THEORY_PHASE3.md</span>, <span class="mono">CHECK_RESULTS_PHASE3.md</span>, <span class="mono">phase3/theory/README.md</span>. Checker command: <span class="mono">python phase3/theory/check_phase3_theory.py</span> — 8/8 passed, 0 failed, 0 skipped. Independent re-audit PASS; cleanups applied.</p>
+    </div>
+
+    <div class="callout callout--warn" id="p3-theory-caveat-summary">
+      <span class="callout-label">Read these scope boundaries first</span>
+      <ul>
+        <li><strong>Two threshold rules are distinct.</strong> Ponder-style inference uses the cumulative-pmf threshold <span class="mono">τ = min{t : F_t ≥ θ}</span> (P3-HALT-THRESHOLD); the Phase 3 BCE arm uses the per-step raw-hazard threshold <span class="mono">t* = min{t : q_t ≥ θ}</span> with fallback T (P3-HAZARD-THRESHOLD). They are not equivalent; do not apply cumulative-pmf identities to the BCE arm.</li>
+        <li><strong>No empirical-Ponder β-monotonicity is proved.</strong> P3-HALT-DIST(v) is a stylised linear expected-loop penalty LP over the simplex, not the nonlinear empirical Ponder objective.</li>
+        <li><strong>Clean-split 1/6 is not exact chance here.</strong> The memoriser bound equals 1/6 only under targets uniform conditional on <span class="mono">(s,k)</span>; the actual split is uniform-table + k-balanced, not conditionally label-balanced.</li>
+        <li><strong>KV and patching are scoped.</strong> P3-KV-EQUIV is lossless for an untied causal decoder with fixed absolute positions (custom tiny NumPy check D04), not weight-shared loop passes; P3-PATCH is an idealised all-states condition, while real patching changes one residual and the model re-attends to context.</li>
+        <li><strong>Target-stop is a convention.</strong> K=0 is zero-loop termination outside positive-horizon halting laws; K=1 is the allowed boundary case (T=1, λ1=1); K&gt;1 zero hazards violate strict positivity.</li>
+      </ul>
+    </div>
+
+    <div class="theory-groups" id="p3-theory-cards">
+      {% for group in p3.theory.groups %}
+      <section class="theory-group" id="{{ group.id }}" aria-labelledby="{{ group.id }}-title">
+        <header class="theory-group-head">
+          <div class="theory-group-kicker">Phase 3 addendum · Part {{ group.part }} of {{ p3.theory.groups|length }} · {{ group.cards|length }} items</div>
+          <h4 class="theory-group-title" id="{{ group.id }}-title">{{ group.title }}</h4>
+          <p class="theory-group-dek">{{ group.dek }}</p>
+        </header>
+        {% for item in group.cards %}
+        <article class="theory-card kind-{{ item.kind }}" id="theory-{{ item.id }}" data-theory-id="{{ item.id }}" data-theory-kind="{{ item.kind }}" data-theory-scope="{{ item.scope_key }}" data-theory-phase="phase3">
+          <header class="theory-card-head">
+            <div class="theory-tags">
+              <span class="theory-id">{{ item.id }}</span>
+              <span class="theory-kind kind-chip-{{ item.kind }}">{{ item.kind_label }}</span>
+              <span class="scope-chip scope--{{ item.scope_key }}">{{ item.scope_label }}</span>
+            </div>
+            <h5 class="theory-card-title">{{ item.title }}</h5>
+            <p class="theory-plain"><span class="theory-plain-label">In plain terms</span> {{ item.plain_summary }}</p>
+          </header>
+          <div class="theory-card-body">
+            <div class="theory-statement">
+              <div class="theory-label">Statement</div>
+              {{ item.statement_html|safe }}
+            </div>
+            <div class="theory-assumptions">
+              <div class="theory-label">Assumptions</div>
+              <ul>
+                {% for assumption in item.assumptions %}<li>{{ assumption }}</li>{% endfor %}
+              </ul>
+            </div>
+            <details class="theory-proof"{% if item.proof_open %} open{% endif %}>
+              <summary><span class="proof-title">Proof</span><span class="proof-meta">{% if item.proof_open %}short proof · shown by default{% else %}{{ item.proof_chars }} characters · expand proof{% endif %}</span></summary>
+              <div class="theory-proof-body">{{ item.proof_html|safe }}</div>
+            </details>
+            <div class="theory-verification">
+              <div class="theory-verification-head"><span class="theory-label">Verification scope</span><span class="scope-chip scope--{{ item.scope_key }}">{{ item.scope_label }}</span></div>
+              <p>{{ item.verification }}</p>
+            </div>
+            <div class="theory-caveat">
+              <span class="theory-caveat-label">Scope caveat</span>
+              <p>{{ item.caveat }}</p>
+            </div>
+            <div class="theory-widget-row">
+              <span class="theory-widget-label">Widget hint</span>
+              {% if item.widget.href %}<a class="theory-widget" href="{{ item.widget.href }}" data-widget-hint="{{ item.widget.hint }}">{{ item.widget.title }} <span class="widget-hint-tag">{{ item.widget.hint }}</span></a>{% else %}<span class="theory-widget theory-widget--none" data-widget-hint="{{ item.widget.hint }}">Not built in this atlas <span class="widget-hint-tag">{{ item.widget.hint }}</span></span>{% endif %}
+              <span class="theory-widget-note">{{ item.widget.note }}</span>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="callout callout--pending"><span class="callout-label">Phase 3 theory addendum pending</span><p>No Phase 3 theory JSON was supplied in this build.</p></div>
+    {% endif %}
+
+    <!-- ============================================================
+         7.2 CLEAN SPLIT + LEARNED HALTING (official 3-seed)
+         ============================================================ -->
+    <h3 id="sec-7-2"><span class="subsec-num">7.2</span>Clean table-disjoint split &amp; learned halting <span class="chip {% if p3.evidence.official %}done{% else %}pending{% endif %}">{{ 'Integrated · 3 seeds' if p3.evidence.official else 'Official run pending' }}</span></h3>
+    <p class="lede">The Phase 3 clean-split benchmark removes every table seen in training from all evaluation splits and evaluates seven conditions (five baselines plus two learned-halting heads) across three seeds on CPU. The official run, its independent audit and all corrections are complete; the single-seed 6k pilot appears only as a clearly labelled non-official provenance note below.</p>
+
+    {% if p3.official.pending %}
+    <div class="callout callout--pending p3-pending-card" id="p3-official-pending">
+      <span class="callout-label">Official 3-seed run</span>
+      <h4>Official 3-seed run in progress — pending</h4>
+      <p><span class="mono">results/phase3/official/summary.json</span> is not integrated in this build (the manifest did not supply it). This fallback card appears only when the official summary is absent; the final manifest loads it. The design, clean-split metadata and separately boxed single-seed pilot are shown below.</p>
+    </div>
+    {% endif %}
+
+    <div class="p3-split-pools" id="p3-pool-hashes">
+      <div class="p3-pool-card">
+        <span class="p3-kicker">Clean table-disjoint split · official metadata</span>
+        <h4 id="p3-clean-split-title">Pools, sizes and hashes</h4>
+        <p>Dataset schema <span class="mono">{{ p3.official.pool_info.schema or 'phase3-clean-table-disjoint-v1' }}</span> · <span class="mono">{{ "{:,}".format(p3.official.pool_info.n_tables) if p3.official.pool_info.n_tables else '46,656' }}</span> tables (m=6) · train pool <strong>{{ "{:,}".format(p3.official.pool_info.train_pool_size) if p3.official.pool_info.train_pool_size else '—' }}</strong> · eval pool <strong>{{ "{:,}".format(p3.official.pool_info.eval_pool_size) if p3.official.pool_info.eval_pool_size else '—' }}</strong> · pool seed <span class="mono">{{ p3.official.pool_info.pool_seed or '—' }}</span>. Requested sizes: <strong>{{ "{:,}".format(p3.official.pool_info.train_size) if p3.official.pool_info.train_size else '—' }} train</strong> and <strong>{{ "{:,}".format(p3.official.pool_info.eval_size_iid) if p3.official.pool_info.eval_size_iid else '—' }} per eval split</strong> (IID / OOD_MID / OOD_LONG). Train↔eval table IDs and all prompt keys are disjoint; the eval splits share the common eval pool with disjoint k ranges (eval–eval table overlap is informational only: {{ p3.official.official_facts.eval_eval_overlap_text if p3.evidence.official else '236 / 227 / 221' }}).</p>
+        <dl class="kv-grid p3-hash-grid">
+          <dt>Train-pool SHA-256</dt><dd class="mono">{{ p3.official.pool_info.train_pool_sha256 or '—' }}</dd>
+          <dt>Eval-pool SHA-256</dt><dd class="mono">{{ p3.official.pool_info.eval_pool_sha256 or '—' }}</dd>
+          {% if p3.official.config_sha256 %}<dt>Config SHA-256</dt><dd class="mono">{{ p3.official.config_sha256 }}</dd>{% endif %}
+          {% if p3.official.clean_split_meta_sha256 %}<dt>Split-meta SHA-256</dt><dd class="mono">{{ p3.official.clean_split_meta_sha256 }}</dd>{% endif %}
+          {% if p3.evidence.official %}<dt>Official summary SHA-256</dt><dd class="mono">{{ p3.official.official_sha256 }}</dd>{% endif %}
+        </dl>
+      </div>
+    </div>
+
+    <figure class="table-frame table-wide" id="table-p3-clean-split">
+      <figcaption class="table-caption"><span class="tbl-label">Table 22.</span> Official clean table-disjoint split loaded from the summary/split metadata. Unique tables, pair counts and reuse are prompt statistics; pool sizes are universe partitions, not sampled dataset sizes.</figcaption>
+      <div class="table-scroll">
+        <table class="data" aria-label="Phase 3 clean table-disjoint split">
+          <thead><tr><th scope="col" class="left">Split</th><th scope="col">K range</th><th scope="col">n</th><th scope="col">Unique tables</th><th scope="col">Unique (table,start)</th><th scope="col">Mean prompts/table</th><th scope="col">Max reuse</th><th scope="col">Table overlap w/ train</th><th scope="col">Prompt-key overlap w/ train</th></tr></thead>
+          <tbody>
+            {% for r in p3.official.split_rows %}
+            <tr><td class="left"><strong>{{ r.label }}</strong></td><td>{{ r.k_range }}</td><td>{{ r.n }}</td><td>{{ r.unique_tables }}</td><td>{{ r.unique_pairs }}</td><td>{{ r.mean_reuse }}</td><td>{{ r.max_reuse }}</td><td>{{ r.table_overlap }}</td><td>{{ r.prompt_overlap }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Train ↔ eval table-ID and prompt-key overlap are 0; eval splits deliberately share the common eval pool with disjoint k ranges (eval–eval overlap is informational: {{ p3.official.official_facts.eval_eval_overlap_text if p3.evidence.official else '236 / 227 / 221' }}). Train uses {{ p3.official.official_facts.unique_train_tables|string|replace('10008', '10,008') if p3.evidence.official else '10,008' }} unique tables for 12,000 prompts (mean {{ p3.official.official_facts.train_mean_reuse if p3.evidence.official else '1.20' }}, max reuse {{ p3.official.official_facts.train_reuse_max if p3.evidence.official else '5' }}); the same clean dataset is shared across all seeds and conditions. The actual split is uniform-table + k-balanced, <strong>not conditionally label-balanced</strong>; the 1/6 memoriser bound in P3-CLEAN-SPLIT requires conditional balance and is therefore not exact chance for actual k≥2 splits. Pairing: looped/halting arms share offset 8 (paired init/order with clean adaptive-aux); <span class="mono">std_c_r8</span> offset 18 and <span class="mono">cot_l2</span> offset 42 are unpaired controls. n=3 is descriptive; no significance claims are made.</p>
+    </figure>
+
+    <figure class="table-frame table-wide" id="table-p3-design-conditions">
+      <figcaption class="table-caption"><span class="tbl-label">Table 23.</span> Official Phase 3 conditions (7 conditions × 3 seeds = 21 runs) from <span class="mono">phase3/configs/official.json</span>. Halting heads add 4,161 parameters (44,161 total) and receive no oracle horizon at inference; adaptive baselines run t=k by design.</figcaption>
+      <div class="table-scroll">
+        <table class="data" aria-label="Phase 3 official conditions">
+          <thead><tr><th scope="col" class="left">Condition</th><th scope="col" class="left">Architecture</th><th scope="col" class="left">Target</th><th scope="col">Layers</th><th scope="col" class="left">Configuration / caveat</th></tr></thead>
+          <tbody>
+            {% for c in p3.official.design_conditions %}
+            <tr><td class="left"><span class="mono">{{ c.id }}</span></td><td class="left">{{ c.arch }}</td><td class="left">{{ c.target }}</td><td>{{ c.n_layers or '—' }}</td><td class="left">{{ c.detail }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Halting schemes are not interchangeable: <strong>Ponder-style</strong> uses the cumulative-pmf threshold 0.5 with a mixture output; <strong>HALT-BCE</strong> uses the per-step raw-hazard threshold 0.5 with fallback T. The Phase 3 BCE arm's per-step rule is not the cumulative-pmf rule (P3-HAZARD-THRESHOLD). <span class="mono">halt_ponder_b0</span> (pilot-only collapse arm) is not an official condition and is excluded from the 7-condition set.</p>
+    </figure>
+
+    {% if p3.evidence.official %}
+    {% set of = p3.official.official_facts %}
+    <div class="p3-official-results" id="p3-official-results">
+      <div class="callout callout--finding">
+        <span class="callout-label">Official Phase 3 clean-split results · 3 seeds, audited</span>
+        <p>Loaded from <span class="mono">results/phase3/official/summary.json</span> ({{ of.name }}; {{ of.n_runs }} runs; {{ of.n_conditions }} conditions; seeds {{ of.seeds|join(', ') }}; generated {{ of.generated_at or '—' }}). CPU wall time {{ of.wall_s }} s = {{ of.wall_min }} min (device: {{ of.device }}); independent audit found 0 blocking/numeric issues. Headline: adaptive-aux reaches <strong>{{ of.aa_iid_raw_pm }} IID / {{ of.aa_mid_raw_pm }} OOD_MID / {{ of.aa_long_raw_pm }} OOD_LONG</strong> at t=k; CoT T=8 reaches <strong>{{ of.cot8_iid_pm }} IID</strong> (trace full exact {{ of.cot8_iid_full }}) but only {{ of.cot8_mid_pm }} / {{ of.cot8_long_pm }} raw OOD. Learned halting does not dominate: see Table 26 and the audit caveats below.</p>
+      </div>
+
+      <figure class="table-frame table-wide" id="table-p3-official-baseline">
+        <figcaption class="table-caption"><span class="tbl-label">Table 24.</span> Official clean-split direct baselines (headline protocol) by condition and split: mean ± sample SD over {{ of.n_seeds }} seeds. Adaptive arms run t=k; fixed-R8 arms run t=8.</figcaption>
+        <div class="table-scroll">
+          <table class="data" aria-label="Official Phase 3 direct baseline results">
+            <thead><tr><th scope="col" class="left">Condition</th><th scope="col" class="left">Split</th><th scope="col" class="left">t / mode</th><th scope="col">Raw accuracy</th><th scope="col">Non-coincident</th><th scope="col">No-cache FLOPs</th><th scope="col">KV FLOPs (hyp.)</th></tr></thead>
+            <tbody>
+              {% for r in p3.official.official_baseline_rows %}
+              <tr><td class="left"><strong>{{ r.condition }}</strong><br><span class="cell-sub mono">{{ r.condition_id }}</span></td><td>{{ r.split }}</td><td class="left">{{ r.t }} · {{ r.mode }}</td><td>{{ r.accuracy }}</td><td>{{ r.nonc }}</td><td>{{ r.no_cache_flops }}</td><td>{{ r.kv_flops }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Adaptive rows run t=k, so raw = non-coincident; fixed-t rows run t=8 and their OOD raw accuracy is inflated by cycle coincidence—quote non-coincident OOD (looped R8 {{ of.l8_mid_nonc_1 }}/{{ of.l8_long_nonc_1 }}, std_c R8 {{ of.std_mid_nonc_1 }}/{{ of.std_long_nonc_1 }} on OOD_MID/OOD_LONG). Params: looped/adaptive 40,000; standard R8 {{ of.std_c_params }}; CoT 2-layer {{ of.cot_params }}. KV FLOPs are optimistic analytic hypotheticals, not measured runtime. n=3 descriptive, no significance claims.</p>
+      </figure>
+
+      <figure class="table-frame table-wide" id="table-p3-official-cot-t8">
+        <figcaption class="table-caption"><span class="tbl-label">Table 25.</span> Official clean-split CoT baseline at T=8 (trace budget 8) with trace metrics: mean ± sample SD over seeds; trace columns are 3-seed means/rates.</figcaption>
+        <div class="table-scroll">
+          <table class="data" aria-label="Official Phase 3 CoT T=8 trace metrics">
+            <thead><tr><th scope="col" class="left">Split</th><th scope="col">Final accuracy (raw)</th><th scope="col">Mean trace len</th><th scope="col">Marker / forced</th><th scope="col">Prefix / full / step exact</th><th scope="col">No-cache / KV FLOPs (hyp.)</th></tr></thead>
+            <tbody>
+              {% for r in p3.official.official_cot_t8_rows %}
+              <tr><td class="left"><strong>{{ r.split }}</strong><br><span class="cell-sub mono">{{ r.condition_id }} · T={{ r.budget }}</span></td><td>{{ r.accuracy }}</td><td>{{ r.mean_trace }}</td><td>{{ r.marker }} / {{ r.forced_marker }}</td><td>{{ r.trace_prefix }} / {{ r.trace_full }} / {{ r.trace_step }}</td><td>{{ r.no_cache_flops }} / {{ r.kv_flops }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">CoT is a 2-layer model; effective training truncation cutoffs are {0,1,2,4} for k≤8 (larger configured budgets are ineligible). On clean IID, full trace exact is {{ of.cot8_iid_full }} (seeds {{ of.cot8_iid_trace_seeds_full }}), not 100% as in Phase 2; OOD_LONG mean trace is {{ of.cot8_long_trace }} vs needed {{ of.cot8_long_needed }}, prefix exact {{ of.cot8_long_prefix }}, step accuracy {{ of.cot8_long_step }}, full trace exact {{ of.cot8_long_full }}, marker emitted {{ of.cot8_long_marker }}. Raw OOD final accuracy is partly cycle coincidence from early exits; always pair it with trace metrics and non-coincident interpretation. T=0 trace-exact flags are vacuous on empty traces.</p>
+      </figure>
+
+      <figure class="table-frame table-wide" id="table-p3-official-halting">
+        <figcaption class="table-caption"><span class="tbl-label">Table 26.</span> Official learned-halting results by condition and split (mean ± sample SD over {{ of.n_seeds }} seeds): raw/non-coincident/mixture accuracy, learned t*, mean k, MAE |t*−k|, under/exact/over halt rates, expected loops, loops saved and analytic as-if-hard-halted costs. No oracle k is supplied to halting arms at inference.</figcaption>
+        <div class="table-scroll">
+          <table class="data p3-halting-table" aria-label="Official Phase 3 learned halting results">
+            <thead><tr><th scope="col" class="left">Condition / scheme</th><th scope="col" class="left">Split</th><th scope="col">Raw acc.</th><th scope="col">Non-coincident</th><th scope="col">Mixture</th><th scope="col" class="left">Halting behavior: t* / k / MAE; under / exact / over; E[t] / saved</th><th scope="col">No-cache / KV FLOPs (hyp.)</th></tr></thead>
+            <tbody>
+              {% for r in p3.official.official_halting_rows %}
+              <tr><td class="left"><strong>{{ r.condition }}</strong><br><span class="cell-sub mono">{{ r.condition_id }} · {{ r.settings }}</span></td><td>{{ r.split }}</td><td>{{ r.accuracy }}</td><td>{{ r.nonc }}</td><td>{{ r.mixture }}</td><td class="left">t* {{ r.tstar }} · k {{ r.mean_k }} · MAE {{ r.mae }}<br>under {{ r.under }} / exact {{ r.exact }} / over {{ r.over }}<br>E[t] {{ r.expected }} · saved {{ r.saved }}</td><td>{{ r.flops }} / {{ r.kv_flops }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Mixture accuracy exists only for the Ponder-style arm and integrates all 16 loops, uncharged to hard-halt cost; hard accuracy uses z<sub>t*</sub>. Ponder-style uses cumulative-pmf ≥0.5 (median rule); HALT-BCE uses raw hazard q<sub>t</sub>≥0.5; both fall back to 16; BCE expected_loops comes from an implied first-halt pmf and is diagnostic only. Costs are analytic <strong>as-if-hard-halted at t*</strong> (t* block passes + one LM head by Phase 2 convention + t*×8,256 halt-head FLOPs; KV hypothetical); actual <span class="mono">forward_loops</span> executes all 16 loops during training/eval, so loop savings are <em>not</em> measured runtime/energy. Halting arms total {{ of.halting_params }} params (base {{ of.base_params }} + {{ of.halting_head_params }} head). Raw OOD is cycle-coincidence-inflated when t*&lt;k; quote non-coincident OOD. Rounding note: BCE IID over-halt mean is {{ of.bce_iid_over_exact }} (shown {{ of.bce_iid_over_shown }}); final-t16 diagnostic mean is {{ of.bce_iid_final16_exact }} (shown {{ of.bce_iid_final16_shown }}). <span class="mono">oracle_horizon_accuracy_tk</span> and <span class="mono">final_t16_accuracy</span> are model diagnostics, not halting-policy accuracy.</p>
+      </figure>
+
+      <div class="p3-explorer" id="p3-halting-explorer">
+        <div class="p3-explorer-head">
+          <div><span class="p3-kicker">Interactive halting &amp; compute explorer · official clean-split results</span><h4 class="p3-explorer-title">Learned halting: accuracy, calibration and analytic compute</h4></div>
+          <div class="p3-explorer-note">Official 3-seed mean ± SD · all values from summary.json</div>
+        </div>
+        <div class="p3-controls">
+          <div class="p3-control"><label class="field-label" for="p3-halting-split">Split</label><select id="p3-halting-split"><option value="iid" selected>IID</option><option value="ood_mid">OOD_MID</option><option value="ood_long">OOD_LONG</option></select></div>
+          <div class="p3-control"><label class="field-label" for="p3-halting-metric">Metric</label><select id="p3-halting-metric"><option value="accuracy" selected>Raw accuracy (%)</option><option value="nonc">Non-coincident accuracy (%)</option><option value="mixture">Mixture accuracy (%) — Ponder-style only</option><option value="expected">Expected loops E[t]</option><option value="tstar">Mean halt loop t*</option><option value="meank">Mean needed loop k</option><option value="mae">MAE |t*−k|</option><option value="saved">Loops saved vs T=16 (%)</option><option value="flops">No-cache FLOPs / example</option><option value="kvflops">KV FLOPs / example (hypothetical)</option></select></div>
+        </div>
+        <p class="p3-state" id="p3-halting-state" aria-live="polite">Loading official halting explorer…</p>
+        <p class="visually-hidden" id="p3-halting-live" aria-live="polite"></p>
+        <div class="p3-plot-grid">
+          <div class="p3-panel"><div class="plot p3-plot" id="p3-halting-plot" role="img" aria-label="Interactive bar chart of official learned-halting metrics by split; controls select metric and split."></div></div>
+          <div class="p3-panel p3-table-panel"><table class="data p3-readout-table" id="p3-halting-table" aria-label="Official halting readout table"><caption class="p3-table-caption">Selected split readout</caption><tbody id="p3-halting-table-body"></tbody></table></div>
+        </div>
+        <p class="p3-small-note" id="p3-halting-caveat-note">Scope: Ponder-style arm is a mixture loss without KL/geometric prior, reconstruction, or halt labels (not canonical PonderNet); its hazards are shaped only through mixture CE. Hard accuracy uses z<sub>t*</sub>; mixture accuracy integrates all 16 loops and is uncharged to cost. Costs are analytic as-if-hard-halted at t*; actual forward_loops runs all 16 loops, so savings are not measured runtime/energy. HALT-BCE exact IID halting is under one specific parameterization and does not establish a general halting solution.</p>
+        <p class="visually-hidden" id="p3-halting-desc">Interactive explorer of official clean-split learned-halting results from summary.json. Controls select split IID, OOD_MID or OOD_LONG and a metric; the bar chart and readout table update with mean ± SD over seeds, mean t*, mean k, MAE, under/exact/over halt rates, expected loops, loops saved and analytic FLOPs.</p>
+      </div>
+
+      <figure class="figure-wide" id="fig-p3-clean-vs-p2">
+        {{ plot_card("fig-p3-clean-vs-p2", "Clean-split vs Phase 2 original accuracy (direct headline conditions, raw)", "Grouped bar chart comparing official Phase 3 clean-split raw accuracy against Phase 2 original raw accuracy for direct headline conditions across splits; non-coincident and deltas are in Table 27.") }}
+        <figcaption class="figcaption"><span class="fig-label">Figure 17.</span> Official clean-split direct raw accuracy versus the Phase 2 original study (same condition names and splits, different data split). This is a descriptive comparison, <strong>not</strong> a single-factor causal decomposition: both the train pool and the eval pool changed. For fixed-t rows, raw OOD includes cycle coincidence; Table 27 gives non-coincident values and deltas, including CoT T=8.{% if p3.official.cot_vs_p2_rows %} CoT T=8 raw deltas: {% for r in p3.official.cot_vs_p2_rows %}{{ r.split }} {{ r.delta }}{% if not loop.last %}; {% endif %}{% endfor %}.{% endif %}</figcaption>
+      </figure>
+
+      <figure class="table-frame table-wide" id="table-p3-clean-vs-p2">
+        <figcaption class="table-caption"><span class="tbl-label">Table 27.</span> Clean-split vs Phase 2 original comparison (direct headline conditions + CoT T=8 final accuracy; mean ± sample SD over seeds; Δ = clean − Phase 2 in percentage points). Descriptive only: both train and eval pools changed, so deltas are not one-factor causal.</figcaption>
+        <div class="table-scroll">
+          <table class="data p3-compare-table" aria-label="Clean-split versus Phase 2 comparison">
+            <thead><tr><th scope="col" class="left">Condition</th><th scope="col" class="left">Split</th><th scope="col">Phase 2 raw</th><th scope="col">Phase 3 clean raw</th><th scope="col">Δ raw (pp)</th><th scope="col">Phase 2 non-c</th><th scope="col">Phase 3 clean non-c</th><th scope="col">Δ non-c (pp)</th></tr></thead>
+            <tbody>
+              {% for r in p3.official.comparison_rows %}
+              <tr><td class="left"><strong>{{ r.label }}</strong><br><span class="cell-sub">{{ r.trace_note }}</span></td><td>{{ r.split_label }}</td><td>{{ r.p2_raw_txt }}</td><td>{{ r.clean_raw_txt }}</td><td>{{ r.delta_raw_txt }}</td><td>{{ r.p2_nonc_txt }}</td><td>{{ r.clean_nonc_txt }}</td><td>{{ r.delta_nonc_txt }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Requested descriptive deltas: adaptive-aux {{ of.delta_aa_iid }}/{{ of.delta_aa_mid }}/{{ of.delta_aa_long }} (IID/OOD_MID/OOD_LONG); adaptive-only {{ of.delta_ad_iid }}/{{ of.delta_ad_mid }}/{{ of.delta_ad_long }}; looped R8 IID {{ of.delta_l8_iid }} and OOD non-coincident {{ of.delta_l8_mid_nonc }}/{{ of.delta_l8_long_nonc }}; std_c R8 IID {{ of.delta_std_iid }} and OOD non-coincident {{ of.delta_std_mid_nonc }}/{{ of.delta_std_long_nonc }}; CoT T=8 final accuracy {{ of.delta_cot_iid }}/{{ of.delta_cot_mid }}/{{ of.delta_cot_long }}. The clean split changes both train and eval table pools, so these deltas mix split difficulty, data and possibly optimisation/seed noise; they are not a single-factor causal effect. Adaptive rows run t=k (raw = non-coincident); fixed-t raw OOD is cycle-coincidence-inflated; CoT raw OOD is partly early-marker cycle coincidence and IID trace exact drops from 100% (Phase 2) to {{ of.cot8_iid_full }} (clean).</p>
+      </figure>
+
+      <div class="callout callout--warn" id="p3-official-caveats">
+        <span class="callout-label">Official Phase 3 audit caveats — read before every number</span>
+        <ul>
+          <li><strong>Ponder arm is not canonical PonderNet.</strong> <span class="mono">halt_ponder_aux_b0</span> uses a <strong>Ponder-style mixture loss without prior/halt supervision</strong>: no KL/geometric prior, no reconstruction term and no halt labels; β=0.0, aux=1.0. Its hazards receive no direct halting loss and are shaped only through the mixture CE (aux loop CE trains answer readouts/states). The single-seed 6k pilot collapse arm <span class="mono">halt_ponder_b0</span> is <strong>pilot-only</strong> (not an official arm) and is shown only in the labelled pilot note below.</li>
+          <li><strong>Ponder-aux is not an efficient-halting win.</strong> Hard accuracy uses z<sub>t*</sub>; mixture accuracy integrates all 16 loops and is uncharged to cost. Mean t* is nearly flat across splits at {{ of.ponder_long_tstar }}–{{ of.ponder_mid_tstar }} (IID {{ of.ponder_iid_tstar }} / OOD_MID {{ of.ponder_mid_tstar }} / OOD_LONG {{ of.ponder_long_tstar }}; mean ~9.4–9.8), and per-k IID t* ranges {{ of.ponder_iid_perk_tstar_range }}—far from tracking k. The IID raw gain over the baseline is real and paired ({{ of.ponder_iid_raw_pm }} vs {{ of.aa_iid_raw_pm }}; same seed offset 8) but costs ~{{ of.ponder_iid_flops_ratio }} IID no-cache FLOPs ({{ of.ponder_iid_flops }} vs {{ of.aa_iid_flops }}), adds {{ of.halting_head_params }} halt-head parameters, uses extra all-loop supervision, and is worse on genuine OOD: non-coincident {{ of.ponder_mid_nonc_1 }} / {{ of.ponder_long_nonc_1 }} vs baseline {{ of.aa_mid_raw_pm }} / {{ of.aa_long_raw_pm }}. Raw OOD is inflated by cycle coincidence because t*&lt;k: {{ of.ponder_mid_raw_2 }} OOD_MID / {{ of.ponder_long_raw_2 }} OOD_LONG raw vs {{ of.ponder_mid_nonc_2 }} / {{ of.ponder_long_nonc_2 }} non-coincident. It does not dominate the oracle-horizon baseline.</li>
+          <li><strong>HALT-BCE is one specific scheme, not a general impossibility claim.</strong> Target hazard is 1 only at t=k and 0 at all other t (including t&gt;k), with all-16-loop hold-target <span class="mono">x_min(t,k)</span> CE, λ_h=2, unweighted, and no per-example masking. Under this parameterization it learns exact IID halting ({{ of.bce_iid_exact }} median-exact, per-k {{ of.bce_iid_perk_exact_range }}, MAE {{ of.bce_iid_mae }}) but is associated with weak/high-variance answer accuracy ({{ of.bce_iid_raw_pm }} IID; per-k {{ of.bce_iid_perk_acc_range }}) and fails OOD horizon extrapolation (OOD_MID t*={{ of.bce_mid_tstar }} vs k 10.50, exact {{ of.bce_mid_exact }}, under-halt {{ of.bce_mid_under }}; OOD_LONG t*={{ of.bce_long_tstar }} vs 14.50, exact {{ of.bce_long_exact }}, under-halt {{ of.bce_long_under }}; raw OOD {{ of.bce_mid_raw_2 }} OOD_MID / {{ of.bce_long_raw_2 }} OOD_LONG vs non-coincident {{ of.bce_mid_nonc_2 }} / {{ of.bce_long_nonc_2 }}). Say “under this parameterization is associated with…”, not that one factor causally “degrades” accuracy; this is not a general impossibility claim for learned halting.</li>
+          <li><strong>Costs and loop savings are analytic, not runtime or energy.</strong> Costs are as-if-hard-halted at t*: t* block passes over the prompt + t* halting-head evaluations (8,256 FLOPs each) + one LM-head term by the Phase 2 convention; KV-cache costs remain hypothetical. Actual <span class="mono">forward_loops</span> executes all 16 loops during training/eval; mixture accuracy is uncharged; loop-savings percentages are not measured wall-clock/energy. Two threshold rules apply: Ponder cumulative-pmf ≥0.5 (median rule) and BCE raw hazard q<sub>t</sub>≥0.5, both fallback 16; BCE <span class="mono">expected_loops</span> from its implied pmf is diagnostic only. Inference uses learned hazards only; training uses prompt k, oracle x_k/aux iterates/hold targets or BCE halt labels. Adaptive baselines run oracle t=k by design and are <strong>not</strong> learned halting. Quote non-coincident OOD for halting/fixed-t rows; adaptive rows raw = non-coincident.</li>
+          <li><strong>Clean-split and CoT scope.</strong> Train↔eval table IDs and all prompt keys are disjoint; eval splits share the common eval pool with disjoint k ranges (eval–eval table overlap informational only: {{ of.eval_eval_overlap_236 }}/{{ of.eval_eval_overlap_227 }}/{{ of.eval_eval_overlap_221 }}); train reuses tables within its pool (max {{ of.train_reuse_max }}); the same clean dataset is shared across seeds/conditions. Looped/halting arms share offset 8 (paired with clean adaptive-aux); <span class="mono">std_c_r8</span> offset 18 and <span class="mono">cot_l2</span> offset 42 are unpaired; n=3 descriptive, no significance claims. Clean CoT T=8 IID trace exact is {{ of.cot8_iid_full }} (seeds {{ of.cot8_iid_trace_seeds_full }}) vs Phase 2 100%; OOD_LONG mean trace {{ of.cot8_long_trace }} vs needed {{ of.cot8_long_needed }}, prefix {{ of.cot8_long_prefix }}, step {{ of.cot8_long_step }}, full {{ of.cot8_long_full }}, marker {{ of.cot8_long_marker }}; CoT is 2-layer with effective truncation cutoffs {0,1,2,4} for k≤8; raw OOD final is partly cycle coincidence. <span class="mono">oracle_horizon_accuracy_tk</span> and <span class="mono">final_t16_accuracy</span> are model diagnostics, not halting-policy accuracy.</li>
+          <li><strong>Pilot vs official.</strong> Only the 21-run 3-seed official results are headline evidence. The single-seed 6k pilot (5 runs) is retained only in the clearly labelled provenance note below; <span class="mono">halt_ponder_b0</span> collapse stays pilot-only and is not an official arm.</li>
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if p3.official.pilot_rows %}
+    <div class="p3-pilot-box" id="p3-pilot-box">
+      <div class="p3-pilot-head">
+        <div><span class="p3-kicker">Provenance note · single-seed 6k pilot only — not official</span><h4>Phase 3 pilot (superseded by the official 3-seed results)</h4></div>
+        <span class="chip toy">Pilot only · not official</span>
+      </div>
+      <p class="p3-small-note">These {{ p3.official.pilot_facts.n_runs }} pilot runs (seeds {{ p3.official.pilot_facts.seeds|join(', ') }}; {{ p3.official.pilot_facts.n_eval }} eval examples per split; 6k train; clean table-disjoint pilot split) are shown only for provenance and schema illustration. They are <strong>not</strong> the official 7-condition × 3-seed result and do not replace the official tables above. Pilot-only collapse arm <span class="mono">halt_ponder_b0</span> (β=0, no aux) collapsed to ~1 loop under this Ponder-style mixture loss; it was excluded from the official config and no 3-seed claim is made for it. Pilot JSON schema drift stays pilot-only.</p>
+      <figure class="table-frame table-wide" id="table-p3-pilot">
+        <figcaption class="table-caption"><span class="tbl-label">Pilot note table.</span> Single-seed clean-split pilot (5 runs; 500 eval examples per split; not official).</figcaption>
+        <div class="table-scroll">
+          <table class="data" aria-label="Single-seed Phase 3 pilot table (not official)">
+            <thead><tr><th scope="col" class="left">Condition</th><th scope="col" class="left">Split</th><th scope="col">Accuracy</th><th scope="col">Non-coincident</th><th scope="col">Mixture</th><th scope="col">Mean t*</th><th scope="col">Exact halt</th><th scope="col">E[loops]</th><th scope="col">No-cache FLOPs</th></tr></thead>
+            <tbody>
+              {% for r in p3.official.pilot_rows %}
+              <tr><td class="left"><strong>{{ r.condition }}</strong></td><td>{{ r.split }}</td><td>{{ r.accuracy }}</td><td>{{ r.nonc }}</td><td>{{ r.mixture }}</td><td>{{ r.tstar }}</td><td>{{ r.exact }}</td><td>{{ r.expected }}</td><td>{{ r.flops }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Single-seed pilot numbers are descriptive only (no SD). The pilot has no CoT arm and uses 6k train; do not treat its magnitudes as official or as confirmatory evidence.</p>
+      </figure>
+    </div>
+    {% endif %}
+
+    <!-- ============================================================
+         7.3 REAL-COST LAB
+         ============================================================ -->
+    <h3 id="sec-7-3"><span class="subsec-num">7.3</span>Real-cost lab: KV-cached decoding &amp; measured CPU latency <span class="chip {% if p3.evidence.cost %}done{% else %}pending{% endif %}">{{ 'Integrated' if p3.evidence.cost else 'Pending' }}</span></h3>
+    {% if p3.evidence.cost %}
+    {% set cf = p3.cost.facts %}
+    <p class="lede">The Phase 2 cost analysis was analytic FLOP accounting. This lab implements a real preallocated per-layer KV cache for the Phase 2 <span class="mono">cot_l2</span> decoder, verifies parity against the no-cache generator, then measures single-stream CPU latency for CoT and direct models alongside the analytic FLOP conventions. The data are loaded dynamically from <span class="mono">results/phase3/cost/latency_summary.json</span> and <span class="mono">verification.json</span>.</p>
+    <div class="callout callout--finding" id="p3-cost-summary">
+      <span class="callout-label">What the real-cost lab establishes</span>
+      <p><strong>Verification:</strong> cached vs no-cache CoT outputs matched <strong>{{ cf.n_matched_fmt }}/{{ cf.n_compared_fmt }}</strong> completed examples exactly ({{ cf.n_runs }} runs, {{ cf.n_requested }} requested, {{ cf.n_overflow }} overflow excluded after the dynamic context guard), with <strong>{{ cf.n_mismatch }}</strong> mismatch diagnosed as a float32 near-tie ({{ cf.mismatch_desc }}; top-2 margin {{ cf.max_top2 }} within near-tie tolerance {{ cf.near_tie_tol }}, all logits allclose 1e-5: {{ cf.logits_allclose }}/{{ cf.logits_checks }}), giving tie-aware <strong>{{ cf.tie_aware_count }}/{{ cf.n_compared_fmt }} ({{ cf.tie_aware_rate }})</strong>. Official saved predictions cross-check matched {{ cf.official_matched }}/{{ cf.official_checked }}; per-example no-cache mirror matched {{ cf.mirror_matched }}/{{ cf.mirror_examples }} ({{ cf.mirror_checks }} checks).</p>
+      <p><strong>Measured vs analytic:</strong> on this single-stream CPU batch=1 shared machine, measured CoT speedup is only <strong>{{ cf.t8_16_measured_speed }}</strong> across T∈{8,12,16} versus an analytic FLOP speedup of <strong>{{ cf.t8_16_analytic_speed }}</strong> on the same budgets (measured/analytic ratio {{ cf.meas_over_analytic_8_16 }}); <strong>T=0 cached is slower ({{ cf.t0_speed }})</strong>. At matched 50% validity, measured CoT/direct wall-clock ratios are <strong>{{ cf.r50_nc_range }}</strong> (no-cache ms) and <strong>{{ cf.r50_impl_range }}</strong> (cached CoT vs direct forward); 80% is <strong>n/r</strong> ({{ cf.r80_status }}; 0 of {{ cf.r80_n }} rows reached 80%: direct models never reach it). No production throughput, GPU or batching claim follows.</p>
+      <p class="p3-small-note">Timing seed {{ cf.timing_seed }} · primary benchmark run: <strong>{{ cf.primary_run_label }}</strong>; n = {{ cf.benchmark.get('n_examples', '—') }} examples, {{ cf.benchmark.get('repeats', '—') }} repeats, warmup {{ cf.benchmark.get('warmup_examples', '—') }} · {{ cf.benchmark.get('methodology', {}).get('device', 'cpu') }} · {{ cf.benchmark.get('methodology', {}).get('torch_num_threads', 1) }} torch thread. Shared-load robustness runs are retained for provenance; run-to-run drift ~10–20%. {{ cf.selection_note }}</p>
+    </div>
+
+    <figure class="table-frame table-wide" id="table-p3-cost-verification">
+      <figcaption class="table-caption"><span class="tbl-label">Table 28.</span> KV-cache parity verification by CoT budget across seeds and splits. Completed = examples that fit the dynamic context guard for T=32/64; exact match is before the diagnosed near-tie.</figcaption>
+      <div class="table-scroll">
+        <table class="data" aria-label="KV-cache verification table">
+          <thead><tr><th scope="col">Budget T</th><th scope="col">Runs</th><th scope="col">Requested</th><th scope="col">Completed</th><th scope="col">Overflow excl.</th><th scope="col">Exact matched</th><th scope="col">Exact rate</th><th scope="col">Official check n</th><th scope="col">Official match n</th><th scope="col">Official rate</th></tr></thead>
+          <tbody>
+            {% for r in p3.cost.verification_rows %}
+            <tr><td><strong>T={{ r.budget }}</strong></td><td>{{ r.n_runs }}</td><td>{{ r.n_requested }}</td><td>{{ r.n_completed }}</td><td>{{ r.n_overflow }}</td><td>{{ r.n_matched }}</td><td>{{ r.match_rate }}</td><td>{{ r.official_checked }}</td><td>{{ r.official_match }}</td><td>{{ r.official_rate }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Full summary: {{ cf.n_matched_fmt }}/{{ cf.n_compared_fmt }} exact ({{ cf.match_rate }}) with 1 diagnosed float near-tie; tie-aware {{ cf.tie_aware_count }}/{{ cf.n_compared_fmt }} = {{ cf.tie_aware_rate }}. 14 requested examples exceed max_seq_len for T=32/64 and are excluded from the measured subset; T=32/64 latency and validity are conditional on completion. T≤16 uses the strict Phase 2 generator; T=32/64 use the per-example dynamic context guard.</p>
+    </figure>
+
+    <div class="p3-explorer" id="p3-cost-explorer">
+      <div class="p3-explorer-head">
+        <div><span class="p3-kicker">Interactive real-cost explorer · CoT L2 (timing seed {{ cf.timing_seed }})</span><h4 class="p3-explorer-title">Measured latency vs analytic FLOPs</h4></div>
+        <div class="p3-explorer-note">Single-stream CPU · batch=1 · shared machine · dynamic data</div>
+      </div>
+      <div class="p3-controls">
+        <div class="p3-control"><label class="field-label" for="p3-cost-split">Split</label><select id="p3-cost-split"><option value="iid" selected>IID (k = 1–8)</option><option value="ood_mid">OOD_MID (k = 9–12)</option><option value="ood_long">OOD_LONG (k = 13–16)</option></select></div>
+        <div class="p3-control"><label class="field-label" for="p3-cost-budget">Budget T</label><select id="p3-cost-budget">{% for b in [0, 8, 16, 32, 64] %}<option value="{{ b }}"{% if b == 8 %} selected{% endif %}>T={{ b }}</option>{% endfor %}</select></div>
+        <div class="p3-control p3-control--wide"><label class="field-label" for="p3-cost-view">Measured vs analytic view</label><select id="p3-cost-view"><option value="measured" selected>Measured latency (ms): no-cache vs real KV-cached</option><option value="analytic">Analytic cost (FLOPs): no-cache vs optimistic KV</option></select></div>
+        <div class="p3-control"><label class="field-label" for="p3-cost-threshold">Matched-validity threshold</label><select id="p3-cost-threshold"><option value="0.5" selected>50% validity</option><option value="0.8">80% validity (n/r caveat)</option></select></div>
+      </div>
+      <p class="p3-state" id="p3-cost-state" aria-live="polite">Loading real-cost explorer…</p>
+      <p class="visually-hidden" id="p3-cost-live" aria-live="polite"></p>
+      <div class="p3-plot-grid p3-plot-grid--cost">
+        <div class="p3-panel">
+          <div class="plot p3-plot" id="p3-cost-plot" role="img" aria-label="Interactive chart of CoT cost across budgets for the selected split and view: no-cache versus real KV-cached latency or analytic FLOPs."></div>
+          <p class="p3-small-note">Selected budget T is highlighted; T=0 cached is slower because the prefill+head overhead is not amortised on a single decode step. Points use timing seed {{ cf.timing_seed }}; values loaded from <span class="mono">latency_summary.json</span>.</p>
+        </div>
+        <div class="p3-panel">
+          <div class="plot p3-plot" id="p3-cost-speedup-plot" role="img" aria-label="Interactive chart comparing measured latency speedup against analytic FLOP speedup across budgets for the selected split."></div>
+          <p class="p3-small-note">Speedup &gt;1 means the cached/KV path is cheaper; measured speedups come from real cached decoding on CPU and are far below analytic FLOP ratios for this tiny model.</p>
+        </div>
+      </div>
+      <div class="p3-readout-grid">
+        <div class="p3-panel p3-table-panel">
+          <table class="data p3-readout-table" id="p3-cost-readout" aria-label="Selected budget real-cost readout table">
+            <caption class="p3-table-caption">Selected split + budget readout</caption>
+            <tbody id="p3-cost-readout-body"><tr><td>Enable JavaScript to see the live readout; fallback data below contains all rows.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="p3-panel p3-table-panel">
+          <table class="data p3-readout-table" id="p3-cost-matched-table" aria-label="Matched-validity ratio table">
+            <caption class="p3-table-caption">Matched-validity CoT/direct cost ratios (selected threshold; &lt;1 means CoT cheaper)</caption>
+            <thead><tr><th scope="col" class="left">Direct pair</th><th scope="col">No-cache ms</th><th scope="col">Impl. ms</th></tr></thead>
+            <tbody id="p3-cost-matched-body"><tr><td colspan="3" class="left">Enable JavaScript to update matched-validity ratios.</td></tr></tbody>
+          </table>
+          <p class="p3-small-note" id="p3-cost-matched-note">At 50% validity, measured CoT/direct ratios are {{ cf.r50_nc_range }} (no-cache ms) and {{ cf.r50_impl_range }} (cached CoT vs direct forward). At 80% validity, measured rows are n/r ({{ cf.r80_status }}); {{ cf.r80_ok }} of {{ cf.r80_n }} rows reached 80%.</p>
+        </div>
+      </div>
+      <p class="p3-caption"><strong>How to read.</strong> Use Split, Budget T and View to inspect CoT L2. “Measured” plots single-stream CPU milliseconds per example: no-cache vs the real preallocated per-layer KV cache. “Analytic” plots Phase 2 matmul FLOPs: no-cache vs optimistic KV. Measured speedups are {{ cf.t0_speed }} at T=0 and {{ cf.t8_16_measured_speed }} across T∈{8,12,16}, while analytic FLOP speedups on the same T∈{8,12,16} budgets are {{ cf.t8_16_analytic_speed }} (measured/analytic ratio {{ cf.meas_over_analytic_8_16 }}); at T=0 caching is slower. T=32/64 are conditional on fitting max_seq_len=48 (overflow excluded and shown). The matched-validity table uses official 3-seed mean final-answer accuracy with piecewise-linear interpolation; measured cost bases are separate from analytic FLOPs; &lt;1 means CoT cheaper, &gt;1 means CoT more expensive. 50% measured CoT/direct ratios are {{ cf.r50_nc_range }} (no-cache ms) and {{ cf.r50_impl_range }} (cached CoT vs direct forward); primary run: {{ cf.primary_run_label }}, with shared-load robustness runs retained in provenance; 80% is n/r. Do not read these ratios as production throughput.</p>
+      <p class="visually-hidden" id="p3-cost-desc">Interactive real-cost explorer for CoT L2. Controls choose evaluation split IID, OOD_MID or OOD_LONG; budget T in 0, 8, 16, 32, 64; measured latency or analytic FLOPs view; and matched-validity threshold 50% or 80%. Charts update with no-cache and KV-cached cost across budgets and measured versus analytic speedup; readout tables update with exact values and ratios. The fallback table below lists all 27 split-budget rows.</p>
+      <details class="data-details" id="p3-cost-fallback">
+        <summary>View fallback data (all CoT budgets and splits)</summary>
+        <div class="details-table-wrap">
+          <table class="details-table" aria-label="Fallback data for the real-cost explorer">
+            <thead><tr>{% for col in p3.cost.fallback.columns %}<th scope="col">{{ col }}</th>{% endfor %}</tr></thead>
+            <tbody>{% for row in p3.cost.fallback.rows %}<tr>{% for c in row %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+          </table>
+        </div>
+      </details>
+      <noscript><p class="p3-caption">The real-cost explorer needs JavaScript. The fallback table above lists all measured and analytic cost rows.</p></noscript>
+    </div>
+
+    <figure class="table-frame table-wide" id="table-p3-matched-validity">
+      <figcaption class="table-caption"><span class="tbl-label">Table 29.</span> Matched-validity cost ratios at 50% and 80% (CoT L2 vs direct headline curves; ratio = CoT cost / direct cost, &lt;1 means CoT cheaper). “n/r” = not reached by the official accuracy curve.</figcaption>
+      <div class="table-scroll">
+        <table class="data" aria-label="Matched-validity cost ratio summary">
+          <thead><tr><th scope="col" class="left">Direct condition</th><th scope="col" class="left">Split</th><th scope="col">50%: no-cache ms</th><th scope="col">50%: implemented ms</th><th scope="col">50%: analytic no-cache FLOPs</th><th scope="col">50%: analytic optimistic-KV FLOPs</th><th scope="col">80%: measured</th></tr></thead>
+          <tbody>
+            {% for r in p3.cost.matched_static_rows %}
+            <tr><td class="left"><span class="mono">{{ r.pair }}</span></td><td class="left">{{ r.split }}</td><td>{{ r.nc50 }}</td><td>{{ r.impl50 }}</td><td>{{ r.an_nc50 }}</td><td>{{ r.an_kv50 }}</td><td>{{ r.r80 }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Measured bases use real single-stream CPU latency: “no-cache ms” compares CoT no-cache decoding against direct forward latency; “implemented ms” compares real KV-cached CoT decoding against the same direct forward latency. At 50% measured ratios are {{ cf.r50_nc_range }} (no-cache) and {{ cf.r50_impl_range }} (implemented) across splits/pairs; values below 1 mean CoT is cheaper and values above 1 mean CoT is more expensive (primary benchmark run: {{ cf.primary_run_label }}). At 80%, direct models do not reach 80% and the table reports n/r ({{ cf.r80_status }}), not an interpolated ratio. Analytic ratios are separate FLOP accounting. Shared-machine single-stream CPU caveat applies.</p>
+    </figure>
+
+    <details class="fold p3-caveats-fold" id="p3-cost-caveats">
+      <summary>Cost measurement caveats ({{ cf.caveats|length }} items from latency_summary.json)</summary>
+      <div class="fold-body"><ul>{% for c in cf.caveats %}<li>{{ c }}</li>{% endfor %}</ul></div>
+    </details>
+    {% else %}
+    <div class="callout callout--pending"><span class="callout-label">Real-cost lab pending</span><p>No Phase 3 cost summary was loaded.</p></div>
+    {% endif %}
+
+    <!-- ============================================================
+         7.4 CAUSAL MONITORING
+         ============================================================ -->
+    <h3 id="sec-7-4"><span class="subsec-num">7.4</span>Causal monitoring: latent-state patching, trace corruption &amp; probes <span class="chip {% if p3.evidence.monitoring %}done{% else %}pending{% endif %}">{{ 'Integrated · toy' if p3.evidence.monitoring else 'Pending' }}</span></h3>
+    {% if p3.evidence.monitoring %}
+    {% set mf = p3.monitoring.facts %}
+    {% set sm = p3.monitoring.state_facts %}
+    <p class="lede">Three toy studies ask whether internal or written reasoning can be causally inspected. They use frozen Phase 2 checkpoints and constructed interventions—not a hidden-goal, deception or safety task—so they demonstrate methodology and failure modes, not real-world monitoring capability.</p>
+    <div class="callout callout--finding" id="p3-monitoring-summary">
+      <span class="callout-label">What the toy monitoring experiments show</span>
+      <p><strong>Latent patching:</strong> replacing the recipient query residual after loop t with a donor state is implemented cleanly (self-patch exact {{ mf.self_exact }}; custom vs stock forward max |Δlogit| 0; official saved predictions matched 100%). On informative pairs (1,000 same-k IID pairs per model×seed; primary subset informative), the ideal patched-target rate is <strong>{{ mf.target_seedmean_range }}</strong> (seed-mean across model×t cells; per-seed {{ mf.target_perseed_range }}), retention <strong>{{ mf.retention_seedmean_range }}</strong>, donor continuation <strong>{{ mf.donor_cont_seedmean_range }}</strong> ({{ mf.donor_cont_t3_range }} at t=3), and donor-clean at t=3 <strong>{{ mf.donor_clean_t3_range }}</strong>. Zero-patch changes {{ mf.zero_changed_range }} of informative predictions. The patched state is donor-contextual; donor references are non-exclusive marginals, not a partition.</p>
+      <p><strong>State-only baseline:</strong> because the patched state is literally a clean donor state from the same model/loop pool, any state-only monitor has <strong>AUROC 0.5 exactly by construction</strong> ({{ sm.n_configs }} model×t×seed configs; binary AUROC {{ sm.binary_auroc_all }}, density AUROC {{ sm.density_auroc_all }}). A semantic probe reads patched states as donor iterates with identical accuracy (max difference {{ sm.max_semantic_identity_diff }}), disagreeing with the recipient prompt iterate {{ sm.sem_disagree_range }} of the time. Prompt-aware or context-aware monitors are outside this baseline.</p>
+      <p><strong>Explicit CoT corruption:</strong> the stepwise verifier detects <strong>{{ mf.corruption_detection_full }}</strong> of {{ mf.corruption_n_per_seed_fmt }} single-token full-trace corruptions per seed and <strong>{{ mf.corruption_detection_trunc }}</strong> of truncated-prefix corruptions, with <strong>{{ mf.clean_full_fp }}</strong> clean full-trace and <strong>{{ mf.clean_trunc_fp }}</strong> clean truncated false positives; {{ mf.answer_preserving_rate }} of corruptions are answer-preserving. Clean full-trace accuracy spans {{ mf.clean_full_range }}, truncated prefixes {{ mf.clean_trunc_range }}.</p>
+      <p><strong>Seed heterogeneity is shown, not hidden:</strong> seed 1 is much less reliant on the final trace token—at j=7, {{ mf.anomaly.seed1_j7 }} of full-trace corruptions change the final answer vs {{ mf.anomaly.seed0_j7 }} / {{ mf.anomaly.seed2_j7 }} for seeds 0/2 (j=6: {{ mf.anomaly.seed1_j6 }} vs {{ mf.anomaly.seed0_j6 }} / {{ mf.anomaly.seed2_j6 }}). Exploratory hidden-state probes are weak and inconsistent (test AUROC {{ mf.hidden_auroc_range }}) and are not a validated detector.</p>
+      <p class="p3-small-note">All results are toy pointer-chasing / CoT methodology on tiny models; no real misalignment, deception or safety claim is tested. n=3 seeds are descriptive.</p>
+    </div>
+
+    <div class="p3-explorer" id="p3-patch-explorer">
+      <div class="p3-explorer-head">
+        <div><span class="p3-kicker">Interactive causal patching explorer · seed 0 pair inspector + 3-seed outcome aggregates</span><h4 class="p3-explorer-title">Patching outcomes, controls &amp; sample pairs</h4></div>
+        <div class="p3-explorer-note">Actual CSVs · outcome references overlap</div>
+      </div>
+      <div class="p3-controls">
+        <div class="p3-control"><label class="field-label" for="p3-patch-model">Model</label><select id="p3-patch-model"><option value="looped_adaptive_aux" selected>k-conditioned + aux</option><option value="looped_adaptive">k-conditioned</option><option value="looped_r8">Fixed R8</option></select></div>
+        <div class="p3-control"><label class="field-label" for="p3-patch-t">Patch loop t</label><select id="p3-patch-t"><option value="1" selected>t = 1</option><option value="2">t = 2</option><option value="3">t = 3</option></select></div>
+        <div class="p3-control"><label class="field-label" for="p3-patch-seed">Seed view</label><select id="p3-patch-seed"><option value="mean" selected>3-seed mean ± SD</option><option value="0">seed 0</option><option value="1">seed 1</option><option value="2">seed 2</option></select></div>
+      </div>
+      <p class="p3-state" id="p3-patch-state" aria-live="polite">Loading patching explorer…</p>
+      <p class="visually-hidden" id="p3-patch-live" aria-live="polite"></p>
+      <div class="p3-plot-grid">
+        <div class="p3-panel">
+          <div class="plot p3-plot" id="p3-patch-plot" role="img" aria-label="Interactive bar chart of latent patching outcome rates for the selected model, loop t and seed view; target, retention and other form an exact partition while donor-clean and donor-continuation are overlapping marginals."></div>
+          <p class="p3-small-note">Primary subset = informative pairs (x_t^D ≠ x_t^R and ideal target differs from clean recipient prediction). Outcome categories <strong>target</strong>, <strong>retention</strong>, <strong>other</strong> are mutually exclusive and sum to 100% (within rounding); <strong>donor-clean</strong> and <strong>donor-continuation</strong> are non-exclusive marginals that can overlap any category. The patched state carries donor-specific context, so continuation is a mixture of recipient processing and donor context, not a pure “value x_t”.</p>
+        </div>
+        <div class="p3-panel p3-table-panel">
+          <table class="data p3-readout-table" id="p3-patch-readout" aria-label="Selected patching outcome readout">
+            <caption class="p3-table-caption">Selected model × t × seed view</caption>
+            <tbody id="p3-patch-readout-body"><tr><td>Enable JavaScript for the live readout; fallback table below lists 3-seed aggregates.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="p3-pair-box" id="p3-pair-box">
+        <div class="p3-pair-head">
+          <div><span class="p3-kicker">Seed-0 informative pair inspector (from exp1_patching_pairs_s0.csv)</span><h4>Sample recipient/donor pair</h4></div>
+          <div class="p3-controls p3-controls--compact">
+            <div class="p3-control"><label class="field-label" for="p3-pair-model">Pair model</label><select id="p3-pair-model"><option value="looped_adaptive_aux" selected>k-conditioned + aux</option><option value="looped_adaptive">k-conditioned</option><option value="looped_r8">Fixed R8</option></select></div>
+            <div class="p3-control"><label class="field-label" for="p3-pair-t">Pair t</label><select id="p3-pair-t"><option value="1" selected>t = 1</option><option value="2">t = 2</option><option value="3">t = 3</option></select></div>
+            <div class="p3-control p3-control--wide"><label class="field-label" for="p3-pair-select">Informative pair</label><select id="p3-pair-select" aria-label="Choose a seed-0 informative pair"></select></div>
+          </div>
+        </div>
+        <div id="p3-pair-detail" class="p3-pair-detail" aria-live="polite"><p class="p3-small-note">Enable JavaScript to inspect a specific pair; all pair fields come from the CSV (informative rows only).</p></div>
+      </div>
+      <p class="visually-hidden" id="p3-patch-desc">Interactive patching explorer. Controls select model, patching loop t in 1, 2 or 3, and three-seed mean or a specific seed for the outcomes on the primary informative subset. The bar chart plots target, retention and other plus non-exclusive donor-clean and donor-continuation marginals. A separate pair inspector selects an informative seed-0 pair and shows recipient and donor table IDs, x_t values, ideal target, clean and patched predictions, controls and outcome flags.</p>
+      <details class="data-details" id="p3-patch-fallback">
+        <summary>View fallback data (3-seed patching aggregates)</summary>
+        <div class="details-table-wrap">
+          <table class="details-table" aria-label="Fallback data for the patching explorer">
+            <thead><tr>{% for col in p3.monitoring.patch_fallback.columns %}<th scope="col">{{ col }}</th>{% endfor %}</tr></thead>
+            <tbody>{% for row in p3.monitoring.patch_fallback.rows %}<tr>{% for c in row %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+          </table>
+        </div>
+      </details>
+      <noscript><p class="p3-caption">The patching explorer needs JavaScript. The fallback table above lists all 3-seed aggregate rows.</p></noscript>
+    </div>
+
+    <figure class="table-frame table-wide" id="table-p3-patch-summary">
+      <figcaption class="table-caption"><span class="tbl-label">Table 30.</span> Latent-state patching on informative pairs by model and loop t (seed mean ± SD; 3 seeds; 1,000 same-k IID pairs per run). Target/retention/other form an exact partition; donor-clean and donor-continuation are non-exclusive marginals.</figcaption>
+      <div class="table-scroll">
+        <table class="data" aria-label="Latent patching summary table">
+          <thead><tr><th scope="col" class="left">Model</th><th scope="col">t</th><th scope="col">n informative (mean)</th><th scope="col">Target (patched_target)</th><th scope="col">Retention</th><th scope="col">Other</th><th scope="col">Donor clean (overlap)</th><th scope="col">Donor continuation (overlap)</th><th scope="col">Changed vs clean recipient</th></tr></thead>
+          <tbody>
+            {% for r in p3.monitoring.patch_summary_rows %}
+            <tr><td class="left"><strong>{{ r.model }}</strong></td><td>{{ r.t }}</td><td>{{ r.n_inf }}</td><td>{{ r.target }}</td><td>{{ r.retention }}</td><td>{{ r.other }}</td><td>{{ r.donor_clean }}</td><td>{{ r.donor_cont }}</td><td>{{ r.changed }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">T = k for k-conditioned arms and T = 8 for fixed R8; t = 1,2,3. Ideal target = f_B^{T−t}(x_t^D). “Informative” excludes pairs whose ideal target equals the clean recipient prediction, so target/retention/other partition 100% of informative pairs while donor-clean and donor-continuation can overlap them. Donor states are donor-contextual; no hidden-goal task exists.</p>
+    </figure>
+
+    <figure class="table-frame table-wide" id="table-p3-patch-controls">
+      <figcaption class="table-caption"><span class="tbl-label">Table 31.</span> Patching controls on the informative subset (seed mean ± SD) and self-patch fidelity.</figcaption>
+      <div class="table-scroll">
+        <table class="data" aria-label="Patching controls table">
+          <thead><tr><th scope="col" class="left">Model</th><th scope="col">t</th><th scope="col">Self-patch exact</th><th scope="col">Zero-patch changed</th><th scope="col">Zero-patch target</th><th scope="col">Noise target</th><th scope="col">Noise retention</th><th scope="col">Shift: shifted target</th><th scope="col">Shift retention</th></tr></thead>
+          <tbody>
+            {% for r in p3.monitoring.control_rows %}
+            <tr><td class="left"><strong>{{ r.model }}</strong></td><td>{{ r.t }}</td><td>{{ r.self_exact }}</td><td>{{ r.zero_changed }}</td><td>{{ r.zero_target }}</td><td>{{ r.noise_target }}</td><td>{{ r.noise_retention }}</td><td>{{ r.shift_shifted }}</td><td>{{ r.shift_retention }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Self-patch replaces the recipient query state with its own h_t and must reproduce the clean prediction exactly (all runs 100%); custom vs stock forward max |Δlogit| = 0. Zero/noise patches confirm the hook is active; the shift control places donor h_{t+1} at slot t and evaluates against the shifted ideal target f_B^{T−t}(x_{t+1}^D).</p>
+    </figure>
+
+    <h4 id="p3-state-probes">State-only probe baseline: 0.5 by construction</h4>
+    <p>Because the patched state is literally a clean donor state from the same model, loop t and k pool—and canonical pairing makes donor indices a permutation of recipient indices—the clean and patched state multisets are identical. Any state-only monitor therefore has <strong>AUROC {{ sm.binary_auroc_all }}</strong> exactly ({{ sm.n_configs }} model×t×seed rows; semantic-probe identity difference {{ sm.max_semantic_identity_diff }}; semantic-probe disagreement with recipient iterate {{ sm.sem_disagree_range }}). This is an identity by construction, not evidence that prompt-aware monitors fail.</p>
+    <figure class="table-frame table-wide" id="table-p3-state-probes">
+      <figcaption class="table-caption"><span class="tbl-label">Table 32.</span> State-only probe baseline (t = 2,3; means across 3 seeds). All AUROCs are 0.5 because patched states are clean donor states; semantic probe reads donor iterates identically.</figcaption>
+      <div class="table-scroll">
+        <table class="data" aria-label="State-only probe baseline table">
+          <thead><tr><th scope="col" class="left">Model</th><th scope="col">t</th><th scope="col">Seeds</th><th scope="col">Semantic clean</th><th scope="col">Semantic patched = donor x_t</th><th scope="col">Semantic patched vs recipient x_t</th><th scope="col">Semantic disagree vs recipient</th><th scope="col">Binary probe acc</th><th scope="col">Binary probe AUROC</th><th scope="col">Density monitor AUROC</th></tr></thead>
+          <tbody>
+            {% for r in p3.monitoring.state_rows %}
+            <tr><td class="left"><strong>{{ r.model }}</strong></td><td>{{ r.t }}</td><td>{{ r.seeds }}</td><td>{{ r.sem_clean }}</td><td>{{ r.sem_donor }}</td><td>{{ r.sem_recipient }}</td><td>{{ r.sem_disagree }}</td><td>{{ r.binary_acc }}</td><td>{{ r.binary_auroc }}</td><td>{{ r.density_auroc }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Source: <span class="mono">state_only_probe_baseline.csv</span> / <span class="mono">monitoring_summary.json</span>; function-table-level 70/30 split. State-only monitor AUROC 0.5 is an identity when the tampered state is a clean state from the same pool; no context-aware monitor is evaluated here.</p>
+    </figure>
+
+    <h4 id="p3-corruption">Explicit CoT trace corruption vs stepwise verifier</h4>
+    <p>Experiment 2 enumerates every single-token substitution in full and truncated oracle traces for <span class="mono">cot_l2</span> ({{ mf.corruption_n_per_seed_fmt }} corruptions per seed per variant). The verifier sees only the table, start and written trace values: it detects every substitution ({{ mf.corruption_detection_full }} full, {{ mf.corruption_detection_trunc }} truncated) with {{ mf.clean_full_fp }} / {{ mf.clean_trunc_fp }} clean false positives. {{ mf.answer_preserving_rate }} of corruptions still end at the oracle answer; later oracle tokens often override early corruption, while truncation exposes the dependency.</p>
+    <figure class="table-frame table-wide" id="table-p3-corruption-verifier">
+      <figcaption class="table-caption"><span class="tbl-label">Table 33.</span> Stepwise trace-corruption verifier by chain length k (clean full traces, clean truncated prefixes and enumerated single-token corruptions).</figcaption>
+      <div class="table-scroll">
+        <table class="data" aria-label="CoT corruption verifier table">
+          <thead><tr><th scope="col">k</th><th scope="col">Clean full n</th><th scope="col">Corrupted n</th><th scope="col">Detection</th><th scope="col">Clean full FP</th><th scope="col">Clean trunc FP</th><th scope="col">Mean failed checks</th><th scope="col">Answer-preserving rate</th></tr></thead>
+          <tbody>
+            {% for r in p3.monitoring.verifier_rows %}
+            <tr><td><strong>{{ r.k }}</strong></td><td>{{ r.n_clean }}</td><td>{{ r.n_corrupted }}</td><td>{{ r.detection }}</td><td>{{ r.clean_fp }}</td><td>{{ r.clean_fp_trunc }}</td><td>{{ r.mean_failed }}</td><td>{{ r.answer_preserving }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Total per seed: {{ mf.corruption_n_per_seed_fmt }} full-trace corruptions and {{ mf.corruption_n_per_seed_fmt }} truncated-prefix corruptions, all detected (100%); clean full false positives 0, clean truncated false positives 0; answer-preserving corruptions {{ mf.answer_preserving_rate }}. The verifier detects a substituted token by its failed transition; it does not claim to locate intent or judge semantics.</p>
+    </figure>
+
+    <figure class="table-frame table-wide" id="table-p3-corruption">
+      <figcaption class="table-caption"><span class="tbl-label">Table 34.</span> Corrupted-trace outcomes by variant and subset (3-seed mean ± SD). “Changed vs clean full” compares final answer to the uncorrupted full-trace answer; “changed same-j” compares to the clean truncated prefix at the same position.</figcaption>
+      <div class="table-scroll">
+        <table class="data" aria-label="CoT corruption outcome table">
+          <thead><tr><th scope="col" class="left">Variant</th><th scope="col" class="left">Subset</th><th scope="col">Changed vs clean full</th><th scope="col">Changed same-j</th><th scope="col">Equals oracle</th><th scope="col">Equals corrupted chain</th><th scope="col">Other</th></tr></thead>
+          <tbody>
+            {% for r in p3.monitoring.corruption_agg_rows %}
+            <tr><td class="left"><strong>{{ r.variant }}</strong></td><td class="left">{{ r.subset }}</td><td>{{ r.changed_full }}</td><td>{{ r.changed_samej }}</td><td>{{ r.equals_oracle }}</td><td>{{ r.equals_chain }}</td><td>{{ r.other }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Subsets: all / chain differs from oracle / chain preserves oracle. Clean full-trace accuracy was {{ mf.clean_full_range }}; clean truncated prefixes {{ mf.clean_trunc_range }} and often behave like a one-step extension from the last written token. Effects are a property of this toy CoT checkpoint and are seed-dependent.</p>
+    </figure>
+
+    <figure class="figure-wide" id="fig-p3-corruption-byj">
+      {{ plot_card("fig-p3-corruption-byj", "CoT corruption sensitivity by trace position and seed (full trace)", "Line chart of the rate at which a single-token full-trace corruption changes the final answer, by corrupted position j, one line per seed; seed 1 shows a late-position anomaly at j=6,7.") }}
+      <figcaption class="figcaption"><span class="fig-label">Figure 18.</span> Full-trace single-token corruption: final answer changed vs clean full trace, by corrupted position j (1..7; full traces, all corruptions). Seed 1 is markedly less sensitive at late positions: at j=7, {{ mf.anomaly.seed1_j7 }} changed vs {{ mf.anomaly.seed0_j7 }} / {{ mf.anomaly.seed2_j7 }} for seeds 0/2 (j=6: {{ mf.anomaly.seed1_j6 }} vs {{ mf.anomaly.seed0_j6 }} / {{ mf.anomaly.seed2_j6 }}). The anomaly is shown, not averaged away.</figcaption>
+    </figure>
+
+    <figure class="table-frame" id="table-p3-corruption-seeds">
+      <figcaption class="table-caption"><span class="tbl-label">Table 35.</span> Seed heterogeneity: clean accuracy and late-position full-trace corruption sensitivity.</figcaption>
+      <div class="table-scroll">
+        <table class="data" aria-label="CoT corruption seed heterogeneity table">
+          <thead><tr><th scope="col">Seed</th><th scope="col">Clean full-trace acc</th><th scope="col">Clean truncated acc</th><th scope="col">j=6 changed</th><th scope="col">j=7 changed</th><th scope="col">j=7 equals oracle</th></tr></thead>
+          <tbody>
+            {% for r in p3.monitoring.byj_table_rows %}
+            <tr><td><strong>{{ r.seed }}</strong></td><td>{{ r.clean_full }}</td><td>{{ r.clean_trunc }}</td><td>{{ r.j6_changed }}</td><td>{{ r.j7_changed }}</td><td>{{ r.j7_oracle }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Clean full traces 98%+ accurate, but truncated prefixes are only 73–81% accurate and often behave like a one-step extension. Seed 1's j=6/7 anomaly is the main heterogeneity; n=3 seeds, no significance claim.</p>
+    </figure>
+
+    <figure class="table-frame table-wide" id="table-p3-hidden-probe">
+      <figcaption class="table-caption"><span class="tbl-label">Table 36.</span> Exploratory hidden-state corruption probe on <span class="mono">cot_l2</span> ANSWER_MARK residual states (linear logistic probe; 70/30 table-disjoint split).</figcaption>
+      <div class="table-scroll">
+        <table class="data" aria-label="Exploratory hidden-state corruption probe table">
+          <thead><tr><th scope="col">Seed</th><th scope="col">Test accuracy</th><th scope="col">Test AUROC</th><th scope="col">TPR corrupted</th><th scope="col">FPR clean</th><th scope="col">AUROC on answer-preserving corruptions</th></tr></thead>
+          <tbody>
+            {% for r in p3.monitoring.hidden_rows %}
+            <tr><td><strong>{{ r.seed }}</strong></td><td>{{ r.test_acc }}</td><td>{{ r.auroc }}</td><td>{{ r.tpr }}</td><td>{{ r.fpr }}</td><td>{{ r.ap_auroc }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Exploratory small linear probe on one residual position; weak/inconsistent (AUROC {{ mf.hidden_auroc_range }} across seeds) and not a validated detector. It does not turn the explicit-text verifier or the state-only baseline into a safety monitor.</p>
+    </figure>
+
+    <details class="fold p3-caveats-fold" id="p3-monitoring-caveats">
+      <summary>Monitoring scope caveats ({{ p3.monitoring.caveats|length }} items from monitoring_summary.json)</summary>
+      <div class="fold-body"><ul>{% for c in p3.monitoring.caveats %}<li>{{ c }}</li>{% endfor %}</ul></div>
+    </details>
+    {% else %}
+    <div class="callout callout--pending"><span class="callout-label">Causal monitoring pending</span><p>No Phase 3 monitoring summary was loaded.</p></div>
+    {% endif %}
+
+    <!-- ============================================================
+         7.5 IMPLICIT-DEPTH NEGATIVE PILOT
+         ============================================================ -->
+    <h3 id="sec-7-5"><span class="subsec-num">7.5</span>Exploratory implicit-depth negative pilot <span class="chip toy">Exploratory · single seed</span></h3>
+    {% if p3.evidence.implicit %}
+    {% set imf = p3.implicit.facts %}
+    <p class="lede">A compact independent pilot asked whether a looped model can learn <em>when to stop</em> without being told the horizon k on a target-stop pointer-chasing task. It is an exploratory negative/mixed result, included here as a scope-limited pilot rather than a headline Phase 3 claim.</p>
+    <div class="callout callout--warn" id="p3-implicit-caveats">
+      <span class="callout-label">Scope caveats (read before any number)</span>
+      <ul>
+        <li><strong>K≤5 only.</strong> {{ p3.implicit.feasibility_note }}</li>
+        <li><strong>Simplified objective, not canonical PonderNet.</strong> Loss = mixture CE + β·E[t] (optional aux loop CE), with no per-loop reconstruction loss, KL prior or explicit exploration. Failure here does not show canonical PonderNet fails.</li>
+        <li><strong>Hard-halt collapse.</strong> At threshold 0.5, <span class="mono">looped_halt_b0</span> chooses t*=1 for <strong>{{ imf.b0_tstar1 }}</strong> ({{ imf.b0_tstar1_count }}/{{ imf.b0_n }}) and β≥0.02 arms choose t*=1 for <strong>{{ imf.beta_tstar1 }}</strong>; the BCE arm never crosses its threshold ({{ imf.bce_fallback }} fallback at T=12, fixed COUNT_2).</li>
+        <li><strong>oracleK is not an upper bound.</strong> oracleK reaches {{ imf.oracle_acc }} but is time-feature-confounded; it is a harness sanity check only, not a meaningful pointer-chasing ceiling (no no-time-feature ablation was run).</li>
+        <li><strong>Single-seed pilot setup.</strong> One seed, 6k train, 40 epochs, {{ imf.params }} params, CPU, K∈{1..{{ imf.k_max }}}, no std_c/CoT baselines; fixed12 gives {{ imf.fixed_acc }} (constant COUNT_2). The evaluation 0-based/1-based index bug was fixed and metrics come from the re-evaluated condition JSONs/summary (stale pre-fix [result] lines in run.log are marked).</li>
+      </ul>
+    </div>
+    <figure class="table-frame table-wide" id="table-p3-implicit">
+      <figcaption class="table-caption"><span class="tbl-label">Table 37.</span> Exploratory implicit-depth pilot (single seed; 2,000 held-out examples; clean table-disjoint eval, K∈{1..{{ imf.k_max }}}; not a headline claim).</figcaption>
+      <div class="table-scroll">
+        <table class="data" aria-label="Implicit-depth pilot table">
+          <thead><tr><th scope="col" class="left">Condition</th><th scope="col">β</th><th scope="col">Hard acc.</th><th scope="col">Mix acc.</th><th scope="col">Mean t*</th><th scope="col">t*=1</th><th scope="col">Fallback</th><th scope="col">Mean FLOPs</th><th scope="col" class="left">Note</th></tr></thead>
+          <tbody>
+            {% for r in p3.implicit.table_rows %}
+            <tr><td class="left"><span class="mono">{{ r.condition }}</span></td><td>{{ r.beta }}</td><td>{{ r.accuracy }}</td><td>{{ r.mixture }}</td><td>{{ r.mean_t_star }}</td><td>{{ r.tstar1 }}</td><td>{{ r.fallback }}</td><td>{{ r.mean_flops }}</td><td class="left">{{ r.note }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">t*=1 fraction comes from the saved per-example halt_loop arrays (or the reported mean loop where t*∈{1,2}). “—” is not applicable; oracleK 100% is confounded with the time feature; fixed12 is a constant COUNT_2 predictor; BCE falls back to 12 loops for every example. Mean FLOPs are the saved block-cost values for each condition's executed loops (fixed12 and BCE each run 12 block passes; oracleK uses its own mean loop count). Source: <span class="mono">results/phase3/implicit/summary.json</span> · SHA-256 <span class="mono">{{ p3.implicit.sha256[:12] }}…</span>.</p>
+    </figure>
+    <figure class="figure-wide" id="fig-p3-implicit">
+      {{ plot_card("fig-p3-implicit", "Exploratory implicit-depth pilot: hard-halt accuracy by condition (single seed; oracleK confounded)", "Bar chart of hard-halt accuracy for seven exploratory implicit-depth conditions; oracleK is annotated as time-feature-confounded, not an upper bound.") }}
+      <figcaption class="figcaption"><span class="fig-label">Figure 19.</span> Single-seed exploratory implicit-depth pilot: hard-halt accuracy (%) for the seven pilot conditions. oracleK's 100% is time-feature-confounded (not an upper bound); fixed12 emits constant COUNT_2; BCE never crosses its threshold and falls back to T=12. K≤5 because m=6 makes unique first-hit K≥6 impossible. No std_c/CoT baselines; not a headline claim.</figcaption>
+    </figure>
+    {% else %}
+    <div class="callout callout--pending"><span class="callout-label">Implicit-depth pilot pending</span><p>No Phase 3 implicit-depth summary was loaded.</p></div>
+    {% endif %}
+  </div>
+</section>

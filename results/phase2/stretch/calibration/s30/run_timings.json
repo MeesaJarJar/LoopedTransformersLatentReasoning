@@ -1,0 +1,30 @@
+{
+  "data_seconds": 0.09637239999938174,
+  "looped_adaptive": {
+    "train_seconds": 6.98697170000014,
+    "eval_seconds": 0.39124789999914356,
+    "wall_seconds": 8.41769639999984
+  },
+  "looped_adaptive_aux": {
+    "train_seconds": 8.757424200000969,
+    "eval_seconds": 0.38736100000096485,
+    "wall_seconds": 9.155300000002171
+  },
+  "looped_r8": {
+    "train_seconds": 10.679607500002021,
+    "eval_seconds": 1.2223469000018667,
+    "wall_seconds": 11.910698300001968
+  },
+  "std_c_r8": {
+    "train_seconds": 12.980707799997617,
+    "eval_seconds": 1.22780849999981,
+    "wall_seconds": 14.225342499998078
+  },
+  "cot_l2": {
+    "train_seconds": 5.353778900000179,
+    "eval_seconds": 2.0557644000000437,
+    "wall_seconds": 7.423525099999097
+  },
+  "total_seconds": 51.37840249999863,
+  "summary_seconds": 0.025250799997593276
+}

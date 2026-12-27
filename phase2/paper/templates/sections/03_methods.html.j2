@@ -1,0 +1,136 @@
+{% from "macros.html.j2" import cite with context %}
+<section class="paper-section" id="sec-3" data-toc-section>
+  <div class="section-head prose">
+    <div class="section-num">Section 3</div>
+    <h2>Experimental System and Methods</h2>
+    <p class="section-dek">What Phase 1 actually built, trained, and counted. The formulas below are the same ones driving Exhibit 1; the task definitions are the ones visualised in Exhibits 2, 3 and 5.</p>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="prose">
+    <h3 id="sec-3-1"><span class="subsec-num">3.1</span>Models and the two fair baselines</h3>
+    <p>All Phase 1 models are tiny causal decoder-only Transformers with learned token and positional embeddings, pre-LayerNorm blocks, manual multi-head self-attention, a GELU feed-forward network, a final LayerNorm, and an <em>untied</em> language-model head. Phase 1 used \(d_{\mathrm{model}}=64\), \(4\) heads, \(d_{\mathrm{ff}}=128\) and dropout \(0\) for the model family, with width/FFN searched only for the parameter-matched single block. Loop embeddings are zero-initialised, so a fresh \(R=1\) looped model is exactly a one-block standard model with the same weights.</p>
+
+    <p>Because a weight-tied model and an untied model cannot simultaneously match both parameters and FLOPs, Phase 1 compares against two primary baselines. Exact parameter accounting (including all biases, but not the bias-free LM head) is compact enough to state in closed form. With vocabulary size \(V\), maximum sequence length \(S_{\max}\) and width \(d\):</p>
+    \[
+      \mathrm{base}(V,S_{\max},d)=d\,(2V+S_{\max}+2),\qquad
+      B(d,d_{\mathrm{ff}})=4d^{2}+2d\,d_{\mathrm{ff}}+9d+d_{\mathrm{ff}}.
+    \]
+    <p>Here \(\mathrm{base}\) collects token embeddings (\(Vd\)), positional embeddings (\(S_{\max}d\)), the final LayerNorm (\(2d\)) and the untied head (\(dV\)); \(B\) is one pre-LN Transformer block: QKV and output projections, two LayerNorms, and the two-layer GELU MLP. The parameter counts are therefore</p>
+    \[
+      P_{\mathrm{looped}}(R)=\mathrm{base}+B+Rd,\qquad
+      P_{\mathrm{std\_c}}(R)=\mathrm{base}+R\,B,\qquad
+      P_{\mathrm{std\_p}}=\mathrm{base}(V,S_{\max},d')+B(d',d'_{\mathrm{ff}}).
+    \]
+    <p>The term \(Rd\) in the looped model is its per-loop-step embedding table. Number of heads does not change the parameter count, only how the attention matmuls are shaped, provided \(d_{\mathrm{model}}\) is divisible by \(n_{\mathrm{heads}}\). The width search for Std_p chooses one block closest to the Looped-R8 parameter count.</p>
+  </div>
+
+  <figure class="table-frame table-wide" id="table-models">
+    <figcaption class="table-caption">
+      <span class="tbl-label">Table 2.</span> Phase 1 model variants, exact parameter formulas, and the role each plays in the comparison.
+    </figcaption>
+    <div class="table-scroll">
+      <table class="data" aria-label="Phase 1 model variants and parameter formulas">
+        <thead>
+          <tr>
+            <th scope="col" class="left">Variant</th>
+            <th scope="col" class="left">What it computes</th>
+            <th scope="col" class="left">Parameters</th>
+            <th scope="col" class="left">Role in the comparison</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="left"><strong>Looped-R</strong></td>
+            <td class="left" style="white-space:normal">One shared block applied \(R\) times with per-loop-step embeddings; \(R\) direct answer tokens, no trace.</td>
+            <td class="left"><span class="mono">base + B + R·d</span></td>
+            <td class="left" style="white-space:normal">Candidate: parameter-efficient serial depth stored in latent state.</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>Std_c-R</strong></td>
+            <td class="left" style="white-space:normal">\(R\) distinct untied blocks at the same width and FFN; same forward FLOPs as Looped-R at equal \(R\).</td>
+            <td class="left"><span class="mono">base + R·B</span></td>
+            <td class="left" style="white-space:normal">Compute-matched baseline: tests whether <em>looping</em> buys anything beyond serial depth.</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>Std_p</strong></td>
+            <td class="left" style="white-space:normal">One wide untied block with \(d',d'_{\mathrm{ff}}\) searched to match Looped-R8 parameters. Geometry: \(d'=56, d'_{\mathrm{ff}}=208\) (52,680; +0.50%). Colouring: \(d'=72, d'_{\mathrm{ff}}=80\) (44,216; +0.56%).</td>
+            <td class="left"><span class="mono">base(d′) + B(d′, d′<sub>ff</sub>)</span></td>
+            <td class="left" style="white-space:normal">Parameter-matched baseline: tests whether a single wide step can match a looped model at similar size.</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>CoT (Std_c-R8)</strong></td>
+            <td class="left" style="white-space:normal">Eight-layer untied model trained to emit an explicit oracle trace before the answer; evaluated under trace-token budgets. Geometry trace: 4 tokens (rot, refl, dr, dc). Colouring trace: deterministic DFS TRY/CHECK tokens then an answer marker and six colours.</td>
+            <td class="left"><span class="mono">base + 8·B</span><br><span class="small">286,208 (geometry)<br>277,760 (colouring)</span></td>
+            <td class="left" style="white-space:normal">Explicit-computation baseline. Its 8-layer base is compute-matched to Looped-R8, not to smaller loop counts; generated trace tokens are charged to its FLOPs.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Geometry vocabulary \(V=131\), \(S_{\max}=24\) (\(\mathrm{base}=18{,}432\), \(B=33{,}472\)); colouring \(V=29\), \(S_{\max}=96\) (\(\mathrm{base}=9{,}984\), \(B=33{,}472\)). Looped-R parameter counts: geometry 51,968 / 52,032 / 52,160 / 52,416 and colouring 43,520 / 43,584 / 43,712 / 43,968 for \(R=1,2,4,8\). See <span class="mono">results/default/summary.json → param_match</span> for search metadata.</p>
+  </figure>
+
+  <div class="prose">
+    <h3 id="sec-3-2"><span class="subsec-num">3.2</span>Experiment 1 — geometry analogy over \(D_4 \ltimes \mathbb{Z}^2\)</h3>
+    <p>Each problem shows three panels \(A,B,C\), each containing three coloured points (colours 0, 1, 2) on a \(5\times 5\) grid. A hidden grid isometry \(g\) maps \(A\) to \(B\), and the model must output \(D=g(C)\) as three cell tokens (colours are implied by position). In centred coordinates \((x,y)=(r-2,c-2)\), every such isometry has the form</p>
+    \[
+      g(p)=M p+t,\qquad M\in D_4,\quad t\in\mathbb{Z}^2,
+    \]
+    <p>with \(D_4\) the eight rotations and reflections of the square grid. Only instances with non-collinear \(A\) (hence \(B\)) and \(C\) were used, so the coloured triple determines \(g\) uniquely. No coordinates or transform labels are given to direct models: the prompt is 14 tokens (BOS, three panel markers, nine colour+cell point tokens, query marker), and the direct target is three answer-cell tokens. The CoT baseline instead emits a four-token transform trace—rotation \(k\), reflection flag, row shift \(dr\), column shift \(dc\)—then a forced answer marker and the three answer cells.</p>
+  </div>
+
+  <div class="exhibit figure-wide" style="border-style:dashed;background:var(--card);box-shadow:var(--shadow-soft);margin-top:22px;margin-bottom:26px">
+    <div class="exhibit-body" style="padding-bottom:16px">
+      <div class="subhead" style="margin-bottom:5px">
+        <h4>Split design · what was seen in training vs held out</h4>
+        <span class="subhead-note">Group structure at a glance</span>
+      </div>
+      <div class="d4-legend" style="margin-top:0;gap:8px 18px">
+        <span class="split-pill">IID · 50% pure \(D_4\): 7 non-identity elements, \(t=0\)</span>
+        <span class="split-pill">IID · 50% pure translations: 28 classes, \(M=I\)</span>
+        <span class="split-pill" style="border-color:var(--amber-line);background:var(--amber-soft)">OOD · 196 held-out compositions: non-identity \(M\) + non-zero \(t\)</span>
+        <span class="split-pill">sizes: 20,000 train / 1,000 val / 2,000 IID test / 2,000 OOD test</span>
+      </div>
+      <p class="small" style="margin:10px 0 0">Classes with fewer than 9 feasible cells were excluded; duplicate panel instances were excluded across splits. The OOD split is deliberately zero-shot composition: neither component is new, but the <em>product</em> \((M,t)\) with both parts non-trivial was never seen as a net transform. Exhibit 2 lets you manipulate the same group and split logic.</p>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h3 id="sec-3-3"><span class="subsec-num">3.3</span>Experiment 2 — graph-colouring search and trace budgets</h3>
+    <p>Six-node graphs are encoded as 15 upper-triangle edge bits; the model outputs a valid 3-colouring as six colour tokens. The graph pool contains 19,135 unique non-bipartite graphs with between 2 and 12 canonical solutions (up to colour permutation) and a deterministic degree-ordered backtracking trace of at most 40 tokens; the default splits are 12,000 train, 500 validation and 1,000 test graphs. Random guessing is not near ceiling on this pool (about 4% on average, up to roughly 10% on some graphs).</p>
+
+    <p>Direct and latent models emit the six colours with no intermediate text. The CoT model is trained to emit a deterministic depth-first search trace of <span class="mono">TRY(vertex,color)</span> and <span class="mono">CHECK_OK / CHECK_FAIL</span> tokens, then <span class="mono">ANSWER_MARK</span>, then the six colours. At inference a trace budget \(T\in\{0,8,16,32,64\}\) caps trace length: at \(T=0\) the answer marker is forced immediately; for \(T>0\) the model may emit the marker voluntarily at any even step before the cutoff. If it has not done so by step \(T\), the marker is force-appended. Training includes complete traces plus (with probability 0.5) truncated prefixes whose forced-marker cutoffs were drawn from \(\{0,8,16,32\}\).</p>
+
+    <div class="callout callout--warn">
+      <span class="callout-label">Protocol caveats that matter for interpretation</span>
+      <ul>
+        <li><strong>Train / inference mismatch.</strong> Forced markers during training occurred only at the configured cutoffs, whereas at inference the model can emit the marker at any even step. This likely matters more for temperature-1 sampling than for greedy evaluation, but it remains a limitation.</li>
+        <li><strong>Trace faithfulness is not scored.</strong> On colouring, only final-answer validity under constrained syntax is evaluated. Unlike geometry, there is no trace-correctness metric; a valid colouring does not prove the printed trace caused it.</li>
+        <li><strong>Asymmetric baseline.</strong> The CoT model has eight layers at every budget, including \(T=0\): it already costs 70.14M FLOPs there versus 8.69M for Looped-R1 or Std_c-R1. Part of the cost gap is the 8-layer base, not only the generated trace tokens.</li>
+        <li><strong>Matched-validity cost is interpolated, never extrapolated.</strong> For a target validity \(v^*\), FLOPs are interpolated linearly in validity against \(\log_{10}(\text{FLOPs})\) between the two bracketing evaluated configurations; if the lowest-compute point already exceeds \(v^*\), that boundary point is reported.</li>
+      </ul>
+    </div>
+
+    <h3 id="sec-3-4"><span class="subsec-num">3.4</span>Analytic inference FLOPs and the KV-cache caveat</h3>
+    <p>Phase 1's cost counter counts matrix-multiply operations only, with one multiply-add charged as 2 FLOPs. For one forward pass over \(S\) tokens with \(L\) effective blocks, width \(d\), FFN width \(d_{\mathrm{ff}}\) and vocabulary \(V\):</p>
+    \[
+      \mathrm{FWD}(S;L,d,d_{\mathrm{ff}},V)
+      = L\Bigl(8Sd^{2}+4S^{2}d+4S\,d\,d_{\mathrm{ff}}\Bigr)+2S\,d\,V.
+    \]
+    <p>The bracket is one block: QKV projection \(6Sd^2\), output projection \(2Sd^2\), attention scores and weighted sum \(4S^2d\), and the two FFN linears \(4Sdd_{\mathrm{ff}}\). The LM head term \(2SdV\) is charged over all \(S\) positions. Embeddings, LayerNorm, softmax, GELU, dropout, bias additions, loop-embedding additions, padding and sampling overhead are excluded.</p>
+
+    <p>Phase 1 decodes <strong>without a KV cache</strong>: every generated token requires a fresh forward pass over the whole growing context. For a 14-token geometry prompt and three direct answer tokens, the three forward contexts are \(14,15,16\), so Looped-R8 and Std_c-R8 both cost 25.734M analytic FLOPs per example. For CoT with a 4-token trace and forced marker, the calls are at contexts \(14,15,16,17,19,20,21\), costing 70.449M. With an <button type="button" class="term" data-tip="A KV cache stores attention keys and values for earlier tokens, so each new token computes only its own query instead of reprocessing the whole prefix.">ideal KV cache</button>, prefill would be paid once and each later token would process only one new query against cached keys and values; generated-token costs would fall sharply, and the CoT/direct ratios would shrink. The Phase 1 ratios are therefore <em>implementation-specific</em>, not properties of latent versus explicit reasoning in general.</p>
+
+    <div class="callout callout--pending">
+      <span class="callout-label">Interactive companion · Exhibit 1</span>
+      <p>The calculator in <a href="#exhibit-unroll">§5.1</a> evaluates the exact parameter formulas and both the no-cache and optimistic KV-cache versions of this FLOP count. At its default Phase 1 geometry preset it reproduces 52,416 / 286,208 / 52,680 parameters and 25.73M / 70.45M no-cache FLOPs. The KV-cache branch is an explicit idealisation (zero cache-memory or bandwidth cost, matmul counts only), included to show the direction and rough magnitude of the accounting sensitivity.</p>
+    </div>
+
+    <h3 id="sec-3-5"><span class="subsec-num">3.5</span>Experiment 3 — diversity, conditional entropy, and toy probes</h3>
+    <p><strong>Diversity protocol.</strong> For each of 200 test graphs, each row draws 64 samples at temperature 1.0. Raw validity is recorded over all 64 draws. Diversity is measured on the first \(K=8\) valid samples (or fewer if fewer than eight occur before the budget is exhausted): unique valid canonical colourings, coverage of the graph's full canonical solution set, and Shannon entropy of the collected valid-sample distribution normalised by \(\log\min(K,N_g)\), where \(N_g\) is the graph's number of canonical solutions. Conditional means are averaged over graphs with <em>at least one</em> valid sample—not only graphs that reached \(K=8\). Graphs with fewer valid draws contribute fewer samples, and each row used its own deterministic sampling seed rather than shared common random numbers.</p>
+
+    <p>These choices make the conditional columns sensitive to raw validity and sample collection. A row that validly solves only a small fraction of graphs will collect fewer than \(K\) valid samples per graph and have its diversity computed from thinner evidence. The simulator in <a href="#exhibit-diversity">§5.5</a> isolates this mechanism in a toy model where both competing models share exactly the same conditional distribution.</p>
+
+    <p><strong>Toy linear probes.</strong> Independently of sampling, controlled candidates are built for probe graphs: all six valid colour permutations of the oracle colouring plus invalid single-vertex recolorings. Classes are not balanced (about 37% of candidates are valid: train positive rate 0.373, test 0.370), and there are 3,223 candidates per model (2,249 train / 974 test) with a graph-level 70/30 split. Direct models see prompt plus candidate colours; CoT probes see an <em>oracle</em> trace prefix of length \(T\), an answer marker, and the candidate colours. The feature is the final-layer hidden state after the complete candidate answer—not a loop-state activation and not an online monitoring signal. Logistic regression predicts validity (AUROC, accuracy) and each violated edge (macro average precision across the 15 edges).</p>
+  </div>
+</section>

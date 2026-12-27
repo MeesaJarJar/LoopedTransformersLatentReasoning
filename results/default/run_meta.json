@@ -1,0 +1,19 @@
+{
+  "config_path": "D:\\repos\\NovelAI\\looped-latent-poc\\configs\\default.json",
+  "experiments": [
+    "geometry",
+    "coloring",
+    "diversity"
+  ],
+  "force": false,
+  "device_info": {
+    "requested": "auto",
+    "torch_cuda_available": true,
+    "cuda_device_name": "NVIDIA GeForce RTX 4070",
+    "cuda_free_gb": 2.657,
+    "cuda_total_gb": 11.994,
+    "min_free_gb": 1.5,
+    "reason": "CUDA free memory 2.66 GiB >= threshold 1.50 GiB"
+  },
+  "resolved_device": "cuda"
+}

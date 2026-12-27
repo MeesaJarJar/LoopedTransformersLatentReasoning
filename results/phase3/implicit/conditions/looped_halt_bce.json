@@ -1,0 +1,469 @@
+{
+  "condition": {
+    "id": "looped_halt_bce",
+    "kind": "looped_halt_bce",
+    "beta": null,
+    "arch": "looped"
+  },
+  "model_spec": {
+    "task": "implicit_target_stop_pointer_chasing",
+    "variant": "looped",
+    "vocab_size": 53,
+    "max_seq_len": 16,
+    "d_model": 64,
+    "n_heads": 4,
+    "d_ff": 128,
+    "n_layers": 12,
+    "dropout": 0.0,
+    "loop_enc_scale": 0.1,
+    "t_max": 12,
+    "n_counts": 5,
+    "query_pos": 12
+  },
+  "n_parameters": 41542,
+  "seed": 20261226,
+  "data_split_sizes": {
+    "train": 6000,
+    "iid": 2000
+  },
+  "train": {
+    "condition_id": "looped_halt_bce",
+    "kind": "looped_halt_bce",
+    "beta": null,
+    "epochs": 40,
+    "batch_size": 128,
+    "steps": 1880,
+    "steps_per_epoch": 47,
+    "n_examples": 6000,
+    "seed": 20261226,
+    "device": "cpu",
+    "lr": 0.002,
+    "weight_decay": 0.01,
+    "warmup_frac": 0.05,
+    "min_lr_frac": 0.05,
+    "grad_clip": 1.0,
+    "train_seconds": 70.80791809999937,
+    "final_loss": 0.19867757153003773,
+    "loss_history": [
+      {
+        "epoch": 1,
+        "mean_loss": 1.945571557004401,
+        "lr": 0.0010212765957446808,
+        "epoch_seconds": 1.8808706999989226,
+        "mean_bce_hazard": 0.42627565911475646,
+        "mean_ce_answer_at_K": 1.519295890280541
+      },
+      {
+        "epoch": 2,
+        "mean_loss": 0.802609808901523,
+        "lr": 0.002,
+        "epoch_seconds": 1.8692747999957646,
+        "mean_bce_hazard": 0.2713486780511572,
+        "mean_ce_answer_at_K": 0.531261127521383
+      },
+      {
+        "epoch": 3,
+        "mean_loss": 0.23338505562315595,
+        "lr": 0.0019967552683563365,
+        "epoch_seconds": 1.9430003000015859,
+        "mean_bce_hazard": 0.219942071019335,
+        "mean_ce_answer_at_K": 0.013442982969052613
+      },
+      {
+        "epoch": 4,
+        "mean_loss": 0.21460981920678565,
+        "lr": 0.0019870432382325864,
+        "epoch_seconds": 2.2711693000019295,
+        "mean_bce_hazard": 0.21253950767060545,
+        "mean_ce_answer_at_K": 0.0020703102630424373
+      },
+      {
+        "epoch": 5,
+        "mean_loss": 0.21188200629772025,
+        "lr": 0.0019709302526423637,
+        "epoch_seconds": 2.183678300003521,
+        "mean_bce_hazard": 0.21085020329089874,
+        "mean_ce_answer_at_K": 0.0010318025584986552
+      },
+      {
+        "epoch": 6,
+        "mean_loss": 0.2105041653551954,
+        "lr": 0.0019485263796156027,
+        "epoch_seconds": 1.86633179999626,
+        "mean_bce_hazard": 0.20943094377822064,
+        "mean_ce_answer_at_K": 0.0010732216116516515
+      },
+      {
+        "epoch": 7,
+        "mean_loss": 0.21319013675476642,
+        "lr": 0.0019199846603223047,
+        "epoch_seconds": 2.374009200000728,
+        "mean_bce_hazard": 0.21026762812695604,
+        "mean_ce_answer_at_K": 0.002922507367676441
+      },
+      {
+        "epoch": 8,
+        "mean_loss": 0.20842086793260373,
+        "lr": 0.0018855000636461645,
+        "epoch_seconds": 2.2151395000037155,
+        "mean_bce_hazard": 0.20782847005002042,
+        "mean_ce_answer_at_K": 0.0005923988940962095
+      },
+      {
+        "epoch": 9,
+        "mean_loss": 0.20685876493758343,
+        "lr": 0.0018453081543494021,
+        "epoch_seconds": 2.2081360000011045,
+        "mean_bce_hazard": 0.20656844117539994,
+        "mean_ce_answer_at_K": 0.0002903252291403949
+      },
+      {
+        "epoch": 10,
+        "mean_loss": 0.2066796770755281,
+        "lr": 0.001799683483926574,
+        "epoch_seconds": 2.05715020000207,
+        "mean_bce_hazard": 0.20641870860089648,
+        "mean_ce_answer_at_K": 0.00026096846038931384
+      },
+      {
+        "epoch": 11,
+        "mean_loss": 0.2070931646418064,
+        "lr": 0.001748937715139475,
+        "epoch_seconds": 1.8389755000025616,
+        "mean_bce_hazard": 0.2068237529156056,
+        "mean_ce_answer_at_K": 0.00026941189184497564
+      },
+      {
+        "epoch": 12,
+        "mean_loss": 0.2058783252822592,
+        "lr": 0.0016934174930444542,
+        "epoch_seconds": 1.7341449000014109,
+        "mean_bce_hazard": 0.20560356911192548,
+        "mean_ce_answer_at_K": 0.00027475625640673045
+      },
+      {
+        "epoch": 13,
+        "mean_loss": 0.20447147114479797,
+        "lr": 0.0016335020770551845,
+        "epoch_seconds": 1.6660250999993877,
+        "mean_bce_hazard": 0.20430070605683834,
+        "mean_ce_answer_at_K": 0.00017076529385373393
+      },
+      {
+        "epoch": 14,
+        "mean_loss": 0.2039162221741169,
+        "lr": 0.0015696007502163057,
+        "epoch_seconds": 1.7399620000069262,
+        "mean_bce_hazard": 0.20373520255088806,
+        "mean_ce_answer_at_K": 0.00018101935401841244
+      },
+      {
+        "epoch": 15,
+        "mean_loss": 0.20639322064024337,
+        "lr": 0.00150215002338522,
+        "epoch_seconds": 1.6284618999998202,
+        "mean_bce_hazard": 0.2052188290560499,
+        "mean_ce_answer_at_K": 0.0011743911337033113
+      },
+      {
+        "epoch": 16,
+        "mean_loss": 0.20442891691593415,
+        "lr": 0.0014316106534203214,
+        "epoch_seconds": 1.5703722000034759,
+        "mean_bce_hazard": 0.20378180006717114,
+        "mean_ce_answer_at_K": 0.0006471160072288376
+      },
+      {
+        "epoch": 17,
+        "mean_loss": 0.20380696020227798,
+        "lr": 0.0013584644957444494,
+        "epoch_seconds": 1.5987078000034671,
+        "mean_bce_hazard": 0.20372202929030073,
+        "mean_ce_answer_at_K": 8.493147919231906e-05
+      },
+      {
+        "epoch": 18,
+        "mean_loss": 0.20342937206968348,
+        "lr": 0.0012832112127837594,
+        "epoch_seconds": 1.596622999997635,
+        "mean_bce_hazard": 0.20335932614955496,
+        "mean_ce_answer_at_K": 7.004501814198521e-05
+      },
+      {
+        "epoch": 19,
+        "mean_loss": 0.2035861519422937,
+        "lr": 0.0012063648607666972,
+        "epoch_seconds": 1.6332124000036856,
+        "mean_bce_hazard": 0.2034806124073394,
+        "mean_ce_answer_at_K": 0.00010553962265282492
+      },
+      {
+        "epoch": 20,
+        "mean_loss": 0.20339728669917329,
+        "lr": 0.0011284503781987159,
+        "epoch_seconds": 1.5864089999959106,
+        "mean_bce_hazard": 0.2031870535079469,
+        "mean_ce_answer_at_K": 0.000210233245873477
+      },
+      {
+        "epoch": 21,
+        "mean_loss": 0.2027394454529945,
+        "lr": 0.0010500000000000002,
+        "epoch_seconds": 1.591016699996544,
+        "mean_bce_hazard": 0.2026850571657749,
+        "mean_ce_answer_at_K": 5.438829983641552e-05
+      },
+      {
+        "epoch": 22,
+        "mean_loss": 0.20312570320798995,
+        "lr": 0.0009715496218012843,
+        "epoch_seconds": 1.8023425999999745,
+        "mean_bce_hazard": 0.20305458250197958,
+        "mean_ce_answer_at_K": 7.111999103143078e-05
+      },
+      {
+        "epoch": 23,
+        "mean_loss": 0.20236392953294388,
+        "lr": 0.0008936351392333026,
+        "epoch_seconds": 1.695002200001909,
+        "mean_bce_hazard": 0.2022997923987977,
+        "mean_ce_answer_at_K": 6.413652079843698e-05
+      },
+      {
+        "epoch": 24,
+        "mean_loss": 0.20223849219210605,
+        "lr": 0.0008167887872162408,
+        "epoch_seconds": 1.6481752000036067,
+        "mean_bce_hazard": 0.20217116874583224,
+        "mean_ce_answer_at_K": 6.732388228943393e-05
+      },
+      {
+        "epoch": 25,
+        "mean_loss": 0.2016440715561522,
+        "lr": 0.0007415355042555507,
+        "epoch_seconds": 1.6549926000006963,
+        "mean_bce_hazard": 0.20157849281392198,
+        "mean_ce_answer_at_K": 6.557910664730328e-05
+      },
+      {
+        "epoch": 26,
+        "mean_loss": 0.2015239158843426,
+        "lr": 0.0006683893465796792,
+        "epoch_seconds": 1.6204867999986163,
+        "mean_bce_hazard": 0.20145154316374597,
+        "mean_ce_answer_at_K": 7.237144947136218e-05
+      },
+      {
+        "epoch": 27,
+        "mean_loss": 0.2010882500004261,
+        "lr": 0.0005978499766147802,
+        "epoch_seconds": 1.6460197000051267,
+        "mean_bce_hazard": 0.20102858226350012,
+        "mean_ce_answer_at_K": 5.96663677300812e-05
+      },
+      {
+        "epoch": 28,
+        "mean_loss": 0.20103390292918427,
+        "lr": 0.0005303992497836946,
+        "epoch_seconds": 1.637499199998274,
+        "mean_bce_hazard": 0.20095830394866618,
+        "mean_ce_answer_at_K": 7.559920831749394e-05
+      },
+      {
+        "epoch": 29,
+        "mean_loss": 0.20084143540960678,
+        "lr": 0.00046649792294481553,
+        "epoch_seconds": 1.6220729000051506,
+        "mean_bce_hazard": 0.20077874622446426,
+        "mean_ce_answer_at_K": 6.268876058264993e-05
+      },
+      {
+        "epoch": 30,
+        "mean_loss": 0.2006709188856977,
+        "lr": 0.00040658250695554623,
+        "epoch_seconds": 1.6918335000009392,
+        "mean_bce_hazard": 0.20061021028681003,
+        "mean_ce_answer_at_K": 6.070947440209838e-05
+      },
+      {
+        "epoch": 31,
+        "mean_loss": 0.20024209485409108,
+        "lr": 0.00035106228486052495,
+        "epoch_seconds": 1.6737454999965848,
+        "mean_bce_hazard": 0.20017355046373733,
+        "mean_ce_answer_at_K": 6.85442836139044e-05
+      },
+      {
+        "epoch": 32,
+        "mean_loss": 0.20007892840720237,
+        "lr": 0.00030031651607342625,
+        "epoch_seconds": 1.7673509000014747,
+        "mean_bce_hazard": 0.20001034850769855,
+        "mean_ce_answer_at_K": 6.858005075086344e-05
+      },
+      {
+        "epoch": 33,
+        "mean_loss": 0.19975598949067136,
+        "lr": 0.00025469184565059786,
+        "epoch_seconds": 1.6688501999960863,
+        "mean_bce_hazard": 0.19968668862860253,
+        "mean_ce_answer_at_K": 6.93011312792573e-05
+      },
+      {
+        "epoch": 34,
+        "mean_loss": 0.19955723146174817,
+        "lr": 0.0002144999363538355,
+        "epoch_seconds": 1.6172821000000113,
+        "mean_bce_hazard": 0.19947313755116564,
+        "mean_ce_answer_at_K": 8.409414248432013e-05
+      },
+      {
+        "epoch": 35,
+        "mean_loss": 0.1995683677018957,
+        "lr": 0.00018001533967769537,
+        "epoch_seconds": 1.6069809000036912,
+        "mean_bce_hazard": 0.1994911952221647,
+        "mean_ce_answer_at_K": 7.717278586301774e-05
+      },
+      {
+        "epoch": 36,
+        "mean_loss": 0.19906123458070957,
+        "lr": 0.0001514736203843971,
+        "epoch_seconds": 1.5941836000056355,
+        "mean_bce_hazard": 0.19898233515151004,
+        "mean_ce_answer_at_K": 7.889949886296737e-05
+      },
+      {
+        "epoch": 37,
+        "mean_loss": 0.1991673340188696,
+        "lr": 0.00012906974735763617,
+        "epoch_seconds": 1.600330400004168,
+        "mean_bce_hazard": 0.19907002499763002,
+        "mean_ce_answer_at_K": 9.73085949768342e-05
+      },
+      {
+        "epoch": 38,
+        "mean_loss": 0.19923852542613416,
+        "lr": 0.0001129567617674138,
+        "epoch_seconds": 1.7088895999986562,
+        "mean_bce_hazard": 0.19916258625527647,
+        "mean_ce_answer_at_K": 7.593963272619418e-05
+      },
+      {
+        "epoch": 39,
+        "mean_loss": 0.1988355761512797,
+        "lr": 0.00010324473164366365,
+        "epoch_seconds": 1.7194089999975404,
+        "mean_bce_hazard": 0.19876489772441538,
+        "mean_ce_answer_at_K": 7.067754593160143e-05
+      },
+      {
+        "epoch": 40,
+        "mean_loss": 0.19867757153003773,
+        "lr": 0.0001,
+        "epoch_seconds": 1.7622922999944421,
+        "mean_bce_hazard": 0.19860577805245178,
+        "mean_ce_answer_at_K": 7.17934660528083e-05
+      }
+    ],
+    "n_parameters": 41542
+  },
+  "eval": {
+    "split": "iid",
+    "n": 2000,
+    "metrics": {
+      "kind": "looped_halt_bce",
+      "n": 2000,
+      "accuracy": 0.2195,
+      "hard_halt_accuracy": 0.2195,
+      "halt_exact_rate": 0.0,
+      "halt_early_rate": 0.0,
+      "halt_late_rate": 1.0,
+      "halt_mean_abs_error": 9.0,
+      "halt_mean_signed_error": 9.0,
+      "halt_mean_loop": 12.0,
+      "halt_fallback_rate": 1.0,
+      "hazard_threshold": 0.5,
+      "mean_hazard_at_K": 0.2277530515436083,
+      "mean_hazard_nonK": 0.07172744298015592,
+      "hazard_binary_entropy_mean": 0.20247287478001144,
+      "by_k": {
+        "1": {
+          "n": 400,
+          "accuracy": 0.0,
+          "halt_exact_rate": 0.0,
+          "halt_early_rate": 0.0,
+          "halt_late_rate": 1.0,
+          "halt_mean_loop": 12.0,
+          "halt_mean_abs_error": 11.0,
+          "mean_hazard_at_K": 0.2229363652318716,
+          "mean_hazard_other": 0.0696533367307182
+        },
+        "2": {
+          "n": 400,
+          "accuracy": 0.0,
+          "halt_exact_rate": 0.0,
+          "halt_early_rate": 0.0,
+          "halt_late_rate": 1.0,
+          "halt_mean_loop": 12.0,
+          "halt_mean_abs_error": 10.0,
+          "mean_hazard_at_K": 0.20102756150066853,
+          "mean_hazard_other": 0.0728697293653088
+        },
+        "3": {
+          "n": 400,
+          "accuracy": 0.0,
+          "halt_exact_rate": 0.0,
+          "halt_early_rate": 0.0,
+          "halt_late_rate": 1.0,
+          "halt_mean_loop": 12.0,
+          "halt_mean_abs_error": 9.0,
+          "mean_hazard_at_K": 0.1963860971108079,
+          "mean_hazard_other": 0.07488648503067287
+        },
+        "4": {
+          "n": 400,
+          "accuracy": 0.2075,
+          "halt_exact_rate": 0.0,
+          "halt_early_rate": 0.0,
+          "halt_late_rate": 1.0,
+          "halt_mean_loop": 12.0,
+          "halt_mean_abs_error": 8.0,
+          "mean_hazard_at_K": 0.22000339285470547,
+          "mean_hazard_other": 0.07341941471594592
+        },
+        "5": {
+          "n": 400,
+          "accuracy": 0.89,
+          "halt_exact_rate": 0.0,
+          "halt_early_rate": 0.0,
+          "halt_late_rate": 1.0,
+          "halt_mean_loop": 12.0,
+          "halt_mean_abs_error": 7.0,
+          "mean_hazard_at_K": 0.2984118410199881,
+          "mean_hazard_other": 0.06780824905813378
+        }
+      },
+      "pred_histogram": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 560,
+        "5": 1440
+      },
+      "cost": {
+        "training_loop_passes": 12,
+        "mean_hard_loop_passes": 12.0,
+        "block_flops_per_loop": 895232,
+        "mean_hard_block_flops": 10742784.0
+      }
+    },
+    "per_example_npz": "conditions/looped_halt_bce_per_example.npz"
+  },
+  "checkpoint": "checkpoints\\looped_halt_bce.pt",
+  "timings": {
+    "train_seconds": 70.81534699999611,
+    "eval_seconds": 0.13860879999992903,
+    "total_seconds": 70.95815279999806
+  }
+}

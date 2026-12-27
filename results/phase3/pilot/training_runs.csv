@@ -1,0 +1,6 @@
+run_id,condition_id,seed_index,seed,arch,target,model_kind,scheme,t_max,params,halt_head_params,d_model,d_ff,epochs,n_samples,batch_size,lr,final_loss,train_seconds,eval_seconds,total_seconds,train_device,eval_device,checkpoint_loaded
+looped_adaptive_aux__s0,looped_adaptive_aux,0,20261234,looped_adaptive_aux,direct,base,,,40000,,64,128,40,6000,128,0.002,1.6733522262979061,77.2925940999994,4.778176599997096,82.0707706999965,cpu,cpu,False
+halt_ponder_b0__s0,halt_ponder_b0,0,20261234,halting,direct,halting,ponder,16,44161,4161,64,128,40,6000,128,0.002,0.996267002947787,164.60708909999812,0.3819708000009996,164.98905989999912,cpu,cpu,False
+halt_ponder_b01__s0,halt_ponder_b01,0,20261234,halting,direct,halting,ponder,16,44161,4161,64,128,40,6000,128,0.002,1.1410470287850563,160.94733740000083,0.3607361000031233,161.30807350000396,cpu,cpu,False
+halt_bce_lh2__s0,halt_bce_lh2,0,20261234,halting,direct,halting,bce,16,44161,4161,64,128,40,6000,128,0.002,1.5161619084946654,162.81046219999553,0.38718879999942146,163.19765099999495,cpu,cpu,False
+halt_ponder_aux_b0__s0,halt_ponder_aux_b0,0,20261234,halting,direct,halting,ponder,16,44161,4161,64,128,40,6000,128,0.002,1.5893907445542357,152.32246440000017,0.3757253000003402,152.6981897000005,cpu,cpu,False

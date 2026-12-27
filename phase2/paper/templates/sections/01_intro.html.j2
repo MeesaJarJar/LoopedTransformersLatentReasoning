@@ -1,0 +1,101 @@
+<section class="paper-section" id="sec-1" data-toc-section>
+  <div class="section-head prose">
+    <div class="section-num">Section 1</div>
+    <h2>Introduction: The Loop Behind the Chart</h2>
+    <p class="section-dek">A viral chart is a provocation, not a proof. This section turns it into a narrow mechanistic question and states what the Phase 1 proof of concept did—and did not—find.</p>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="prose">
+    <h3 id="sec-1-1"><span class="subsec-num">1.1</span>The claim that started the project</h3>
+    <p class="dropcap">A social-media argument supplied the provocation for this project. A capability chart in the style of public time-horizon evaluations had turned sharply upward, and that turn was read as evidence that AI progress was entering a faster—possibly explosive—exponential regime; the chart and the post are treated here as motivation, not as cited scientific claims. The chart is a serious motivating object. It compresses a large amount of task-length measurement into one visual trend, and a single high-leverage point with a wide uncertainty interval can dominate the impression. Yet the same shape is consistent with at least two very different stories: a durable acceleration in the rate of progress, or a one-off architectural jump that shifts the level of capability without changing its slope.</p>
+
+    <div class="callout callout--scope">
+      <span class="callout-label">Motivation, not forecast</span>
+      <p>This atlas does not adjudicate the acceleration debate, fit trend curves, extrapolate dates, or treat a benchmark point as a forecast. No exponential trend fitting or date forecasting is performed anywhere in this project. The chart is used only to motivate a smaller, testable question about mechanism: <strong>does latent, weight-looped computation do something that explicit, written computation cannot do as cheaply?</strong></p>
+    </div>
+
+    <h3 id="sec-1-2"><span class="subsec-num">1.2</span>A narrow mechanistic question</h3>
+    <p>The project tests one version of that question: <strong>does weight-looped depth help a tiny Transformer reason internally without writing out chain-of-thought (CoT)?</strong> A weight-looped model keeps a single Transformer block \(F_\theta\) and applies it \(R\) times before emitting an answer:</p>
+    \[
+      h_0 = E_{\mathrm{tok}}(x) + E_{\mathrm{pos}}, \qquad
+      h_r = F_\theta\!\left(h_{r-1} + e_r\right)\quad (r=1,\dots,R), \qquad
+      \hat{y} = W_{\mathrm{head}}\,\mathrm{LN}_f(h_R),
+    \]
+    <p>where \(e_1,\dots,e_R\) are per-loop-step embeddings (zero-initialised in Phase 1). No intermediate words are produced: serial computation is stored in activations across loop iterations rather than in tokens across a transcript. An explicit CoT model instead writes intermediate tokens \(y_1,\dots,y_T\) before its answer, so its serial steps live in the context window. The contrast is therefore not “thinking versus not thinking”; it is <em>where the serial steps live</em>, and what each location costs in parameters, FLOPs, and interpretability.</p>
+
+    <p><button type="button" class="term" data-tip="Weight tying shares one block's parameters across all R applications; only the per-loop-step embeddings differ.">Weight tying</button> saves parameters by construction. The harder question is whether it also buys reasoning per unit of inference compute. No untied baseline can match both parameters and FLOPs of a tied model: an \(R\)-layer untied model with the same width and FFN (<strong>Std_c-R</strong>) has the same forward FLOPs as the looped model but roughly \(R\times\) the block parameters, while a wide single block matched to the looped model's parameter count (<strong>Std_p</strong>) has comparable parameters but far less serial computation. Phase 1 reports both, and so should any claim about looping.</p>
+
+    <aside class="sidenote">
+      <span class="sn-label">Sidenote · two baselines, one confound each</span>
+      <p>Compare only against Std_c and looping looks parameter-efficient. Compare only against Std_p and looping looks compute-heavy. A looping-specific claim requires doing both at once, which the architecture makes impossible for an untied model. This is why Phase 1 treats both baselines as primary, not as robustness checks.</p>
+    </aside>
+
+    <h3 id="sec-1-3"><span class="subsec-num">1.3</span>What Phase 1 found</h3>
+    <p>Phase 1 was a deliberately small proof of concept: tiny decoder-only Transformers trained from scratch on two synthetic tasks, with analytic inference-cost accounting and two side tests. Its headline numbers are worth keeping in view before reading any claim about latent reasoning.</p>
+
+    <div class="stat-cards" role="list" aria-label="Phase 1 at a glance">
+      <div class="stat-card" role="listitem">
+        <span class="sc-value">44k–286k</span>
+        <span class="sc-label">Parameters per model</span>
+        <span class="sc-sub">Tiny causal Transformers, no pretrained weights.</span>
+      </div>
+      <div class="stat-card" role="listitem">
+        <span class="sc-value">2 tasks · 3 experiments</span>
+        <span class="sc-label">Synthetic benchmark surface</span>
+        <span class="sc-sub">Geometry analogy, graph colouring, diversity &amp; probes.</span>
+      </div>
+      <div class="stat-card" role="listitem">
+        <span class="sc-value">20.9 min</span>
+        <span class="sc-label">Official wall time</span>
+        <span class="sc-sub">1,253.5 s on one RTX 4070; 41 tests passed.</span>
+      </div>
+      <div class="stat-card" role="listitem">
+        <span class="sc-value">1 seed</span>
+        <span class="sc-label">Phase 1 single-seed run</span>
+        <span class="sc-sub">No confidence intervals; Phase 2 adds 3-seed pointer chasing (shared dataset) and 3-seed colouring replication.</span>
+      </div>
+    </div>
+
+    <p>The official run does <em>not</em> show a broad victory for weight-looped depth. It shows a more specific, and more useful, pattern: looping can solve the in-distribution geometry task without CoT and is parameter-efficient, but compute-matched untied depth is comparable or better overall; zero-shot composition of a rotation/reflection with a translation fails for every model; and writing out a search trace on graph colouring raises the validity ceiling at a finite but substantial FLOP multiplier. Table 1 is the claim-by-claim scorecard.</p>
+  </div>
+
+  <figure class="table-frame table-wide" id="table-scorecard">
+    <figcaption class="table-caption">
+      <span class="tbl-label">Table 1.</span> Claim-by-claim scorecard: Phase 1 claims A–E (single seed), Phase 2 updates F–I (three seeds where applicable), and Phase 3 final updates J–M (official clean-split + learned halting, real KV cost, toy causal monitoring, exploratory implicit-depth pilot). Verdicts are scoped to the official synthetic proof of concept, not to latent reasoning in general.
+    </figcaption>
+    <div class="table-scroll">
+      <table class="data" aria-label="Phase 1 claim-by-claim scorecard">
+        <thead>
+          <tr>
+            <th scope="col" class="left" style="width:27%">Claim or concern</th>
+            <th scope="col" class="left" style="width:20%">Verdict</th>
+            <th scope="col" class="left" style="width:53%">Evidence in one line</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in scorecard %}
+          <tr>
+            <td class="left" style="white-space:normal"><strong>{{ row.claim }}</strong></td>
+            <td class="left" style="white-space:normal"><span class="chip {{ row.vclass }}">{{ row.verdict }}</span></td>
+            <td class="left" style="white-space:normal">{{ row.reason }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Rows A–E condense the Phase 1 <span class="mono">REPORT.md</span> scorecard (single official seed; numerical claims match <span class="mono">results/default/summary.json</span>). Rows F–I summarise the Phase 2 three-seed pointer-chasing experiment, seed-0 diagnostics and three-seed colouring replication; all numbers are generated from the manifest artifacts. The Phase 1 CoT cost ratios are analytic matmul counts under the repo's no-KV-cache decoding path and are finite, tens-of-times ratios on one synthetic task; Phase 2 adds optimistic cached ratios and shows they are accounting-dependent. Rows J–M summarise the Phase 3 final evidence: the audited official 3-seed clean table-disjoint + learned-halting run, the real KV-cache cost lab, toy causal monitoring, and the exploratory implicit-depth negative pilot. All Phase 3 workstreams are integrated; the single-seed pilot is retained only as labelled provenance.</p>
+  </figure>
+
+  <div class="prose">
+    <p>Two lessons carry directly into Phase 2. First, <strong>the interesting quantity is not raw accuracy but accuracy per unit of serial compute at a matched parameter or FLOP budget</strong>, and every comparison needs both baselines. Second, <strong>the measurement protocol can manufacture or hide an effect</strong>: conditional diversity means, no-KV-cache FLOP counts, oracle trace supervision and single-seed optimisation all shape what the numbers appear to say.</p>
+
+    <h3 id="sec-1-4"><span class="subsec-num">1.4</span>What Phase 2 adds—and what this atlas contains</h3>
+    <p>The Phase 2 and Phase 3 research extensions turn the proof of concept into a structured mathematical and mechanistic atlas: proofs and machine-checked finite claims about looped iteration, a verified literature synthesis, a three-seed pointer-chasing experiment, loop-state diagnostics, a three-seed colouring replication with cache-aware cost accounting, an official clean table-disjoint benchmark with learned-halting arms, a real KV-cache cost lab, causal-monitoring experiments and an exploratory implicit-depth pilot. {% if p2.evidence.results and p2.evidence.replication and p2.evidence.diagnostics %}<strong>The finalized {{ facts.theory_count }}-item Phase 2 proof atlas{% if facts.p3_enabled %} plus the {{ facts.p3_theory_count }}-item Phase 3 addendum ({{ facts.theory_total_count }} proof cards total){% endif %}, the {{ facts.reference_count }}-entry verified literature synthesis, the Phase 2 three-seed pointer-chasing results (§6.2), the seed-0 diagnostics with an interactive trajectory explorer (§6.3), the three-seed colouring replication with optimistic KV-cache sensitivity (§6.4) and the Phase 3 official clean-split/learned-halting, real-cost, monitoring and implicit-pilot results (§7) are integrated</strong> in Sections 2, 6, 7 and 9. Section 6.5 records a small erratum on the Phase 1 CoT maximum trace length, and {% if p2.evidence.stretch %}Section 6.6 adds a compact exploratory single-seed D4 group-word-reduction stretch, kept visibly separate from the official evidence{% else %}the optional stretch slot remains reserved{% endif %}. {% if phase2.lab_notebook.loaded %}The Phase 2 chronological lab notebook and validation ledger are integrated in §10.3{% if p3.lab_notebook.loaded %} alongside the Phase 3 continuation lab notebook and final build status{% endif %}.{% else %}Only the full chronological lab notebook remains pending.{% endif %}{% if p3.enabled %} Phase 3 (§7) adds the {{ facts.p3_theory_count }}-item theory addendum ({{ facts.theory_total_count }} proof cards total), the official 3-seed clean table-disjoint benchmark and learned-halting study ({{ p3.official.official_facts.n_runs if p3.evidence.official else '21' }} runs), the real-cost lab, causal monitoring and the exploratory implicit-depth negative pilot; all Phase 3 workstreams are {% if p3.official.pending %}pending for the official run{% else %}integrated with zero pending placeholders{% endif %}.{% endif %} The Phase 1 results (single seed) and five deterministic mathematical exhibits remain unchanged and clearly distinguished from the three-seed Phase 2 and Phase 3 evidence; where phases differ in protocol, scope or data split, the text says so explicitly.{% elif theory.loaded and literature.loaded %}In this partial integration pass, <strong>the finalized {{ facts.theory_count }}-item proof atlas and the {{ facts.reference_count }}-entry verified literature synthesis are integrated</strong> in Sections 2, 6.1 and 9. Empirical Phase 2 results, replication, diagnostics and the full lab notebook remain pending; <strong>this preview reports no Phase 2 empirical findings</strong>.{% else %}Those artifacts are being produced separately, so <strong>this preview does not report Phase 2 findings</strong>. It contains the verified Phase 1 results and five deterministic mathematical exhibits. Section 6 marks the integration slots; Section 9 lists references pending verification.{% endif %}</p>
+
+    <div class="callout callout--finding">
+      <span class="callout-label">How to read the five exhibits</span>
+      <p>The exhibits in Section 5 are <strong>illustrative mathematical laboratories</strong>, not evidence about trained Transformers. They are deterministic (or seeded Monte Carlo) computations from explicit formulas, labelled <span class="chip toy">Illustrative toy</span> throughout. If a later Phase 2 theorem or diagnostic uses one of these objects, the exhibit can serve as its intuition pump; until then, it demonstrates the mathematics, not the model.</p>
+    </div>
+  </div>
+</section>

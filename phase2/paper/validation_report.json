@@ -1,0 +1,1273 @@
+{
+  "started_utc": "2026-12-27T19:28:21+00:00",
+  "target": "D:\\repos\\NovelAI\\looped-latent-poc\\LATENT_REASONING_ATLAS.html",
+  "preview": "D:\\repos\\NovelAI\\looped-latent-poc\\phase2\\paper\\preview.html",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "static: all element ids are unique",
+      "detail": "437 ids; duplicates=[]"
+    },
+    {
+      "name": "static: every in-page anchor resolves",
+      "detail": "121 anchors; missing=[]"
+    },
+    {
+      "name": "static: no external or file-based resource tags",
+      "detail": "resource tags=[]"
+    },
+    {
+      "name": "static: runtime code is inlined",
+      "detail": "17 inline <script> blocks"
+    },
+    {
+      "name": "static: every range slider has an accessible label",
+      "detail": "23 sliders; unlabeled=[]"
+    },
+    {
+      "name": "static: every chart container has an aria-label",
+      "detail": "33 chart nodes"
+    },
+    {
+      "name": "static: images (if any) have alt text",
+      "detail": "0 <img> elements"
+    },
+    {
+      "name": "static: title present",
+      "detail": "Latent Loops, Written Thoughts, and the Geometry of Reasoning: A Mathematical & Mechanistic Atlas"
+    },
+    {
+      "name": "static: language set",
+      "detail": "en"
+    },
+    {
+      "name": "static: all five exhibit sections present",
+      "detail": ""
+    },
+    {
+      "name": "static theory Phase 2: 19 proof cards in the expected order",
+      "detail": "count=19, ids=['THM-UNROLL', 'COR-UNROLL-PARAMS', 'PROP-UNROLL-FLOPS', 'THM-FINITE-ORBIT', 'COR-FINITE-PERM', 'PROP-LOOKUP', 'LEM-SOFTMAX-LOOKUP', 'LEM-CONTRACTION', 'COR-CONTRACTION-BOUNDS', 'COR-CONTRACTION-FINITE', 'PROP-COST-FORWARD', 'PROP-COST-KV', 'PROP-COST-BLOCKPASS', 'P"
+    },
+    {
+      "name": "static theory Phase 2: six themed groups",
+      "detail": "groups=['theory-group-unroll', 'theory-group-dynamics', 'theory-group-contraction', 'theory-group-cost', 'theory-group-diversity', 'theory-group-geometry']"
+    },
+    {
+      "name": "static theory Phase 2: three short proofs open, sixteen collapsed",
+      "detail": ""
+    },
+    {
+      "name": "static theory Phase 3 addendum: 7 proof cards in the expected order in 3 themes; total 26 proof cards",
+      "detail": "total=26, p3=7, ids=['P3-HALT-DIST', 'P3-HALT-THRESHOLD', 'P3-HAZARD-THRESHOLD', 'P3-TARGET-STOP', 'P3-KV-EQUIV', 'P3-PATCH', 'P3-CLEAN-SPLIT']"
+    },
+    {
+      "name": "static theory: every card (26 total) has tags, title, summary, statement, assumptions, proof, verification, caveat, widget row",
+      "detail": "cards=26"
+    },
+    {
+      "name": "static theory Phase 2: kind counts 3/3/9/4",
+      "detail": "{'theorem': 3, 'lemma': 3, 'proposition': 9, 'corollary': 4}"
+    },
+    {
+      "name": "static theory Phase 3: kind counts 1 theorem / 1 lemma / 5 propositions / 0 corollaries",
+      "detail": "{'theorem': 1, 'lemma': 1, 'proposition': 5, 'corollary': 0}"
+    },
+    {
+      "name": "static theory Phase 2: scope counts 1 proof-only / 6 exhaustive / 8 exact / 1 abstract / 3 numerical",
+      "detail": "{'scope--proof-only': 1, 'scope--exact': 8, 'scope--exhaustive': 6, 'scope--abstract': 1, 'scope--numerical': 3}"
+    },
+    {
+      "name": "static theory Phase 3: scope counts 3 proof-only / 1 exhaustive / 1 exact / 1 abstract / 1 numerical",
+      "detail": "{'scope--proof-only': 3, 'scope--exhaustive': 1, 'scope--numerical': 1, 'scope--abstract': 1, 'scope--exact': 1}"
+    },
+    {
+      "name": "static theory: no generic verified badges inside theory cards",
+      "detail": ""
+    },
+    {
+      "name": "static theory: THM-UNROLL is labelled proof-only general, not verified",
+      "detail": "Proof-only general · finite instance C02"
+    },
+    {
+      "name": "static theory: Phase 2 17 + Phase 3 4 exhibit cross-links and 2 + 3 honest not-built widget hints",
+      "detail": "links=21 none=5"
+    },
+    {
+      "name": "static theory Phase 3 summary + caveats: 19+7=26 cards, C01–C19 19/19, D01–D08 8/8; two-rule, LP, clean-split, KV, patch, K=0 caveats visible",
+      "detail": "summary='Combined proof-atlas summary Phase 2 theory: 19 proof cards (checker C01–C19, 19/19 passed). Phase 3 addendum: 7 proof cards (checker D01–D08, 8/8 passed). Total: 26 proof cards. B', caveats_ok=True"
+    },
+    {
+      "name": "static refs: 20 numbered references, no duplicates",
+      "detail": "count=20 numbers=[1, 2, 3, 4]..."
+    },
+    {
+      "name": "static refs: five theme groups",
+      "detail": ""
+    },
+    {
+      "name": "static refs: every reference has authors, year, title, venue, arXiv link, URL link, relevance and verification record",
+      "detail": ""
+    },
+    {
+      "name": "static refs: all 20 arXiv/URL links use https://arxiv.org/abs/",
+      "detail": ""
+    },
+    {
+      "name": "static refs: 20 verified references, all 20 cited, zero pending cite markers",
+      "detail": "cite links=25, unique keys=20, pending=0"
+    },
+    {
+      "name": "static refs: no reserved-citation placeholder language remains",
+      "detail": ""
+    },
+    {
+      "name": "static status: theory, literature, results, diagnostics, replication and lab notebook integrated; exploratory stretch supplied",
+      "detail": "{'theory': 'Integrated', 'literature': 'Integrated', 'results': 'Integrated', 'replication': 'Integrated', 'diagnostics': 'Integrated', 'lab-notebook': 'Integrated', 'stretch': 'Supplied'}"
+    },
+    {
+      "name": "static status: zero pending cards/chips anywhere; official Phase 3 results active; no legacy placeholder",
+      "detail": "pending cards=[], pending chips=0"
+    },
+    {
+      "name": "static lab notebooks: Phase 2 (8 entries) and Phase 3 continuation (7 chronological entries + final build status) rendered in §10.3 with headings, tables and code blocks",
+      "detail": "p2 headings=8 tables=4; p3 headings=7 tables=3 pre=1"
+    },
+    {
+      "name": "static lab notebooks: repo-relative links normalised to root-relative source paths; every notebook table wrapped",
+      "detail": "links=['README.md', 'REPORT.md', 'phase2/literature/REFERENCES.md', 'phase2/theory/CHECK_RESULTS.md', 'results/default/summary.md'], p2 wraps=4, p3 wraps=3"
+    },
+    {
+      "name": "static lab notebook metadata (both notebooks): middle-dot/ellipsis separators, SHA-256, rendered at build time",
+      "detail": "p2='Phase 2 notebook source: phase2/LAB_NOTEBOOK.md · 3534 words · 26383 bytes · SHA-256 4b8c8485b031… ·'; p3='Phase 3 continuation notebook source: phase3/LAB_NOTEBOOK_PHASE3.md · 3757 words · 28552 bytes · SHA'"
+    },
+    {
+      "name": "static framing: topbar reads 'Phase 3 Atlas' while official Phase 3 is pending (otherwise 'Final Atlas'); no visible 'preview' leftovers outside historical lab-notebook text",
+      "detail": "brand='Final Atlas', expected='final atlas', preview_hits=[]"
+    },
+    {
+      "name": "static wording: final headings, unbuilt-widget hints, stretch pointer, erratum precision, CoT trace-needed ranges and diversity ordering",
+      "detail": "preview_hits=[]"
+    },
+    {
+      "name": "static front matter: TL;DR then ELI5 panels sit directly after the Abstract and before the next front-matter block (keywords), in order",
+      "detail": "after_abstract='front-panels', panel_ids=['tldr-main', 'eli5-main'], next=['keywords']"
+    },
+    {
+      "name": "static front matter: TL;DR and ELI5 panels are expanded/visible by default (no hidden attribute, aria-hidden, details collapse, or inline display:none)",
+      "detail": "both panels expanded/visible"
+    },
+    {
+      "name": "static front matter TL;DR: title exact, exactly 11 bullets in order with all bold lead-ins and full verbatim copy (including k / k=16 inline code)",
+      "detail": "title='TL;DR — main findings', bullets=11, code=['k', 'k=16']"
+    },
+    {
+      "name": "static front matter TL;DR: key numbers/claims appear in the required order and no raw Markdown or '?' glyphs remain",
+      "detail": "key_order=True"
+    },
+    {
+      "name": "static front matter ELI5: title exact, exactly 5 paragraphs verbatim with the intended bold key words and typographic quotes/dashes/arrows",
+      "detail": "title='ELI5 — the whole thing in very simple words', paragraphs=5, strongs=[['chain-of-thought', 'looped transformer', 'latent space'], [], [], ['not'], ['Phase 3, even simpler:']]"
+    },
+    {
+      "name": "static front matter: neither panel contains raw Markdown markers (**, backticks, heading/list syntax) or literal '?' glyphs",
+      "detail": "tldr_len=3783, eli5_len=5245"
+    },
+    {
+      "name": "static front matter Phase 3 ELI5: additive sub-block inside #eli5-main directly after the existing 5 paragraphs; heading/intro/5 exact bold-lead-in points/closing line in order, visible (not collapsed/details), key numbers 93%, 89,985/89,986, 1.3–1.5, 4–8, 1.3–2.4",
+      "detail": "body_children=['p', 'p', 'p', 'p', 'p', 'section#eli5-phase3'], items=5, title='ELI5 — the latest Phase 3 findings in plain words'"
+    },
+    {
+      "name": "static structure: Phase 3 §7 precedes Discussion §8, References §9 and Appendix §10; 7.1–7.5 anchors present; old sec-9-3 anchor gone",
+      "detail": "h2='Phase 3 — Learned Halting, Real Costs, and Causal Monitoring', missing_subs=[]"
+    },
+    {
+      "name": "static structure: TOC top-level order ends 7 Phase 3 → 8 Discussion → 9 References → 10 Appendix and includes 7.1–7.5 subs",
+      "detail": "toc=['sec-5', 'sec-6', 'sec-7', 'sec-8', 'sec-9', 'sec-10']"
+    },
+    {
+      "name": "static Phase 3 status: 5 workstream rows all integrated, banner and front-matter Phase 3 status card present, no pending chip/copy",
+      "detail": "rows=5"
+    },
+    {
+      "name": "static Phase 3 cost: payload reconciles with latency_summary (27 rows, 72 matched rows); default controls; 5 verification rows; 9 matched summary rows; 27 fallback rows",
+      "detail": "payload_rows=27, matched=72, verif_rows=5, matched_static=9, fb=27"
+    },
+    {
+      "name": "static Phase 3 cost prose: verification 89,985/89,986 + near-tie tie-aware 100%; mirror 135/135 (27 checks); T∈{8,12,16} measured 1.34–1.52× vs analytic 4.05–7.65× (ratio 0.18–0.35); T=0 slower; 50% ratios; 80% n/r; caveats",
+      "detail": "nfmt=89,985/89,986, mirror=135/135, speed=1.34–1.52×/4.05–7.65×/0.18–0.35, t0=0.69–0.72×, r50=0.96–2.05×/1.33–2.40×"
+    },
+    {
+      "name": "static Phase 3 monitoring: payload reconciles with summary + pairs CSV (9 aggregates, 3,926 informative pairs); tables 9/9/6/5/6/3/3, fallback 9; controls/selectors present",
+      "detail": "payload_ok=True, pairs=3926, counts={'patch_summary': 9, 'controls': 9, 'state': 6, 'verifier': 5, 'corruption': 6, 'byj': 3, 'hidden': 3, 'fallback': 9}"
+    },
+    {
+      "name": "static Phase 3 pair payload: all 3,926 embedded informative pairs match every CSV field exactly (mapped names, ints/bools, controls/flags, oracle answers, logit-lens/xdiff); looped_adaptive_aux t=1 pair 4 regression exact",
+      "detail": "groups=9, pairs=3926, fields=31, pair4={'pair_id': 4, 'k': 5, 'rec_index': 52, 'don_index': 85, 'rec_table_id': 41280, 'don_table_id': 44283, 'rec_start': 2, 'don_start': 4, 'xdiff': 1, 'x_t_R': 0, 'x_t_D': 4, 'x_t1_D': 4, 'ideal_target': 4, 'ideal_target_shift': 4, 'donor_cont':"
+    },
+    {
+      "name": "static Phase 3 monitoring prose: data-derived ranges (target/retention/donor-cont), seed-1 anomaly, verifier 100% / 0 FP / 34.08% answer-preserving, state-only 0.5, hidden AUROC range",
+      "detail": "target=17.1–31.4%, ret=28.3–60.4%, anomaly=12.2%"
+    },
+    {
+      "name": "static Phase 3 implicit pilot: 7 conditions/rows + chart, t*=1 98.45%/100%, BCE 100% fallback, fixed12 mean FLOPs 10.743M (oracleK 2.686M) rendered in table + fallback, K≤5 / not canonical PonderNet / oracleK confounded / single-seed / eval-bug caveats",
+      "detail": "rows=7, fixed12_flops=['fixed12', '—', '20.0%', '—', '—', '—', '—', '10.743M', 'Fixed 12 loops; constant COUNT_2 prediction'], b0=0.2805"
+    },
+    {
+      "name": "static Phase 3 §7.2 official active: no pending card; official results present; design 7 / split 4 / pilot 15 clearly not official; pools, hashes, 10,008 tables and reuse visible",
+      "detail": "pending=False, pilot_rows=15, design=7, split=4"
+    },
+    {
+      "name": "static Phase 3 §7.2 official tables: baseline 12, CoT T=8 3, halting 6 (mean k / MAE / under-exact-over / E[t] / saved / costs), comparison 15 with deltas; tables reconcile with summary.json; payload + caveats complete",
+      "detail": "rows=12/3/6/15, base_ok=True, cot_ok=True, halt_ok=True, payload_ok=True, missing_caveats=[]"
+    },
+    {
+      "name": "static Phase 2: all 12 empirical tables + status table present with expected IDs",
+      "detail": "tables found=12/12; total table.data=46"
+    },
+    {
+      "name": "static Phase 2: 13 empirical figure nodes present (22 data-figure nodes incl. 6 Phase 1 + 3 Phase 3 static charts)",
+      "detail": "phase2 figure nodes=13, all data-figure=22"
+    },
+    {
+      "name": "static Phase 2: required narrative/section anchors present (6.2–6.6, erratum, stretch, explorer)",
+      "detail": ""
+    },
+    {
+      "name": "static Phase 2: embedded trajectory payload parses, covers 5 targets × 40 examples, is pruned (no 64-d hidden vectors), and stays compact",
+      "detail": "bytes=822758, err=none"
+    },
+    {
+      "name": "static Phase 2 comparison explorer: payload reconciles with summary.json (7 direct + CoT T=8; raw/non-coincident; both cost bases), controls/table/fallback present",
+      "detail": "rows=8, fallback_rows=45, payload_bytes=7764"
+    },
+    {
+      "name": "static Phase 2: no stale pending copy in integrated sections; stretch is supplied and labelled exploratory (no pending-card)",
+      "detail": "stretch_slot='Optional stretch artifact · supplied Provenance · results/phase2/stretch/ Exploratory Supplied throu'"
+    },
+    {
+      "name": "static Phase 2 stretch: exploratory D4 section rendered with headline + by-L tables and scope callout ('not part of the official Phase 2 study', single seed)",
+      "detail": "headline rows=5, by-L rows=15"
+    },
+    {
+      "name": "manifest: no-manifest legacy bundle keeps every Phase 2 section pending",
+      "detail": ""
+    },
+    {
+      "name": "manifest: static manifest resolves relative theory + literature paths",
+      "detail": "theory=19 literature=20"
+    },
+    {
+      "name": "manifest: static manifest leaves optional empirical sections pending",
+      "detail": "{'results': False, 'replication': False, 'diagnostics': False, 'lab_notebook': False, 'stretch': False}"
+    },
+    {
+      "name": "manifest: theory scope classification and C01–C19 checker list",
+      "detail": "{'proof-only': 1, 'exact': 8, 'exhaustive': 6, 'abstract': 1, 'numerical': 3}"
+    },
+    {
+      "name": "manifest: references cover exactly the 20 expected verified keys",
+      "detail": "20 keys"
+    },
+    {
+      "name": "manifest: full manifest file exists",
+      "detail": "D:\\repos\\NovelAI\\looped-latent-poc\\phase2\\paper\\phase2_manifest.json"
+    },
+    {
+      "name": "manifest: full manifest loads theory + literature + results + diagnostics + replication + exploratory stretch + Phase 2 notebook + Phase 3 theory/cost/monitoring/implicit/official/notebook",
+      "detail": "results=True diag=True repl=True stretch=True nb2=True official=True nb3=True"
+    },
+    {
+      "name": "manifest: Phase 2 notebook is phase2/LAB_NOTEBOOK.md (~3,500 words, 8 chronological entries, ledger, hand-off labeling, limitations)",
+      "detail": "notebook bytes=26383, words=3534"
+    },
+    {
+      "name": "manifest: Phase 3 continuation notebook is phase3/LAB_NOTEBOOK_PHASE3.md (~3,500 words, 7 chronological entries, ledger, final build status)",
+      "detail": "notebook bytes=28552, words=3757"
+    },
+    {
+      "name": "manifest: full empirical payloads reconcile with raw artifact counts",
+      "detail": "runs=27, targets=5, checkpoints=30"
+    },
+    {
+      "name": "manifest: Phase 3 final view loads 7-card theory + cost (27/72 rows; T∈{8,12,16} 1.34–1.52×/4.05–7.65×/0.18–0.35; mirror 135/135 27 checks) + monitoring (9 aggregates/3,926 pairs) + implicit (fixed12 10.743M/oracleK 2.686M) + official (12/3/6/15 rows; trace seeds 99.95/98.25/93.05; raw OOD filled) + notebook; payloads bounded",
+      "detail": "evidence={'theory': True, 'cost': True, 'monitoring': True, 'implicit': True, 'official': True, 'pilot': True, 'notebook': True}, cost=27, pair_bytes=337943, official=21/15, r50=0.96–2.05×/1.33–2.40×, t0=0.69–0.72×, speed=1.34–1.52×/4.05–7.65×/0.18–0.35"
+    },
+    {
+      "name": "manifest: Phase 2 view derives 13 figures + fallbacks, 12 tables, status rows, and a bounded trajectory payload",
+      "detail": "figures=13, tables=12, payload=822758 bytes, comparison=7764 bytes"
+    },
+    {
+      "name": "manifest: derived key numbers match artifacts (adaptive_aux IID, fixed-R8 OOD_LONG non-coincident, CoT OOD_LONG, erratum max trace)",
+      "detail": "aa=69.2 ± 7.3%, l8nonc=35.4 ± 2.6%, erratum=30"
+    },
+    {
+      "name": "manifest: exploratory stretch facts derived from summary/calibration/notes (adaptive_aux 100/48.8/11.7; CoT 86.6; tests 13/66; seed 20261226)",
+      "detail": "aa=100.0%/48.8%/11.7% tests=13/66"
+    },
+    {
+      "name": "manifest: partial manifest with only theory loads theory and leaves literature + optional pending",
+      "detail": ""
+    },
+    {
+      "name": "manifest: generic notebook payload loads when supplied while missing theory/literature/empirical stay pending",
+      "detail": "notebook=True"
+    },
+    {
+      "name": "manifest: malformed stretch schema fails visibly",
+      "detail": "manifest 'stretch': stretch.summary_json: missing keys ['task', 'label', 'protocol', 'data', 'timings', 'run_meta', 'conditions']"
+    },
+    {
+      "name": "manifest: malformed results schema fails visibly",
+      "detail": "manifest 'results': results.summary_json: missing keys ['meta', 'runs', 'direct_rows', 'direct_by_k_rows', 'cot_rows', 'aggregates', 'diagnostics']"
+    },
+    {
+      "name": "manifest: malformed Phase 3 cost schema fails visibly",
+      "detail": "manifest 'phase3': phase3.cost.latency_summary_json: missing keys ['meta', 'verification_summary', 'cot_latency', 'cot_analytic_vs_measured', 'direct_"
+    },
+    {
+      "name": "manifest: missing required pair CSV column fails visibly (no silent defaults)",
+      "detail": "manifest 'phase3': phase3.monitoring.pairs_csv: missing columns ['donor_continuation_value']"
+    },
+    {
+      "name": "Phase 3 pair payload: blank required CSV value fails visibly (no silent 0/false default)",
+      "detail": "phase3.monitoring.pairs_csv line 6: blank required field 'donor_continuation_value' for 'donor_cont'"
+    },
+    {
+      "name": "manifest: missing replication kv_sensitivity_json fails visibly",
+      "detail": "manifest 'replication': manifest 'replication': missing 'kv_sensitivity_json'"
+    },
+    {
+      "name": "manifest: a provided but missing optional path fails visibly",
+      "detail": "manifest 'results': manifest 'results.summary_json': file not found: C:\\Users\\meesa\\AppData\\Local\\Temp\\opencode\\tmp4e310"
+    },
+    {
+      "name": "manifest: missing diagnostics directory fails visibly",
+      "detail": "manifest 'diagnostics': manifest 'diagnostics.dir': directory not found: C:\\Users\\meesa\\AppData\\Local\\Temp\\opencode\\tmp4"
+    },
+    {
+      "name": "manifest: malformed provided JSON fails visibly",
+      "detail": "theory: invalid JSON in C:\\Users\\meesa\\AppData\\Local\\Temp\\opencode\\tmp4e310lnq\\bad.json: Expecting property name enclose"
+    },
+    {
+      "name": "manifest: references schema violation fails visibly",
+      "detail": "literature: reference 1 missing fields ['title', 'authors', 'year', 'venue', 'arxiv', 'url', 'relevance', 'verified']"
+    },
+    {
+      "name": "manifest: theory schema violation fails visibly",
+      "detail": "theory: item 1 missing fields ['title', 'statement_latex', 'plain_summary', 'assumptions', 'proof_markdown', 'verification', 'widg"
+    },
+    {
+      "name": "manifest: nonexistent manifest fails visibly",
+      "detail": "Phase 2 manifest not found: C:\\Users\\meesa\\AppData\\Local\\Temp\\opencode\\tmp4e310lnq\\no_such_manifest."
+    },
+    {
+      "name": "manifest: legacy no-manifest build still succeeds with Phase 1 + exhibits and pending Phase 2 placeholders",
+      "detail": "7.18 MiB legacy HTML"
+    },
+    {
+      "name": "load: title exact",
+      "detail": "Latent Loops, Written Thoughts, and the Geometry of Reasoning: A Mathematical & Mechanistic Atlas"
+    },
+    {
+      "name": "load: file:// URL",
+      "detail": "file:///D:/repos/NovelAI/looped-latent-poc/LATENT_REASONING_ATLAS.html"
+    },
+    {
+      "name": "load: MathJax typeset all theory + exhibit math (>1200 nodes)",
+      "detail": "2089 mjx-container nodes"
+    },
+    {
+      "name": "load: zero MathJax error nodes",
+      "detail": "0 errors"
+    },
+    {
+      "name": "load: 26 theory cards (19 Phase 2 + 7 Phase 3 addendum) and 20 references present in DOM",
+      "detail": "cards=26 refs=20"
+    },
+    {
+      "name": "load: 33 Plotly charts rendered (26 prior + 2 real-cost + 1 patch + halting + clean-vs-P2 + corruption-by-j + implicit pilot)",
+      "detail": "33 rendered charts"
+    },
+    {
+      "name": "load: chart/explorer fallback data tables present (25 total)",
+      "detail": "25 fallback details"
+    },
+    {
+      "name": "load: Plotly SVG canvases present",
+      "detail": "99 .main-svg nodes"
+    },
+    {
+      "name": "load: no visible modebars",
+      "detail": "0 modebar nodes"
+    },
+    {
+      "name": "load: five sortable evidence tables enhanced",
+      "detail": "5 sortable tables"
+    },
+    {
+      "name": "load: tooltip term triggers present",
+      "detail": "2 .term triggers"
+    },
+    {
+      "name": "load: no unrendered TeX delimiters in visible prose",
+      "detail": "leftover=[]"
+    },
+    {
+      "name": "load: no unresolved markdown/math placeholder tokens",
+      "detail": "ZQMATH tokens absent"
+    },
+    {
+      "name": "front matter: TL;DR and ELI5 panels are visible by default (not collapsed/hidden) and sit after the Abstract before the next front-matter block",
+      "detail": "both panels visible in DOM order abstract → TL;DR → ELI5 → keywords"
+    },
+    {
+      "name": "front matter runtime: TL;DR renders all 11 verbatim bullets in order with bold lead-ins; ELI5 renders 5 verbatim paragraphs with intended bold words and k / k=16 code",
+      "detail": "bullets=11, paragraphs=5, code=['k', 'k=16']"
+    },
+    {
+      "name": "front matter runtime Phase 3 ELI5: additive sub-block visible inside #eli5-main directly after fifth paragraph; heading/intro/5 exact points+lead-ins/closing line match constants; key numbers/order intact; no collapse",
+      "detail": "keys=['afterFifth', 'blockText', 'bottom', 'bottomLabel', 'clientW', 'detailsAncestor', 'directCount', 'directFifthP', 'display', 'insidePanel', 'intro', 'isDirectBodyChild', 'items', 'leads', 'opacity', 'panelRect', 'rect', 'scrollW', 'title', 'visibility']"
+    },
+    {
+      "name": "front matter runtime (desktop): both panels fully visible with no vertical clipping, horizontal overflow, or unreadable inline code",
+      "detail": "panels=[('#tldr-main', 1151, []), ('#eli5-main', 1655, [])], codes=[{'text': 'k', 'size': 13.2936, 'display': 'inline', 'color': 'rgb(29, 36, 39)'}, {'text': 'k=16', 'size': 13.2936, 'display': 'inline', 'color': 'rgb(29, 36, 39)'}]"
+    },
+    {
+      "name": "theory: summary reports 19/19 checker result, post-audit revision and CHECK_RESULTS.md scope",
+      "detail": "C01–C19, 0 failed, 0 skipped, 0 proof-only boundary"
+    },
+    {
+      "name": "theory: 19 Phase 2 cards rendered in the six-theme order",
+      "detail": "19 cards"
+    },
+    {
+      "name": "theory: six themed groups with readable headings",
+      "detail": "Unrolling, parameters & compute | Finite dynamics & pointer chasing | Contraction & fixed points | Cost accounting | Diversity & entropy | Geometry & the D4 group"
+    },
+    {
+      "name": "theory: zero generic verified badges in cards",
+      "detail": "no chip.verified inside theory cards"
+    },
+    {
+      "name": "theory: THM-UNROLL remains proof-only general with finite instance C02 and visible caveat",
+      "detail": "no verified badge; proof-only caveat shown"
+    },
+    {
+      "name": "theory: required caveats visible (idealised lookup, one-head bound, non-guaranteed contraction, hypothetical cache, counterexample scope, geometry scope)",
+      "detail": "7 spot-checked cards + 19/19 P2 caveats present"
+    },
+    {
+      "name": "theory: opening a collapsed proof reveals rendered proof math and table",
+      "detail": "proof math nodes=66, tables=1"
+    },
+    {
+      "name": "theory: every card has typeset statement math",
+      "detail": "cards without statement math=[]"
+    },
+    {
+      "name": "theory: no MathJax errors in any theory card",
+      "detail": "0 errors"
+    },
+    {
+      "name": "theory: widget_hint cross-links resolve to natural existing exhibits; unbuilt hints stay honest (2 P2 + 3 P3 halting hints)",
+      "detail": "unbuilt=['softmax-margin-explorer', 'finite-contraction-collapse', 'halting-hazard-explorer', 'halting-threshold-slider', 'hazard-threshold-vs-cumulative']"
+    },
+    {
+      "name": "theory: all 5 unbuilt hints explicitly say not built in this atlas",
+      "detail": "5 honest unbuilt hints"
+    },
+    {
+      "name": "theory: desktop MathJax display math fits without overflow or crushed formulas",
+      "detail": "{'overflow': 0, 'crushed': 0, 'cardsOverflow': 0}"
+    },
+    {
+      "name": "Phase 3 theory summary: 19 Phase 2 + 7 addendum = 26 cards; C01–C19 19/19 and D01–D08 8/8",
+      "detail": "COMBINED PROOF-ATLAS SUMMARY\n\nPhase 2 theory: 19 proof cards (checker C01–C19, 19/19 passed). Phase 3 addendum: 7 proof cards (checker D01–D08, 8/8 passed). Total: 26 proof cards. Both sets use the sa"
+    },
+    {
+      "name": "Phase 3 theory: 7 cards in the addendum order in 3 themes",
+      "detail": "ids=['P3-HALT-DIST', 'P3-HALT-THRESHOLD', 'P3-HAZARD-THRESHOLD', 'P3-TARGET-STOP', 'P3-KV-EQUIV', 'P3-PATCH', 'P3-CLEAN-SPLIT']"
+    },
+    {
+      "name": "Phase 3 theory: kind counts 1 theorem / 1 lemma / 5 propositions",
+      "detail": "{'kind-chip-proposition': 5, 'kind-chip-lemma': 1, 'kind-chip-theorem': 1}"
+    },
+    {
+      "name": "Phase 3 theory: mandatory caveats visible (two distinct threshold rules, stylised LP, clean-split conditional balance, KV untied scope, idealised patch, K=0 convention)",
+      "detail": "caveats_ok=True"
+    },
+    {
+      "name": "Phase 3 theory: all 7 cards typeset math, zero MathJax errors, 4 widget links + 3 honest unbuilt hints, no card overflow",
+      "detail": "empty=[], links=4"
+    },
+    {
+      "name": "literature: 25 in-text citation links cover all 20 verified references",
+      "detail": "unique cited keys=20"
+    },
+    {
+      "name": "literature: zero pending citation markers",
+      "detail": "no cite--pending / ref-slot"
+    },
+    {
+      "name": "literature: placeholder phrase absent (Reserved citation slot)",
+      "detail": "Reserved citation slot"
+    },
+    {
+      "name": "literature: placeholder phrase absent (Slot reserved)",
+      "detail": "Slot reserved"
+    },
+    {
+      "name": "literature: placeholder phrase absent (Reserved for Phase 2)",
+      "detail": "Reserved for Phase 2"
+    },
+    {
+      "name": "literature: related work has five theme subsections + POC contribution",
+      "detail": "6 subsections"
+    },
+    {
+      "name": "literature: honest POC contribution and scope paragraphs present",
+      "detail": "self-contained harness + interactive atlas; not a new general theorem; fixed-length / single-seed scope"
+    },
+    {
+      "name": "literature: no excluded/unverified works or rejected IDs cited",
+      "detail": "hits=[]"
+    },
+    {
+      "name": "literature: arXiv and URL links present on all 20 references",
+      "detail": "20 arXiv links, 20 URL links, 20 verification records"
+    },
+    {
+      "name": "literature: clicking an in-text citation jumps to a visible numbered reference anchor",
+      "detail": "#ref-dehghani2019universal"
+    },
+    {
+      "name": "exhibit 1: defaults reproduce Phase 1 geometry counts",
+      "detail": "52,416 / 286,208 / 52,680 params; 25.734M no-cache; 70.449M CoT"
+    },
+    {
+      "name": "exhibit 1: R slider updates params chart live",
+      "detail": "bar x=[51904, 152320, 52160]"
+    },
+    {
+      "name": "exhibit 1: sequence-capacity warning appears when P+G exceeds S_max",
+      "detail": "Direct decoding needs 63 positions (P + G), exceeding S_max = 24. CoT decoding needs 68 positions (P + T + marker + G), exceeding S_max = 24."
+    },
+    {
+      "name": "exhibit 1: Phase 1 geometry and colouring presets reproduce official counts",
+      "detail": "colouring: 43,968 / 277,760 / 44,216; CoT T=16 = 359.38M"
+    },
+    {
+      "name": "exhibit 2: default R90 + t(+1,-1) transforms A→B and C→D in grid",
+      "detail": "B=(4,0),(2,0),(3,2); D=(4,1),(3,0),(2,2)"
+    },
+    {
+      "name": "exhibit 2: D4 radio selection changes transform live",
+      "detail": "R90 -> R270"
+    },
+    {
+      "name": "exhibit 2: Cayley cell click composes g∘h",
+      "detail": "R90∘R90 = R180 selected"
+    },
+    {
+      "name": "exhibit 2: example preset switch re-renders panels",
+      "detail": "corner preset selected"
+    },
+    {
+      "name": "exhibit 2: Play runs staged transform animation and returns to complete",
+      "detail": "1.5 s staged animation"
+    },
+    {
+      "name": "exhibit 3: Step reveals orbit one application at a time and wraps after k",
+      "detail": "x0=3 -> x1=1"
+    },
+    {
+      "name": "exhibit 3: permutation toggle enforces bijection and reports cycle type",
+      "detail": "permutation checked"
+    },
+    {
+      "name": "exhibit 3: editor click changes f(i) and preserves permutation property",
+      "detail": "f(0)=2, f(1)=1 swap"
+    },
+    {
+      "name": "exhibit 3: reset restores general-map example",
+      "detail": "general map, s=3, k=5"
+    },
+    {
+      "name": "exhibit 4: Step/Show-all update iterates and readouts",
+      "detail": "t=0 error 3.5; t=10 x=1.9788, error=bound=0.0212"
+    },
+    {
+      "name": "exhibit 4: negative slope stays contractive and bound note is mathematically accurate",
+      "detail": "fixed x*=0.5000, bound=0.0484"
+    },
+    {
+      "name": "exhibit 4: |a|>1 raises explicit not-a-contraction warning and removes bound",
+      "detail": "Not a contraction: |a| = 1.05 > 1. The fixed point x* = b/(1−a) still exists, but it is re"
+    },
+    {
+      "name": "exhibit 4: 0.95 <= |a| < 1 is flagged as slow but keeps the bound",
+      "detail": "bound=1.76"
+    },
+    {
+      "name": "exhibit 4: Play animates iterates and Show-all stops it",
+      "detail": "mid=-0.1000, after show-all=1.9788"
+    },
+    {
+      "name": "exhibit 5: default unmatched validity shows conditional distortion verdict",
+      "detail": "A unique=5.12, B unique=4.79, reach B=68.9%"
+    },
+    {
+      "name": "exhibit 5: comparison chart plots two models on four 0–1 metrics",
+      "detail": "A=[0.82, 1, 0.6403333333333333, 0.7326263722808195]"
+    },
+    {
+      "name": "exhibit 5: matching p_valid with shared q makes both models' conditional metrics coincide",
+      "detail": "A/B coverage=0.640, unique=5.12"
+    },
+    {
+      "name": "exhibit 5: Resample advances deterministic common seed",
+      "detail": "20261226 -> 20261227"
+    },
+    {
+      "name": "exhibit 5: Uniform q disables temperature slider",
+      "detail": "tau disabled"
+    },
+    {
+      "name": "exhibit 5: Uniform q renders equal state probabilities",
+      "detail": "heights=['100%']"
+    },
+    {
+      "name": "exhibit 5: K=1 yields normalised entropy 0 (log denominator degenerate)",
+      "detail": "A/B entropy 0.000"
+    },
+    {
+      "name": "Phase 2 results: sections 6.2–6.6 present with expected headings",
+      "detail": "6.2=6.2Pointer-chasing results: oracle-horizon loops, auxiliary readouts, "
+    },
+    {
+      "name": "Phase 2 results: 4 result figures plus 4 cost panels render as Plotly charts",
+      "detail": "fig6=1 fig9=4"
+    },
+    {
+      "name": "Phase 2 results: Table 10 matches summary aggregates for adaptive_aux IID and fixed-R8 raw vs non-coincident OOD_LONG",
+      "detail": "aa='69.2 ± 7.3%\\n[61.9, 76.3]%'; l8 raw='61.0 ± 1.8%\\n[59.6, 63.0]%'; l8 nonc='35.4 ± 2.6%\\n[32.4, 37.1]%'"
+    },
+    {
+      "name": "Phase 2 results: Table 11 reports HRT t=12 non-coincident OOD_LONG and genuine t=16 values",
+      "detail": "hrt16 nonc=60.2 ± 3.5%"
+    },
+    {
+      "name": "Phase 2 results: Table 12 CoT T=8 IID 99.4 and OOD_LONG 54.4 rows match artifacts",
+      "detail": "cot T8 row cells=10"
+    },
+    {
+      "name": "Phase 2 results: audit terminology and caveats visible in Section 6 text",
+      "detail": "missing=[]"
+    },
+    {
+      "name": "Phase 2 results: std_p wording is hedged as partly a cycle effect and HRT like-for-like t=16 comparisons present",
+      "detail": "cycle-effect hedge + like-for-like comparison"
+    },
+    {
+      "name": "Phase 2 comparison explorer: defaults are IID · no-cache · non-coincident with 8 rows (7 direct + CoT reference)",
+      "detail": "split=iid cost=nc metric=nonc"
+    },
+    {
+      "name": "Phase 2 comparison explorer: default readout matches summary.json for adaptive_aux and CoT reference (mean ± SD [min,max], FLOPs, params, badge)",
+      "detail": "aa='k-conditioned + aux (t = k)\\toracle horizon · t = k · +aux\\t69.2% ± 7.3%\\n[61.9%, 76.3%]\\n\\t5.680M\\t40,000'"
+    },
+    {
+      "name": "Phase 2 comparison explorer: Plotly scatter renders 8 points on log x-axis with ±SD error bars matching JSON",
+      "detail": "n=8 xtype=log"
+    },
+    {
+      "name": "Phase 2 comparison explorer: split change updates readout, chart and state note (OOD_LONG non-coincident HRT 33.7% vs CoT 54.4%)",
+      "detail": "HRT (t = 12)\tHRT · headline t = 12\t33.7% ± 1.6%\n[32.0%, 35.2%]\n\t23.171M\t40,000"
+    },
+    {
+      "name": "Phase 2 comparison explorer: Raw toggle updates direct fixed-t rows (HRT 61.0%, Std_p 48.6%) while k-conditioned rows and CoT reference stay unchanged",
+      "detail": "hrt raw='HRT (t = 12)\\tHRT · headline t = 12\\t61.0% ± 3.0%\\n[57.6%, 62.8%]\\n\\t23.171M\\t40,000'"
+    },
+    {
+      "name": "Phase 2 comparison explorer: KV cost toggle updates FLOPs and chart x values (CoT OOD_LONG 4.272M) without changing accuracy",
+      "detail": "cot kv='CoT L2 T=8 (reference)\\treference · T = 8 · final accuracy\\t54.4% ± 6.0%\\n[47.6%, 59.2%] · final accuracy (metric'"
+    },
+    {
+      "name": "Phase 2 comparison explorer: caveats (cycle coincidence, CoT reference unaffected, analytic costs) and 45-row fallback table present",
+      "detail": "fallback rows=45"
+    },
+    {
+      "name": "Phase 3 cost explorer: default IID · T=8 · measured · 50% controls, ready, 2 Plotly charts, 12-row readout, 3 matched rows",
+      "detail": "controls=iid/8/measured"
+    },
+    {
+      "name": "Phase 3 cost explorer runtime: default readout matches latency_summary (no-cache/cached ms, speedup, FLOPs, ratio); charts carry measured series with selected T=8 highlight",
+      "detail": "traces=4, xs=['T=0', 'T=1', 'T=2']..., sel=['T=8']"
+    },
+    {
+      "name": "Phase 3 cost explorer: speedup chart compares measured latency speedup against analytic FLOP speedup across budgets",
+      "detail": "n=2"
+    },
+    {
+      "name": "Phase 3 cost explorer: split+T+analytic view live-updates readout, state and chart (OOD_LONG, T=16, analytic FLOPs)",
+      "detail": "state='Showing OOD_LONG · T=16 · analytic matmul FLOPs (timing seed 0). Measured no-cache 3.268 ms vs real KV-cached 2.227 ms = 1.47×; analytic FLO'"
+    },
+    {
+      "name": "Phase 3 cost explorer: T=0 measured shows real KV cache slower than no-cache (speedup < 1) with wall-ms saved negative",
+      "detail": "T0 speedup=0.7194"
+    },
+    {
+      "name": "Phase 3 cost explorer: 50% matched-validity live table reconciles measured ratios; static table shows measured + analytic ratios with latency_summary",
+      "detail": "aux ratios=1.28×/1.78×/1.66×/1.69×, range=0.96–2.05×"
+    },
+    {
+      "name": "Phase 3 cost explorer: 80% matched validity shows n/r for all rows (no extrapolated ratios) with caveat",
+      "detail": "matched80='looped_adaptive_aux vs cot_l2\\tn/r (direct)\\tn/r (direct)\\nlooped_adaptive vs cot_l2\\tn/r (direct)\\tn/r (direct)\\nlooped_r8 vs'"
+    },
+    {
+      "name": "Phase 3 cost static evidence: 89,985/89,986 + near-tie tie-aware; mirror 135/135 (27 checks); T∈{8,12,16} 1.34–1.52× vs analytic 4.05–7.65× (ratio 0.18–0.35) in §7.3 + abstract; caveat fold + 27-row fallback",
+      "detail": "caveats=13"
+    },
+    {
+      "name": "Phase 3 patching explorer: default k-conditioned+aux · t=1 · 3-seed mean ready, Plotly chart, 12-row readout, pair inspector populated",
+      "detail": "options=419"
+    },
+    {
+      "name": "Phase 3 patching explorer runtime: default readout and chart match 3-seed aggregates (target/retention/other partition + faded donor marginals; SD error bars)",
+      "detail": "y=[23.597934580111808, 60.41013410845576, 15.991931311432428], err=[4.245303677820134, 3.8090614117430115, 2.3436231436607797]"
+    },
+    {
+      "name": "Phase 3 patching explorer: model/t/seed selectors update readout, chart and state to a specific seed (looped_r8 · t=3 · seed 2)",
+      "detail": "state='Showing Fixed R8 · loop t=3 (T rule 8) · seed 2 on the primary informative subset (439 pairs on average). Target + retention + other are an '"
+    },
+    {
+      "name": "Phase 3 pair inspector default first pair (looped_adaptive_aux t=1 pair 4): every readout field matches CSV — donor continuation 4, clean R/D 0/4, oracle 4/0, patched 4, donor-continuation yes, xdiff yes, controls/self-patch exact",
+      "detail": "pair4=4 k=5, options=419, missing=[], detail='Seed 0 · k-conditioned + aux · t=1 · pair 4 · k=5 (informative) Recipient table / start table 41280 · start 2 (pair index 52) Donor table / start table 44283 · start 4 (pair index 85) Recipient x_t^R / donor x_t^D x_t^R '"
+    },
+    {
+      "name": "Phase 3 pair inspector mid example: every displayed field/flag/control matches the CSV row",
+      "detail": "mid_index=209, pair=532, missing=[]"
+    },
+    {
+      "name": "Phase 3 pair inspector last example: every displayed field/flag/control matches the CSV row",
+      "detail": "last_index=418, pair=999, missing=[]"
+    },
+    {
+      "name": "Phase 3 monitoring static: corruption verifier/seed heterogeneity/hidden probe/state-only 0.5 tables + fallback present, anomaly shown not averaged",
+      "detail": "monitoring tables + anomaly + hidden probe"
+    },
+    {
+      "name": "Phase 3 §7.2 official active: no pending card/chip; official results, baseline 12, CoT T=8 3, halting 6, comparison 15; pilot note labelled not official; clean-vs-P2 chart rendered",
+      "detail": "official=1, pending=0, pilot=1"
+    },
+    {
+      "name": "Phase 3 official tables reconcile with summary.json: headline 66.52/63.97/59.57, fixed non-c 33.28/34.70, CoT T=8 93.00 IID trace 97.1%, Ponder 74.27/43.82, mean k/MAE/outcomes, all deltas incl. CoT",
+      "detail": "base_ok=True, cot_ok=True, halt_ok=True, deltas_ok=True/True"
+    },
+    {
+      "name": "Phase 3 official audit caveats visible in §7.2 and widget copy: Ponder not canonical/no halt supervision/mixture uncharged; BCE scheme & association; analytic costs; split/pairing/CoT trace scope with correct 3-seed trace-exact rates 99.95/98.25/93.05 and filled raw/non-c OOD; pilot-only",
+      "detail": "missing=[], state='Showing official clean-split halting conditions for IID · Raw accuracy (%) (3-seed mean ± SD where applicable). Ponder-s'"
+    },
+    {
+      "name": "Phase 3 clean-vs-Phase-2 chart active: 2 traces × 12 bars reconcile with clean and Phase 2 raw summaries",
+      "detail": "n=2, xs=['k-conditioned + aux · IID', 'k-conditioned + aux · OOD_MID'], names=['Phase 3 clean split (raw)', 'Phase 2 original (raw)']"
+    },
+    {
+      "name": "Phase 3 halting explorer active default: IID raw accuracy bars match summary, readout 14 rows includes mean k/MAE/under-exact-over and analytic cost caveat",
+      "detail": "y=[74.26666666666665, 43.81666666666666], rows=14"
+    },
+    {
+      "name": "Phase 3 halting explorer: metric change to mean k updates chart/readout/state (both arms k=4.50)",
+      "detail": "y=[4.5, 4.5]"
+    },
+    {
+      "name": "Phase 3 halting explorer: OOD_LONG + mixture shows only the Ponder-style arm (mixture null for HALT-BCE) and updates state",
+      "detail": "mix=[63.86666666666666], exp=[63.86666666666666]"
+    },
+    {
+      "name": "Phase 3 halting explorer: split/metric change to OOD_MID hypothetical KV FLOPs updates chart and state",
+      "detail": "kv=[15829915.605333334, 12077610.293333331]"
+    },
+    {
+      "name": "Phase 3 §7.5 implicit pilot: 7 condition rows + chart, t*=1 98.45%/100.00%, BCE 100% fallback, fixed12 10.743M and oracleK 2.686M FLOPs in table + fallback, mandatory caveats and confounded oracleK visible",
+      "detail": "rows=7, facts=7"
+    },
+    {
+      "name": "Phase 2 diagnostics: Table 14 looped_adaptive_aux values match aggregate.json (logit lens t=1 80.3%, probe 78.6%)",
+      "detail": "looped_adaptive_aux\t8\t0.256, 0.199 · 45.5%\t80.3% / 77.6% / 65.7% / 66.8%\t78.6% / 78.5% / 67.7% / 66.7%\t16.2% / 36.9% / 22.5% / 26.9%\t92.5%\t40 selected examples; loops 1–8"
+    },
+    {
+      "name": "Phase 2 diagnostics: figure cards render (logit lens/probe + attention)",
+      "detail": "fig10=1 fig11=1"
+    },
+    {
+      "name": "Phase 2 diagnostics: caveats visible (seed-0, selected, by-construction, resolution, table split)",
+      "detail": "missing=[]"
+    },
+    {
+      "name": "trajectory explorer: default target/example readout matches embedded payload; 24 attention cells; PCA Plotly chart rendered",
+      "detail": "pca plots=1"
+    },
+    {
+      "name": "trajectory explorer: HRT has an OOD_LONG k=16 selected example",
+      "detail": "index=38"
+    },
+    {
+      "name": "trajectory explorer: HRT k=16 example at t=12 updates readouts, within-k badge, n=0 mean note and PCA current marker",
+      "detail": "pca marker=True"
+    },
+    {
+      "name": "trajectory explorer: Next is clamped at t_max",
+      "detail": "clamped at 12"
+    },
+    {
+      "name": "trajectory explorer: Reset returns to loop 1 and example 0",
+      "detail": "reset state"
+    },
+    {
+      "name": "trajectory explorer: Play advances loops and pauses cleanly",
+      "detail": "after 820ms slider=2, pressed=true"
+    },
+    {
+      "name": "Phase 2 replication: Table 15 looped_r1 validity matches replication_summary.json",
+      "detail": "looped_r1\tlooped_r1\t43,520\t0.721 [0.583, 0.791]\nmean [min, max]\n\t0.583 / 0.789 / 0.791\t8.691M\t1.623M\t0.187"
+    },
+    {
+      "name": "Phase 2 replication: Table 16 matched-validity ratios match JSON (50% 9.58×, cached 8.44×; 80% 35.81×, cached 11.52×)",
+      "detail": "row80=80%\tCoT / Looped\t35.81× [23.81, 44.43]\naggregate 30.16×\n\t11.52× [8.01, 13.63]\naggregate 9.85×\n\t0.32× [0.31, 0.34]\n32.4% of no-cache"
+    },
+    {
+      "name": "Phase 2 replication: aggregate mean-curve ratios reported alongside per-seed means",
+      "detail": "agg50=9.62 agg80=30.16"
+    },
+    {
+      "name": "Phase 2 replication: Tables 17/18 looped_r1 diversity and probe values match JSON",
+      "detail": "div=2.680, auroc=0.680"
+    },
+    {
+      "name": "Phase 2 replication: Figures 13–15 render as Plotly charts with fallback data",
+      "detail": ""
+    },
+    {
+      "name": "Phase 2 erratum: official max trace 30 (not 28), seed-27 forced→voluntary at 36 with unchanged validity, shown near Phase 1 and in §6.5",
+      "detail": "official max=30"
+    },
+    {
+      "name": "Phase 2 stretch slot: supplied exploratory artifact provenance present, no pending-card",
+      "detail": "OPTIONAL STRETCH ARTIFACT · SUPPLIED\nPROVENANCE · RESULTS/PHASE2/STRETCH/\nEXPLORATORY\n\nSupplied through the optional manifest key stretch: s"
+    },
+    {
+      "name": "Phase 2 replication: verification, cache conventions, split caveats and official-seed framing visible",
+      "detail": "missing=[]"
+    },
+    {
+      "name": "Phase 2 stretch: Table 19 adaptive_aux row matches summary.json (100.0 IID, 48.8 OOD_MID, 11.7 OOD_LONG, params 35,264, 200 epochs)",
+      "detail": "100.0% | 48.8%\nL5 78.4% · L6 19.2%"
+    },
+    {
+      "name": "Phase 2 stretch: Table 19 cot_l2 row matches summary.json (86.6 IID, 15.3 OOD_MID, 12.9 OOD_LONG; 68,736 params; 250 epochs)",
+      "detail": "86.6%"
+    },
+    {
+      "name": "Phase 2 stretch: Table 19 looped_r8 row shows near-chance collapsed performance (11.0/12.7/12.9)",
+      "detail": "11.0% 12.7%\nL5 12.7% · L6 12.7% 12.9%\nL7 13.2% · L8 12.7%"
+    },
+    {
+      "name": "Phase 2 stretch: Table 20 by-L row for adaptive_aux IID shows 100% at L1–4 with counts and n=4/32/256/1208",
+      "detail": "100.0%\nn=4 | 100.0%\nn=32 | 100.0%\nn=256 | 100.0%\nn=1208"
+    },
+    {
+      "name": "Phase 2 stretch: Table 20 cot_l2 IID shows L1 0.0% (n=4), L4 99.6%, and OOD_LONG L7/L8 12.9%",
+      "detail": "L1='0.0%\\nn=4', L4='99.6%\\nn=1208'"
+    },
+    {
+      "name": "Phase 2 stretch: Figure 16 renders as Plotly chart with fallback data; section 6.6 exists with explicit exploratory label",
+      "detail": "fig16 plots=1"
+    },
+    {
+      "name": "Phase 2 stretch: task, split deviation, post-hoc calibration, CoT shortcut and exploratory caveats visible",
+      "detail": "missing=[]"
+    },
+    {
+      "name": "Phase 2 stretch: calibration/deviation facts match artifacts (initial 30/20 epochs, initial IID values, L≤4 universe 4680, overlaps zero)",
+      "detail": "universe=4680"
+    },
+    {
+      "name": "Phase 2 stretch: no pending placeholder inside stretch content; no pending cards remain in the final build",
+      "detail": "pending cards total=0"
+    },
+    {
+      "name": "Lab notebooks: both rendered in §10.3; Phase 2 hand-off (8 entries, 7 sections) + Phase 3 continuation (7 entries, 7 sections incl. final build status); no provisional placeholder",
+      "detail": "p2 h3s=8 h2s=7; p3 h3s=7 h2s=7"
+    },
+    {
+      "name": "Lab notebooks: Phase 2 TeX typeset without errors; markdown tables and code blocks rendered in both",
+      "detail": "p2 math=41 tables=4 pre=1; p3 math=0 tables=3 pre=1; errors=0"
+    },
+    {
+      "name": "Lab notebooks: source-artifact links are root-relative (no ../ paths)",
+      "detail": "links=['README.md', 'REPORT.md', 'phase2/literature/REFERENCES.md', 'phase2/theory/CHECK_RESULTS.md', 'results/default/summary.md']"
+    },
+    {
+      "name": "Lab notebooks: §10.2 notebook tab reports both integrated notebooks and no pending language",
+      "detail": "\n        Lab notebook hooks\n        Manifest keys: lab_notebook → {\"markdown\": \"../LAB_NOTEBOOK.md\"} (Phase 2) and phase3.lab_notebook → {\"markdown\": \"../../pha"
+    },
+    {
+      "name": "UI: dark theme toggle redraws all 33 charts (incl. trajectory PCA, comparison and Phase 3 explorers) without errors",
+      "detail": "data-theme=dark"
+    },
+    {
+      "name": "UI: reading progress and active TOC item update on scroll",
+      "detail": "progress=50%, active TOC links=1"
+    },
+    {
+      "name": "UI: TOC anchor scrolls with header offset and activates section",
+      "detail": "#sec-9 top=74.0px"
+    },
+    {
+      "name": "UI: tooltip shows on focus and closes on Escape",
+      "detail": "tip=Weight tying shares one block's parameters across all R applications; "
+    },
+    {
+      "name": "UI: tab click activates its panel",
+      "detail": "literature panel visible"
+    },
+    {
+      "name": "UI: previous tab panel hidden",
+      "detail": "theory panel hidden"
+    },
+    {
+      "name": "UI: arrow key moves to next tab",
+      "detail": "notebook tab selected"
+    },
+    {
+      "name": "UI: Home key returns to first tab",
+      "detail": "theory tab selected"
+    },
+    {
+      "name": "UI: sortable table toggles ascending/descending with aria-sort",
+      "detail": "Params: Std_c R1 first asc; Std_c R8 first desc"
+    },
+    {
+      "name": "UI: collapsible fallback data table opens",
+      "detail": "10 rows"
+    },
+    {
+      "name": "runtime: zero console errors",
+      "detail": "[]"
+    },
+    {
+      "name": "runtime: zero uncaught page errors",
+      "detail": "[]"
+    },
+    {
+      "name": "runtime: zero failed local resource loads",
+      "detail": "[]"
+    },
+    {
+      "name": "runtime: zero non-file network requests",
+      "detail": "[]"
+    },
+    {
+      "name": "runtime: zero HTTP error responses",
+      "detail": "[]"
+    },
+    {
+      "name": "runtime: only the local target HTML is requested",
+      "detail": "requests=['file:///D:/repos/NovelAI/looped-latent-poc/LATENT_REASONING_ATLAS.html']"
+    },
+    {
+      "name": "mobile 390px: no horizontal page overflow",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "mobile 390px: TL;DR (11 bullets) and ELI5 (5 paragraphs) panels are visible, wrap inside the viewport with no clipping/overflow, and stay in order",
+      "detail": "bad=[], panels=[('#tldr-main', 354, 2298, 11, 0), ('#eli5-main', 354, 3321, 0, 5)]"
+    },
+    {
+      "name": "mobile 390px: Phase 3 ELI5 sub-block visible after existing 5 paragraphs inside #eli5-main; 5 items + heading/intro/closing visible, no overflow/clipping/hidden descendants, key numbers present",
+      "detail": "bad=[], items=5, existingP=5, orderOk=True"
+    },
+    {
+      "name": "mobile 390px: all 33 charts rendered",
+      "detail": "33 charts"
+    },
+    {
+      "name": "mobile 390px: desktop TOC hidden, mobile TOC visible",
+      "detail": "responsive navigation switch"
+    },
+    {
+      "name": "mobile 390px: Contents dropdown opens",
+      "detail": "mobile TOC open"
+    },
+    {
+      "name": "mobile 390px: mobile TOC navigates and closes",
+      "detail": "hash=#exhibit-d4, dropdown closed"
+    },
+    {
+      "name": "mobile 390px: no overflow after scroll/interaction",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "mobile 390px: 26 theory cards (19 Phase 2 + 7 Phase 3) + 20 references present",
+      "detail": "cards=26, refs=20"
+    },
+    {
+      "name": "mobile 390px: both lab notebooks rendered with wrapped tables/code and no page overflow",
+      "detail": "p2 tables=4, p3 tables=3"
+    },
+    {
+      "name": "mobile 390px: all lab-notebook tables (both notebooks) fit their wrappers/cards without hidden clipping or default horizontal scroll",
+      "detail": "tables=7 bad=[]"
+    },
+    {
+      "name": "mobile 390px: Exhibit 2 d4-lower track constrained; Cayley table sits in an internal horizontal scroller",
+      "detail": "track='316px', lowerRight=353.0/372.0, wrapOverflowX=auto, table=True in #d4-cayley"
+    },
+    {
+      "name": "mobile 390px: Exhibit 2 explanation heading and paragraphs wrap inside the card without clipping",
+      "detail": "h4 right=335.0/372.0, scroll=278/278; p right=335.0, scroll=278/278"
+    },
+    {
+      "name": "mobile 390px: no visible non-scroller descendants are clipped by any overflow-hidden exhibit card",
+      "detail": "clipped=[]"
+    },
+    {
+      "name": "mobile 390px: comparison explorer present and page-level width still fits",
+      "detail": "comparison explorer on mobile"
+    },
+    {
+      "name": "mobile 390px: Phase 3 cost + patch + halting explorers fit viewport without clipping; all 7 Phase 3 charts rendered; controls and pair table fit",
+      "detail": "panes={'#p3-cost-explorer': {'vis': True, 'sw': 352, 'cw': 352}, '#p3-patch-explorer': {'vis': True, 'sw': 352, 'cw': 352}, '#p3-halting-explorer': {'vis': True, 'sw': 352, 'cw': 352}}, pair={'sw': 302, 'cw': 302}, plots={'cost': True, 'speed': True, 'patch': True, 'corruption': "
+    },
+    {
+      "name": "mobile 390px: theory math and cards fit without overflow or crushed display formulas",
+      "detail": "{'overflow': 0, 'cardOverflow': 0, 'crushed': 0}"
+    },
+    {
+      "name": "mobile 390px: no page errors",
+      "detail": "errors=[]"
+    },
+    {
+      "name": "print: navigation and interactive-only controls hidden",
+      "detail": "{\"topbar\": \"none\", \"toc\": \"none\", \"mobileToc\": \"none\", \"readProgress\": \"none\", \"unrollDecode\": \"none\", \"d4Controls\": \"none\", \"pointerToolbar\": \"none\", \"pfActions\": \"none\", \"pfKInput\": \"none\", \"cfButtons\": \"none\", \"divButtons\": \"none\", \"trajControls\": \"none\", \"trajLive\": \"none\", \""
+    },
+    {
+      "name": "print: comparison explorer chart/readout remain visible in print",
+      "detail": "cmp=block/block/table"
+    },
+    {
+      "name": "print: Phase 3 official results/halting explorer/clean-vs-P2 chart/caveats, cost/monitoring explorers, implicit table/chart and corruption chart remain visible; no pending card; controls hidden",
+      "detail": "p3=[('p3OfficialResults', 'block'), ('p3Caveats', 'block'), ('p3HaltingExplorer', 'block'), ('p3HaltingPlot', 'block'), ('p3CleanFig', 'block'), ('p3Pending', 'missing'), ('p3Controls', 'none'), ('theoryCards', 26)]"
+    },
+    {
+      "name": "print: TL;DR and ELI5 front-matter panels remain visible and expanded (both panels, 11 bullets + 5 paragraphs rendered)",
+      "detail": "wrap=block, tldr={'display': 'block', 'visibility': 'visible', 'opacity': '1', 'height': 501, 'breakInside': 'avoid'}, eli5={'display': 'block', 'visibility': 'visible', 'opacity': '1', 'height': 659, 'breakInside': 'auto'}, text={'bullets': 11, 'paras': 5, 'tldrLen': 3783, 'eli5"
+    },
+    {
+      "name": "print: Phase 3 ELI5 sub-block visible/expanded with 5 items, heading/intro/bottom and key numbers; nested block avoids internal page split while parent amber panel may flow to avoid awkward breaks",
+      "detail": "eli5P3Print={'display': 'block', 'visibility': 'visible', 'opacity': '1', 'breakInside': 'avoid', 'panelBreakInside': 'auto', 'height': 348, 'width': 1404, 'items': 5, 'title': 'ELI5 — the latest Phase 3 findings in plain words', 'intro': 'Think of the model as a tiny brain solvi"
+    },
+    {
+      "name": "print: all tab panels are expanded for static reading",
+      "detail": "panel display=block (hidden attribute=True; CSS overrides display in print)"
+    },
+    {
+      "name": "print: charts, exhibits, stretch and both lab notebooks remain visible (tables/code included)",
+      "detail": "plot=block, exhibit=block, stretch=block/block, notebook=block/block/block, notebook3=block/block/block"
+    },
+    {
+      "name": "print: theory atlas, citations and references remain visible; verification details collapse",
+      "detail": "theory=26 refs=20 refDetails=none"
+    },
+    {
+      "name": "print: Chromium produced a non-empty PDF",
+      "detail": "6852 KiB"
+    },
+    {
+      "name": "print: PDF contains the expanded monograph (theory + references)",
+      "detail": "106 page objects"
+    }
+  ],
+  "console_errors": [],
+  "console_warnings": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "non_file_requests": [],
+  "bad_responses": [],
+  "target_bytes": 9735014,
+  "preview_bytes": 9735014,
+  "static_audit": {
+    "ids": 437,
+    "anchors": 121,
+    "ranges": 23,
+    "inline_scripts": 17,
+    "theory_cards": 19,
+    "theory_groups": 6,
+    "reference_entries": 20,
+    "cite_links": 25,
+    "cited_keys": 20,
+    "theory_scope_counts": {
+      "scope--proof-only": 1,
+      "scope--exact": 8,
+      "scope--exhaustive": 6,
+      "scope--abstract": 1,
+      "scope--numerical": 3
+    },
+    "theory_kind_counts": {
+      "theorem": 3,
+      "lemma": 3,
+      "proposition": 9,
+      "corollary": 4
+    },
+    "phase2_tables": 13,
+    "phase2_figures": 13,
+    "trajectory_payload_bytes": 822758,
+    "pending_cards": 0,
+    "lab_notebook_h3": 8,
+    "lab_notebook_tables": 4,
+    "lab_notebook_phase3_h3": 7,
+    "lab_notebook_phase3_tables": 3,
+    "comparison_rows": 8,
+    "comparison_fallback_rows": 45,
+    "comparison_payload_bytes": 7764,
+    "tldr_bullets": 11,
+    "eli5_paragraphs": 5,
+    "phase3_theory_cards": 7,
+    "phase3_total_theory_cards": 26,
+    "phase3_cost_rows": 27,
+    "phase3_matched_rows": 72,
+    "phase3_patch_rows": 9,
+    "phase3_monitoring_pairs": 3926,
+    "phase3_implicit_rows": 7,
+    "phase3_official_pending": false,
+    "phase3_official_baseline_rows": 12,
+    "phase3_official_cot_t8_rows": 3,
+    "phase3_official_halting_rows": 6,
+    "phase3_official_comparison_rows": 15
+  },
+  "loader": {
+    "static_manifest": "phase2_static_manifest.json",
+    "full_manifest": "phase2_manifest.json",
+    "theory_cards": 19,
+    "references": 20,
+    "full_runs": 27,
+    "full_diagnostic_targets": 5,
+    "optional_pending": [],
+    "stretch_loaded_exploratory": true,
+    "lab_notebook_loaded": true,
+    "lab_notebook_bytes": 26383,
+    "lab_notebook_words": 3534,
+    "phase3_lab_notebook_loaded": true,
+    "phase3_lab_notebook_bytes": 28552,
+    "phase3_lab_notebook_words": 3757,
+    "phase3_official_loaded": true,
+    "phase3_official_runs": 21,
+    "trajectory_payload_bytes": 822758
+  },
+  "browser": {
+    "executable": "C:\\Users\\meesa\\AppData\\Local\\ms-playwright\\chromium-1228\\chrome-win64\\chrome.exe",
+    "version": "149.0.7827.55"
+  },
+  "requests": [
+    "file:///D:/repos/NovelAI/looped-latent-poc/LATENT_REASONING_ATLAS.html"
+  ],
+  "request_count": 1,
+  "counts": {
+    "theory_cards": 26,
+    "theory_groups": 9,
+    "references": 20,
+    "cite_links": 25,
+    "mathjax_containers": 2089,
+    "mathjax_errors": 0,
+    "plotly_charts": 33,
+    "phase2_tables": 13,
+    "fallback_tables": 25,
+    "trajectory_examples": 40,
+    "lab_notebook_h3": 8,
+    "lab_notebook_tables": 4,
+    "lab_notebook_phase3_h3": 7,
+    "lab_notebook_phase3_tables": 3,
+    "phase3_theory_cards": 7,
+    "phase3_cost_rows": 27,
+    "phase3_patch_rows": 9,
+    "phase3_implicit_rows": 7,
+    "phase3_official_baseline_rows": 12,
+    "phase3_official_cot_t8_rows": 3,
+    "phase3_official_halting_rows": 6,
+    "phase3_official_comparison_rows": 15
+  },
+  "mobile": null,
+  "print": {
+    "pdf": "screenshots\\print_preview.pdf",
+    "bytes": 7016783,
+    "pages": 106
+  },
+  "screenshots": [
+    "screenshots\\01_desktop_top.png",
+    "screenshots\\02_desktop_results_colouring.png",
+    "screenshots\\12_desktop_related_work.png",
+    "screenshots\\17_desktop_references.png",
+    "screenshots\\36_desktop_tldr_eli5.png",
+    "screenshots\\61_desktop_eli5_phase3.png",
+    "screenshots\\13_theory_summary.png",
+    "screenshots\\14_theory_card_unroll.png",
+    "screenshots\\15_theory_proof_diversity.png",
+    "screenshots\\16_theory_card_geometry.png",
+    "screenshots\\03_exhibit1_unrolling.png",
+    "screenshots\\04_exhibit2_d4.png",
+    "screenshots\\05_exhibit3_pointer.png",
+    "screenshots\\06_exhibit4_contraction.png",
+    "screenshots\\07_exhibit5_diversity.png",
+    "screenshots\\20_phase2_pointer_headline.png",
+    "screenshots\\21_phase2_headline_table.png",
+    "screenshots\\22_trajectory_explorer.png",
+    "screenshots\\23_phase2_replication_cost.png",
+    "screenshots\\24_phase2_erratum.png",
+    "screenshots\\25_phase2_stretch.png",
+    "screenshots\\26_phase2_stretch_table.png",
+    "screenshots\\34_phase2_comparison_explorer.png",
+    "screenshots\\38_desktop_phase3_theory_summary.png",
+    "screenshots\\39_desktop_phase3_official_baseline.png",
+    "screenshots\\40_desktop_phase3_pilot_box.png",
+    "screenshots\\41_desktop_phase3_cost_explorer.png",
+    "screenshots\\42_desktop_phase3_matched_validity.png",
+    "screenshots\\43_desktop_phase3_monitoring_explorer.png",
+    "screenshots\\44_desktop_phase3_corruption_byj.png",
+    "screenshots\\45_desktop_phase3_implicit_chart.png",
+    "screenshots\\46_desktop_phase3_implicit_table.png",
+    "screenshots\\50_desktop_phase3_official_cot_t8.png",
+    "screenshots\\51_desktop_phase3_official_halting_table.png",
+    "screenshots\\52_desktop_phase3_clean_vs_p2_chart.png",
+    "screenshots\\53_desktop_phase3_clean_vs_p2_table.png",
+    "screenshots\\54_desktop_phase3_halting_explorer.png",
+    "screenshots\\55_desktop_phase3_official_caveats.png",
+    "screenshots\\31_desktop_lab_notebook.png",
+    "screenshots\\56_desktop_phase3_lab_notebook.png",
+    "screenshots\\08_exhibit2_d4_dark.png",
+    "screenshots\\27_trajectory_explorer_dark.png",
+    "screenshots\\09_mobile_top.png",
+    "screenshots\\37_mobile_tldr_eli5.png",
+    "screenshots\\62_mobile_eli5_phase3.png",
+    "screenshots\\10_mobile_exhibit1.png",
+    "screenshots\\11_mobile_exhibit3.png",
+    "screenshots\\18_mobile_theory_card.png",
+    "screenshots\\19_mobile_references.png",
+    "screenshots\\28_mobile_phase2_headline.png",
+    "screenshots\\29_mobile_trajectory_explorer.png",
+    "screenshots\\30_mobile_phase2_stretch.png",
+    "screenshots\\32_mobile_lab_notebook.png",
+    "screenshots\\33_mobile_exhibit2_d4.png",
+    "screenshots\\35_mobile_comparison_explorer.png",
+    "screenshots\\47_mobile_phase3_cost_explorer.png",
+    "screenshots\\48_mobile_phase3_monitoring_explorer.png",
+    "screenshots\\49_mobile_phase3_implicit.png",
+    "screenshots\\57_mobile_phase3_halting_explorer.png",
+    "screenshots\\58_mobile_phase3_official_summary.png",
+    "screenshots\\59_mobile_phase3_clean_vs_p2_chart.png",
+    "screenshots\\60_mobile_phase3_official_caveats.png"
+  ],
+  "checks_total": 271,
+  "checks_passed": 271,
+  "finished_utc": "2026-12-27T19:31:07+00:00"
+}

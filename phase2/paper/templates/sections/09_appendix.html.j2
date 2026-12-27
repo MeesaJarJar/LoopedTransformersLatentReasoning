@@ -1,0 +1,158 @@
+<section class="paper-section" id="sec-10" data-toc-section>
+  <div class="section-head prose">
+    <div class="section-num">Section 10</div>
+    <h2>Appendix and Lab Notebook</h2>
+    <p class="section-dek">Provenance for every evidence stream and static artifact in this final build, the manifest that supplies them, and the two integrated chronological lab notebooks (Phase 2 hand-off and Phase 3 continuation).{% if not phase2.lab_notebook.loaded %} (Phase 2 notebook not supplied in this legacy build.){% endif %}</p>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="prose">
+    <h3 id="sec-10-1"><span class="subsec-num">10.1</span>Evidence provenance and this build</h3>
+    <p>Every Phase 1 model number in Sections 1, 3 and 4 is generated at build time from the official Phase 1 summary; narrative facts are taken from the repository's Phase 1 write-up. Theory, literature and the Phase 2 and Phase 3 empirical sections are loaded from artifact files through the manifest, and every table, figure, interactive payload and notebook is derived from those files rather than typed into templates. The build inlines all third-party runtime code and makes no network requests at view time. Phase 1 is a single training seed per condition; Phase 2 pointer chasing has three seeds on one shared dataset, its diagnostics are seed-0 only, and its colouring replication has three seeds, each with its own train/test split; Phase 3 has three seeds on one clean table-disjoint dataset, with the implicit-depth pilot explicitly single-seed and exploratory.</p>
+    <dl class="kv-grid">
+      <dt>Phase 1 official run</dt>
+      <dd><span class="mono">D:\python312\python.exe -m src.run_all --config configs/default.json</span> · CUDA on NVIDIA GeForce RTX 4070 · 1,253.5 s = 20.9 min · single seed</dd>
+      <dt>Phase 1 config / seed</dt>
+      <dd><span class="mono">configs/default.json</span> (unchanged) · seed <span class="mono">{{ facts.seed }}</span> · SHA-256 <span class="mono">{{ facts.config_sha }}…</span></dd>
+      <dt>Phase 1 tests</dt>
+      <dd>41 passed · one training seed per condition in the official run; no confidence intervals</dd>
+      <dt>Phase 1 model-number source</dt>
+      <dd><span class="mono">results/default/summary.json</span> · SHA-256 <span class="mono">{{ facts.summary_sha }}…</span> · {{ facts.geometry_rows }} geometry rows, {{ facts.colouring_rows }} colouring rows, {{ facts.diversity_rows }} diversity rows, {{ facts.probe_rows }} probe rows · narrative sources <span class="mono">REPORT.md</span>, <span class="mono">README.md</span>, <span class="mono">src/tasks_geometry.py</span>, <span class="mono">src/models.py</span>, <span class="mono">src/flops.py</span> (read-only)</dd>
+      {% if theory.loaded %}
+      <dt>Theory inputs (Phase 2 + Phase 3)</dt>
+      <dd><span class="mono">phase2/theory/proofs.json</span> ({{ facts.theory_count }} cards, checker 19/19 passed, C01–C19) and <span class="mono">phase3/theory/proofs_phase3.json</span> · SHA-256 <span class="mono">{{ facts.p3_theory_sha }}…</span> ({{ facts.p3_theory_count }} cards, checker D01–D08 {{ p3.theory.checker_passed if p3.theory.loaded else '—' }}/{{ p3.theory.checker_ids|length if p3.theory.loaded else 8 }} passed; independent re-audit PASS; cleanups applied) · {{ facts.theory_total_count }} proof cards total · companions <span class="mono">THEORY.md</span>/<span class="mono">CHECK_RESULTS.md</span>, <span class="mono">THEORY_PHASE3.md</span>/<span class="mono">CHECK_RESULTS_PHASE3.md</span>, <span class="mono">phase3/theory/README.md</span></dd>
+      {% endif %}
+      {% if literature.loaded %}
+      <dt>Literature inputs</dt>
+      <dd><span class="mono">phase2/literature/references.json</span> · SHA-256 <span class="mono">{{ facts.literature_sha }}…</span> · {{ facts.reference_count }} entries verified 2026-12-26 (arXiv API metadata, arXiv abstract URLs, venue/proceedings records) · companion <span class="mono">REFERENCES.md</span> · excluded or unverified works are not cited</dd>
+      {% endif %}
+      {% if p2.evidence.results %}
+      <dt>Phase 2 official results</dt>
+      <dd><span class="mono">phase2/configs/official.json</span> · command <span class="mono">python -m phase2.experiments.run_experiment --config phase2/configs/official.json</span> · {{ p2.facts.p2_device }} · {{ p2.facts.p2_wall_min }} min ({{ p2.facts.p2_wall_s }} s) · {{ p2.facts.p2_tests }} tests passing · {{ p2.facts.p2_n_runs }} runs = {{ p2.facts.p2_n_conditions }} conditions × {{ p2.facts.p2_n_seeds }} seeds ({{ p2.facts.p2_seeds }}; one shared dataset, seed {{ p2.facts.p2_data_seed }}) · source <span class="mono">results/phase2/official/summary.json</span> · SHA-256 <span class="mono">{{ phase2.results.sha256[:12] }}… (summary.json)</span>{% if phase2.results.summary_md_sha256 %} · companion <span class="mono">summary.md</span> (SHA-256 <span class="mono">{{ phase2.results.summary_md_sha256[:12] }}…</span>){% endif %} and aggregate CSVs; note <span class="mono">phase2/OFFICIAL_NOTES.md</span> (audit-updated)</dd>
+      {% endif %}
+      {% if p2.evidence.diagnostics %}
+      <dt>Phase 2 diagnostics inputs</dt>
+      <dd><span class="mono">results/phase2/official/diagnostics/&lt;target&gt;/{aggregate,examples}.json</span> for {{ p2.facts.diag_n_targets }} targets ({{ p2.diag.target_order|join(', ') }}) · seed {{ p2.facts.diag_seed_index }} · {{ p2.facts.diag_n_selected }} selected examples each ({{ p2.facts.diag_selected_desc }}) · trajectory payload pruned to loop readouts, attention table masses and PCA coordinates ({{ "%.0f"|format(p2.trajectory.bytes / 1024) }} KiB JSON; raw 64-d hidden vectors and full 4 × prompt attention rows are omitted)</dd>
+      {% endif %}
+      {% if p2.evidence.replication %}
+      <dt>Phase 2 replication inputs</dt>
+      <dd><span class="mono">results/phase2/replication/replication_summary.json</span> · SHA-256 <span class="mono">{{ phase2.replication.sha256[:12] }}…</span> · <span class="mono">kv_sensitivity.json</span> · SHA-256 <span class="mono">{{ phase2.replication.kv_sha256[:12] }}…</span> · {{ p2.facts.rep_n_seeds }} seeds ({{ p2.facts.rep_seeds }}) · {{ p2.facts.rep_verify_n_checkpoints }} checkpoints re-evaluated, {{ p2.facts.rep_verify_n_paths }} example paths checked · cached FLOPs are optimistic analytic hypotheticals</dd>
+      {% endif %}
+      {% if p2.evidence.stretch and p2.stretch %}
+      <dt>Exploratory stretch inputs</dt>
+      <dd><span class="mono">results/phase2/stretch/summary.json</span> · SHA-256 <span class="mono">{{ phase2.stretch.sha256[:12] }}…</span> · single seed {{ p2.facts.stretch_seed }} · {{ p2.facts.stretch_device }} · {{ p2.facts.stretch_wall_min }} min (plus calibration; total ~{{ p2.facts.stretch_total_incl_min }} min CPU) · companion <span class="mono">summary.md</span>, <span class="mono">data/split_meta.json</span>, <span class="mono">calibration/calibration_summary.json</span>, <span class="mono">phase2/STRETCH_NOTES.md</span> · exploratory only, not part of the official Phase 2 study</dd>
+      {% endif %}
+      {% if p3.enabled %}
+      {% if p3.evidence.cost %}
+      <dt>Phase 3 cost inputs</dt>
+      <dd><span class="mono">results/phase3/cost/latency_summary.json</span> · SHA-256 <span class="mono">{{ p3.cost.sha256[:12] }}…</span>{% if phase3.cost.verification_sha256 %} · <span class="mono">verification.json</span> · SHA-256 <span class="mono">{{ phase3.cost.verification_sha256[:12] }}…</span>{% endif %} · schema <span class="mono">{{ p3.cost.facts.schema }}</span> · verified cached/no-cache parity {{ p3.cost.facts.n_matched }}/{{ p3.cost.facts.n_compared }} exact + 1 diagnosed float near-tie (tie-aware {{ p3.cost.facts.tie_aware_rate }}); single-stream CPU batch=1; primary benchmark run <span class="mono">{{ p3.cost.facts.primary_run_label }}</span> (quiet CPU rerun), shared-load robustness runs retained; audits complete</dd>
+      {% endif %}
+      {% if p3.evidence.monitoring %}
+      <dt>Phase 3 monitoring inputs</dt>
+      <dd><span class="mono">results/phase3/monitoring/monitoring_summary.json</span> · SHA-256 <span class="mono">{{ p3.monitoring.sha256[:12] }}…</span> · <span class="mono">exp1_patching_pairs_s0.csv</span> · SHA-256 <span class="mono">{{ phase3.monitoring.pairs_sha256[:12] }}…</span> · toy patching (3 models × 3 seeds × t=1..3; 1,000 same-k IID pairs/run), CoT corruption verifier, state-only baseline · no safety claim</dd>
+      {% endif %}
+      {% if p3.evidence.implicit %}
+      <dt>Phase 3 implicit-depth pilot inputs</dt>
+      <dd><span class="mono">results/phase3/implicit/summary.json</span> · SHA-256 <span class="mono">{{ p3.implicit.sha256[:12] }}…</span> · single seed; 6k train / 2k eval; K∈{1..{{ p3.implicit.facts.k_max }}} only; exploratory negative/mixed pilot; audit-corrected notes loaded; metrics from re-evaluated arrays</dd>
+      {% endif %}
+      <dt>Phase 3 official clean-split run</dt>
+      {% if p3.evidence.official %}
+      <dd><span class="mono">results/phase3/official/summary.json</span> · SHA-256 <span class="mono">{{ p3.official.official_sha256[:12] }}…</span> · {{ p3.official.official_facts.n_runs }} runs = {{ p3.official.official_facts.n_conditions }} conditions × {{ p3.official.official_facts.n_seeds }} seeds · CPU {{ p3.official.official_facts.wall_s }} s = {{ p3.official.official_facts.wall_min }} min · independent recomputation audit 0 issues · clean table-disjoint split (metadata <span class="mono">results/phase3/official/data/split_meta.json</span>{% if p3.official.clean_split_meta_sha256 %} · SHA-256 <span class="mono">{{ p3.official.clean_split_meta_sha256[:12] }}…</span>{% endif %}) · config <span class="mono">phase3/configs/official.json</span> · note <span class="mono">phase3/OFFICIAL_NOTES.md</span> (audit corrections applied) · single-seed pilot kept only as labelled provenance</dd>
+      {% else %}
+      <dd><strong>Pending</strong> — <span class="mono">results/phase3/official/summary.json</span> is not integrated in this build (manifest did not supply it); design metadata, config and a labelled single-seed pilot are shown. No official Phase 3 number is claimed.</dd>
+      {% endif %}
+      {% endif %}
+      {% if phase2.manifest_name %}
+      <dt>Manifest</dt>
+      <dd><span class="mono">{{ facts.manifest_rel }}</span> · SHA-256 <span class="mono">{{ facts.manifest_sha }}…</span> · supplied sections: theory{% if theory.loaded %} + literature{% endif %}{% if p2.evidence.results %} + results{% endif %}{% if p2.evidence.diagnostics %} + diagnostics{% endif %}{% if p2.evidence.replication %} + replication{% endif %}{% if p2.evidence.stretch %} + stretch{% endif %}{% if phase2.lab_notebook.loaded %} + lab_notebook{% endif %}{% if p3.enabled %} + phase3 (theory, cost, monitoring, implicit, official{% if p3.lab_notebook.loaded %}, lab_notebook{% endif %}){% endif %}; absent optional keys: {% if p3.enabled and p3.evidence.official and p2.evidence.lab_notebook and p2.evidence.stretch and p3.lab_notebook.loaded %}none (all supplied){% elif p3.enabled and p3.official.pending %}none (Phase 3 official summary pending){% elif not p2.evidence.lab_notebook and not p2.evidence.stretch %}lab_notebook, stretch{% elif not p2.evidence.lab_notebook %}lab_notebook{% elif not p2.evidence.stretch %}stretch{% else %}none (all supplied){% endif %}</dd>
+      {% else %}
+      <dt>Manifest</dt>
+      <dd>None — legacy Phase 1-only preview build with Phase 2 sections pending</dd>
+      {% endif %}
+      <dt>Generator / build</dt>
+      <dd><span class="mono">phase2/paper/build_paper.py</span> + <span class="mono">phase2/paper/phase2_data.py</span> + <span class="mono">phase2/paper/phase3_data.py</span> + <span class="mono">phase2/paper/static/phase3.js</span> · built {{ build_time }} · single-file offline HTML; vendor JS/CSS inlined</dd>
+      <dt>Vendored runtime</dt>
+      <dd>Plotly Python {{ facts.plotly_py_version }} with plotly.js v{{ facts.plotly_js_version }} (MIT) · MathJax {{ facts.mathjax_version }} tex-svg.js (Apache-2.0) · system serif/sans/mono fonts only</dd>
+    </dl>
+
+    <h3 id="sec-10-2"><span class="subsec-num">10.2</span>Integration hooks and manifest</h3>
+    <p>The manifest loader (<span class="mono">build_paper.py → load_phase2_bundle()</span>, using the strict section loaders in <span class="mono">phase2_data.py</span> and <span class="mono">phase3_data.py</span>) resolves paths relative to the manifest. Theory, literature, results, diagnostics, replication, stretch, Phase 2 notebook and the <span class="mono">phase3</span> block (theory, cost, monitoring, implicit, official, Phase 3 notebook) load independently when supplied; missing optional keys remain unsupplied in legacy builds. For Phase 3 official, a missing summary renders an explicit pending design state; malformed provided paths, invalid JSON or schema violations fail the build visibly rather than silently degrading. The tabs below record what is integrated from the manifest; the manifest text includes the full Phase 3 block.</p>
+  </div>
+
+  <div class="prose">
+    <div class="tabs" data-tabs>
+      <div class="tablist" role="tablist" aria-label="Phase 2 and Phase 3 integration hooks">
+        <button type="button" class="tab" role="tab" id="tab-hook-theory" aria-controls="panel-hook-theory" aria-selected="true" tabindex="0">Theory · proofs.json</button>
+        <button type="button" class="tab" role="tab" id="tab-hook-results" aria-controls="panel-hook-results" aria-selected="false" tabindex="-1">Results, diagnostics, replication</button>
+        <button type="button" class="tab" role="tab" id="tab-hook-literature" aria-controls="panel-hook-literature" aria-selected="false" tabindex="-1">Literature</button>
+        <button type="button" class="tab" role="tab" id="tab-hook-notebook" aria-controls="panel-hook-notebook" aria-selected="false" tabindex="-1">Lab notebooks</button>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-hook-theory" aria-labelledby="tab-hook-theory" data-print-title="Hook · Theory (proofs.json)" tabindex="0">
+        <h4>Proof atlas hooks</h4>
+        <p><strong>Files:</strong> <span class="mono">phase2/theory/proofs.json</span> ({{ facts.theory_count }} cards) and <span class="mono">phase3/theory/proofs_phase3.json</span> ({{ facts.p3_theory_count }} cards) · <strong>Shape:</strong> array of objects with keys <span class="mono">id, kind, title, statement_latex, plain_summary, assumptions, proof_markdown, verification, widget_hint</span>. Both use the same 9-field schema.</p>
+        <p><strong>Rendering:</strong> each card shows id and kind chips, plain summary, Markdown+LaTeX statement (MathJax), assumptions, a collapsible proof (short proofs open by default), the exact verification text with a separate scope label, a visible scope caveat, and a <span class="mono">widget_hint</span> cross-link when an existing exhibit/widget matches. Universal statements remain labelled proof-only; finite checks are never shown as a generic “verified” badge.</p>
+        <p><strong>State:</strong> {% if theory.loaded %}<span class="chip done">Integrated</span> — {{ facts.theory_count }} Phase 2 cards (checker C01–C19 19/19) + {{ facts.p3_theory_count }} Phase 3 cards (checker D01–D08 {{ p3.theory.checker_passed if p3.theory.loaded else '—' }}/{{ p3.theory.checker_ids|length if p3.theory.loaded else 8 }}; independent re-audit PASS) loaded; {{ facts.theory_total_count }} proof cards total.{% else %}<span class="chip pending">Pending</span> — no proof cards loaded in this legacy build.{% endif %}</p>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-hook-results" aria-labelledby="tab-hook-results" data-print-title="Hook · Results, diagnostics and replication" tabindex="0" hidden>
+        <h4>Empirical evidence hooks</h4>
+        <p><strong>Manifest keys:</strong> Phase 2 <span class="mono">results</span>, <span class="mono">diagnostics</span>, <span class="mono">replication</span>; Phase 3 <span class="mono">phase3.theory</span>, <span class="mono">cost</span>, <span class="mono">monitoring</span>, <span class="mono">implicit</span>, <span class="mono">official</span>. Each is resolved relative to the manifest file and schema-checked before rendering.</p>
+        <p><strong>Rendering:</strong> all tables, figures and interactive payloads are derived from artifact files (Phase 2 summary/diagnostics/replication; Phase 3 cost, monitoring, implicit and official summaries; seed-0 pairs CSV). No empirical number is typed into a template.</p>
+        <p><strong>State:</strong> {% if p2.evidence.results and p2.evidence.diagnostics and p2.evidence.replication %}<span class="chip done">Integrated</span> — Phase 2: {{ p2.facts.p2_n_runs }} runs / {{ p2.facts.diag_n_targets }} diagnostic targets / {{ p2.facts.rep_n_seeds }}-seed replication{% if p2.evidence.stretch %} / exploratory single-seed D4 stretch{% endif %}{% if phase2.lab_notebook.loaded %} / Phase 2 notebook{% endif %}.{% if p3.enabled %} Phase 3: {{ facts.p3_theory_count }} theory cards / cost lab / toy monitoring / implicit pilot / official clean-split run {% if p3.evidence.official %}({{ p3.official.official_facts.n_runs }} runs){% else %}pending{% endif %}{% if p3.lab_notebook.loaded %} / Phase 3 notebook{% endif %}.{% endif %}{% else %}<span class="chip pending">Partial</span> — see Table 8 for which empirical sections are loaded in this build.{% endif %}</p>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-hook-literature" aria-labelledby="tab-hook-literature" data-print-title="Hook · Literature" tabindex="0" hidden>
+        <h4>Literature hook</h4>
+        <p><strong>File:</strong> <span class="mono">phase2/literature/references.json</span> · <strong>Shape:</strong> array of {{ facts.reference_count or 20 }} entries with <span class="mono">key, title, authors, year, venue, arxiv, url, relevance, verified</span> (<span class="mono">verified</span> is a verification-note string, not a boolean flag).</p>
+        <p><strong>Rendering:</strong> Section 2 synthesises the verified entries in five themes; every citation resolves to a numbered reference anchor in Section 9; each reference displays authors, year, title, venue, arXiv and URL links, relevance, and a collapsible verification record. Excluded/unverified works are not cited.</p>
+        <p><strong>State:</strong> {% if literature.loaded %}<span class="chip done">Integrated</span> — {{ facts.reference_count }} verified references (snapshot 2026-12-26); all citations resolve to reference anchors.{% else %}<span class="chip pending">Pending</span> — no references loaded in this legacy build.{% endif %}</p>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-hook-notebook" aria-labelledby="tab-hook-notebook" data-print-title="Hook · Lab notebooks" tabindex="0" hidden>
+        <h4>Lab notebook hooks</h4>
+        <p><strong>Manifest keys:</strong> <span class="mono">lab_notebook</span> → <span class="mono">{"markdown": "../LAB_NOTEBOOK.md"}</span> (Phase 2) and <span class="mono">phase3.lab_notebook</span> → <span class="mono">{"markdown": "../../phase3/LAB_NOTEBOOK_PHASE3.md"}</span> (Phase 3). Paths are resolved relative to the manifest.</p>
+        <p><strong>Rendering:</strong> both Markdown+TeX notebooks are rendered at build time in §10.3, preserving headings, tables, code blocks, dated chronology and notes on failed/pilot attempts; repository-relative links are normalised to root-relative source artifacts. Raw build metadata remains in the appendix tables, separate from notebook narratives.</p>
+        <p><strong>State:</strong> {% if phase2.lab_notebook.loaded %}<span class="chip done">Integrated</span> — Phase 2 handout build notebook: {{ lab_notebook_meta.words }} words, {{ lab_notebook_meta.headings }} section headings, {{ phase2.lab_notebook.files[0].bytes }} bytes from <span class="mono">{{ lab_notebook_meta.name }}</span>.{% if p3.lab_notebook.loaded %} Phase 3 continuation notebook: {{ p3_lab_notebook_meta.words }} words, {{ p3_lab_notebook_meta.headings }} section headings, {{ phase3.lab_notebook.files[0].bytes }} bytes from <span class="mono">{{ p3_lab_notebook_meta.name }}</span> with final build status.{% endif %} Both are rendered in §10.3; no provisional placeholder remains.{% else %}<span class="chip pending">Not supplied</span> — this legacy build has no Phase 2 notebook; §10.3 shows a provenance note.{% endif %}</p>
+      </div>
+    </div>
+
+    <p class="small">Manifest text loaded for this build:</p>
+    <div class="schema-block" role="group" aria-label="Paper manifest loaded for this build">
+      <div class="schema-bar"><span>{% if facts.manifest_rel %}{{ facts.manifest_rel }}{% else %}phase2/paper/phase2_manifest.json (legacy build: not loaded){% endif %}</span><span>{% if phase2.manifest_name %}loaded · SHA-256 {{ facts.manifest_sha }}…{% else %}legacy no-manifest build{% endif %}</span></div>
+<pre>{% if manifest_display %}{{ manifest_display }}{% else %}{
+  "theory":     { "proofs_json": "../theory/proofs.json" },
+  "literature": { "references_json": "../literature/references.json" },
+  "results":    { "summary_json": "../../results/phase2/official/summary.json" },
+  "diagnostics":{ "dir": "../../results/phase2/official/diagnostics" },
+  "replication":{ "summary_json": "../../results/phase2/replication/replication_summary.json",
+                  "kv_sensitivity_json": "../../results/phase2/replication/kv_sensitivity.json" }
+  // Optional keys not supplied in legacy partial builds: lab_notebook, stretch, phase3.
+}{% endif %}</pre>
+    </div>
+
+    <h3 id="sec-10-3"><span class="subsec-num">10.3</span>Chronological lab notebooks {% if lab_notebook_html and p3_lab_notebook_html %}<span class="chip done">2 integrated</span>{% elif lab_notebook_html %}<span class="chip done">Phase 2 integrated</span>{% else %}<span class="chip pending">Not supplied</span>{% endif %}</h3>
+    {% if lab_notebook_html %}
+    <p class="p3-small-note">The Phase 2 notebook records the Phase 2 hand-off build (216/216 validation) and is superseded for final-build facts by the Phase 3 continuation notebook and <span class="mono">phase2/paper/validation_report.json</span>. The Phase 3 continuation notebook records the official run, audits/corrections, quiet cost rerun, final integration and final build status.</p>
+    <div class="lab-notebook-meta" id="lab-notebook-meta">
+      <p><strong>Phase 2 notebook source:</strong> <span class="mono">{{ lab_notebook_meta.rel_path or 'phase2/LAB_NOTEBOOK.md' }}</span> &middot; {{ lab_notebook_meta.words }} words &middot; {{ lab_notebook_meta.bytes }} bytes &middot; SHA-256 <span class="mono">{{ lab_notebook_meta.sha256[:12] }}&hellip;</span> &middot; rendered at build time. Repository-relative links point to source artifacts relative to the repository root.</p>
+    </div>
+    <article class="lab-notebook" id="lab-notebook" data-notebook-source="{{ lab_notebook_meta.rel_path or 'phase2/LAB_NOTEBOOK.md' }}" data-notebook-phase="2">
+      {{ lab_notebook_html|safe }}
+    </article>
+    {% if p3_lab_notebook_html %}
+    <div class="lab-notebook-meta" id="lab-notebook-phase3-meta">
+      <p><strong>Phase 3 continuation notebook source:</strong> <span class="mono">{{ p3_lab_notebook_meta.rel_path or 'phase3/LAB_NOTEBOOK_PHASE3.md' }}</span> &middot; {{ p3_lab_notebook_meta.words }} words &middot; {{ p3_lab_notebook_meta.bytes }} bytes &middot; SHA-256 <span class="mono">{{ p3_lab_notebook_meta.sha256[:12] }}&hellip;</span> &middot; rendered at build time.</p>
+    </div>
+    <article class="lab-notebook lab-notebook--phase3" id="lab-notebook-phase3" data-notebook-source="{{ p3_lab_notebook_meta.rel_path or 'phase3/LAB_NOTEBOOK_PHASE3.md' }}" data-notebook-phase="3">
+      {{ p3_lab_notebook_html|safe }}
+    </article>
+    {% endif %}
+    {% else %}
+    <div class="callout callout--pending" id="p2-labnotes-empty">
+      <span class="callout-label">Lab notebook not supplied in this legacy build</span>
+      <p>No Phase 2 notebook payload was supplied through the optional manifest key <span class="mono">lab_notebook</span>; this legacy/pre-final build reports no notebook entries. The full manifest supplies <span class="mono">phase2/LAB_NOTEBOOK.md</span> and <span class="mono">phase3/LAB_NOTEBOOK_PHASE3.md</span> and renders both in this slot.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,83 @@
+{
+  "experiment": "exp1_geometry",
+  "condition": "cot_std_c_r8",
+  "kind": "cot",
+  "mode": "cot",
+  "model_spec": {
+    "task": "geometry",
+    "variant": "standard",
+    "vocab_size": 131,
+    "max_seq_len": 24,
+    "d_model": 64,
+    "n_heads": 4,
+    "d_ff": 128,
+    "n_layers": 8,
+    "dropout": 0.0
+  },
+  "params": 286208,
+  "num_blocks": 8,
+  "loops": null,
+  "train_seed": 1734,
+  "device": "cuda",
+  "train_seconds": 0.8878757000002224,
+  "eval_seconds": 0.10291510000024573,
+  "hist": {
+    "epochs": 4,
+    "batch_size": 64,
+    "steps": 40,
+    "n_samples": 640,
+    "seed": 1734,
+    "device": "cuda",
+    "train_seconds": 0.8878757000002224,
+    "final_loss": 2.396609306335449,
+    "loss_history": [
+      {
+        "epoch": 1,
+        "mean_loss": 4.18989405632019,
+        "lr": 0.001799683483926574,
+        "epoch_seconds": 0.23023119999925257
+      },
+      {
+        "epoch": 2,
+        "mean_loss": 3.131995749473572,
+        "lr": 0.0011284503781987159,
+        "epoch_seconds": 0.21286519999921438
+      },
+      {
+        "epoch": 3,
+        "mean_loss": 2.586414122581482,
+        "lr": 0.00040658250695554623,
+        "epoch_seconds": 0.2132365999987087
+      },
+      {
+        "epoch": 4,
+        "mean_loss": 2.396609306335449,
+        "lr": 0.0001,
+        "epoch_seconds": 0.23052780000034545
+      }
+    ]
+  },
+  "metrics": {
+    "iid": {
+      "n": 200,
+      "exact_match": 0.0,
+      "cell_accuracy": 0.03666666666666667,
+      "mean_inference_flops": 70448896.0,
+      "mean_forward_calls": 7.0,
+      "trace_accuracy": 0.0,
+      "family_exact_match": {
+        "d4_only": 0.0,
+        "translation": 0.0
+      }
+    },
+    "ood": {
+      "n": 200,
+      "exact_match": 0.0,
+      "cell_accuracy": 0.04666666666666667,
+      "mean_inference_flops": 70448896.0,
+      "mean_forward_calls": 7.0,
+      "trace_accuracy": 0.0
+    }
+  },
+  "param_match": null
+}

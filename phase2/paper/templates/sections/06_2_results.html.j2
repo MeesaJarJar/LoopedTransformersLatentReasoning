@@ -1,0 +1,233 @@
+{% from "macros.html.j2" import data_table, plot_card with context %}
+  <div class="prose">
+    <h3 id="sec-6-2"><span class="subsec-num">6.2</span>Pointer-chasing results: oracle-horizon loops, auxiliary readouts, and CoT <span class="chip {% if p2.evidence.results %}done{% else %}pending{% endif %}">{% if p2.evidence.results %}Integrated{% else %}Pending{% endif %}</span></h3>
+  </div>
+{% if p2.evidence.results %}
+  <div class="prose">
+    <p class="lede">Phase 2 replaces the geometry and colouring tasks with a cleaner test of iterative computation: pointer chasing on a random finite map \(f\) over six values. The model sees the six table entries and a start value \(s\), and must output the value reached after \(k\) applications, \(f^k(s)\). The official run trains nine conditions across three seeds and evaluates genuine length extrapolation without giving the model extra tokens. This is the empirical evidence for <em>trained</em> looping; the idealised lookup and contraction statements in §6.1 remain proofs and finite checks, not performance guarantees.</p>
+
+    <div class="stat-cards" role="list" aria-label="Phase 2 pointer chasing at a glance">
+      <div class="stat-card" role="listitem">
+        <span class="sc-value">{{ p2.facts.p2_n_runs }} runs</span>
+        <span class="sc-label">{{ p2.facts.p2_n_conditions }} conditions × {{ p2.facts.p2_n_seeds }} seeds</span>
+        <span class="sc-sub">{{ p2.facts.p2_train_size }} train examples; one shared dataset (data seed {{ p2.facts.p2_data_seed }}) for every condition and seed.</span>
+      </div>
+      <div class="stat-card" role="listitem">
+        <span class="sc-value">{{ p2.facts.aa_iid_nonc }}</span>
+        <span class="sc-label">Best IID (k-conditioned + aux, t = k)</span>
+        <span class="sc-sub">{{ p2.facts.aa_mid_nonc }} OOD_MID and {{ p2.facts.aa_long_nonc }} OOD_LONG are also genuine at t = k; still {{ p2.facts.aa_long_err }} OOD_LONG errors.</span>
+      </div>
+      <div class="stat-card" role="listitem">
+        <span class="sc-value">{{ p2.facts.l8_long_nonc }}</span>
+        <span class="sc-label">Fixed R8 OOD_LONG, non-coincident</span>
+        <span class="sc-sub">Raw {{ p2.facts.l8_long_raw }} is inflated by cycle coincidence; extrapolation beyond t = 8 is not genuine.</span>
+      </div>
+      <div class="stat-card" role="listitem">
+        <span class="sc-value">{{ p2.facts.cot2_t8_iid }}</span>
+        <span class="sc-label">CoT L2 IID at T = 8</span>
+        <span class="sc-sub">{{ p2.facts.cot2_t8_long }} raw OOD_LONG with early markers; {{ p2.facts.cot2_t8_long_prefix_nonempty }} prefix exact, full chain 0%.</span>
+      </div>
+    </div>
+
+    <p><strong>Protocol.</strong> The task uses \(m = {{ p2.facts.p2_m }}\) values, a vocabulary of {{ p2.facts.p2_vocab }} tokens, and a prompt of the form <span class="mono">BOS TABLE EDGE(0,f(0)) … EDGE(5,f(5)) START VALUE(s) STEPS STEP×k QUERY</span>; the direct target is <span class="mono">VALUE(f^k(s))</span> and explicit CoT targets the intermediate values before the final answer. Training uses \(k \in \{ {{ p2.facts.p2_train_k }} \}\) uniformly ({{ p2.facts.p2_train_size }} examples); each evaluation split has {{ p2.facts.p2_eval_size }} examples: IID \(k \in \{ {{ p2.facts.p2_iid_k_lo }}–{{ p2.facts.p2_iid_k_hi }} \}\), OOD_MID \(k \in \{ {{ p2.facts.p2_mid_k }} \}\), OOD_LONG \(k \in \{ {{ p2.facts.p2_long_k }} \}\). All models use \(d_{\mathrm{model}} = {{ p2.facts.p2_d_model }}\), {{ p2.facts.p2_n_heads }} heads, \(d_{\mathrm{ff}} = {{ p2.facts.p2_d_ff }}\), dropout 0, fixed sinusoidal positional and loop-step encodings (learned positional/loop embeddings are absent; <span class="mono">loop_enc_scale = {{ p2.facts.p2_loop_enc_scale }}</span>). Direct models train for {{ p2.facts.p2_direct_epochs }} epochs; CoT models for {{ p2.facts.p2_cot_epochs }} epochs on {{ p2.facts.p2_cot_samples }} samples per epoch with cutoffs {{ p2.facts.p2_cutoffs }}. The official run completed on {{ p2.facts.p2_device }} in {{ p2.facts.p2_wall_min }} min ({{ p2.facts.p2_wall_s }} s) with {{ p2.facts.p2_tests }} tests passing.</p>
+
+    <div class="callout callout--warn">
+      <span class="callout-label">Read the terminology and caveats before the numbers</span>
+      <ul>
+        <li><strong>“Adaptive” means oracle-horizon / k-conditioned looping.</strong> The harness supplies \(t = k\) from the prompt's unary STEPS count at both training and evaluation; no halting or early-exit policy is learned. Only the headline \(t = k\) rows for <span class="mono">looped_adaptive</span> and <span class="mono">looped_adaptive_aux</span> are on-protocol. Their fixed-\(t\) sweep rows at \(t \ne k\) are off-protocol and are not headline evidence.</li>
+        <li><strong>Auxiliary readouts are training-only oracle supervision.</strong> With \(\lambda = 1.0\) and a shared readout, the auxiliary loss predicts \(x_t\) after loop \(t\) for k-conditioned models and \(x_{\min(t,k)}\) (holding \(x_k\) beyond \(k\)) for <span class="mono">looped_r8_aux</span>; no auxiliary readout or extra token is used at inference. Consequently, loop-wise logit-lens and probe advantages of the aux models are partly <em>by construction</em>, not purely emergent. If training loss is quoted for <span class="mono">looped_adaptive_aux</span>, {{ p2.facts.p2_aa_total_loss_min }}–{{ p2.facts.p2_aa_total_loss_max }} is the total objective (final CE + aux CE), not final CE alone.</li>
+        <li><strong>One dataset, three training seeds.</strong> Every condition and all three seeds share the dataset generated with seed {{ p2.facts.p2_data_seed }}; seed SDs/ranges exclude data-sampling variance. Train/eval disjointness is at the prompt-key level <span class="mono">(table_id, start, k)</span>, not at table level: {{ p2.facts.p2_eval_table_reuse }} of eval examples carry a table ID also appearing in training, and {{ p2.facts.p2_eval_pair_reuse }} share a <span class="mono">(table, start)</span> pair with a different-\(k\) training example. OOD_MID/OOD_LONG are horizon/length extrapolation over the same random-function and start distribution.</li>
+        <li><strong>Pairing and cycle coincidence.</strong> {{ p2.facts.p2_seed_offset_note }} The four looped variants share initialisation/data order and are paired; HRT, standard and CoT controls are unpaired. Raw accuracy at \(t &lt; k\) is inflated when an orbit reaches a cycle early (\(f^t(s) = f^k(s)\)), so every fixed-\(t\) OOD claim uses non-coincident accuracy. All seeds are descriptive (\(n = 3\)), not confidence intervals.</li>
+      </ul>
+    </div>
+  </div>
+
+  <figure class="table-frame table-wide" id="table-phase2-slots">
+    <figcaption class="table-caption">
+      <span class="tbl-label">Table 8.</span> Phase 2 evidence status and provenance. {% if phase2.lab_notebook.loaded %}All empirical sections, the exploratory stretch and the chronological lab notebook are integrated from artifact files; all planned workstreams are present.{% else %}All empirical sections are integrated from artifact files; the lab notebook and optional stretch slot remain unsupplied in this legacy build.{% endif %}
+    </figcaption>
+    <div class="table-scroll">
+      <table class="data" aria-label="Phase 2 integration status">
+        <thead>
+          <tr>
+            <th scope="col" class="left">Workstream</th>
+            <th scope="col" class="left">What this build contains</th>
+            <th scope="col" class="left">Evidence source</th>
+            <th scope="col" class="left">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in p2.status_rows %}
+          <tr data-slot="{{ row.slot }}">
+            <td class="left"><strong>{{ row.title }}</strong></td>
+            <td class="left" style="white-space:normal">{{ row.what }}</td>
+            <td class="left"><span class="mono">{{ row.hook }}</span>{% if phase2.manifest_name %}<br><span class="small">via <span class="mono">{{ phase2.manifest_name }}</span></span>{% endif %}</td>
+            <td class="left"><span class="chip {{ 'done' if row.state == 'done' else 'pending' }}">{{ row.status }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Manifest resolution and validation live in <span class="mono">phase2/paper/build_paper.py → load_phase2_bundle()</span> using <span class="mono">phase2_manifest.json</span>. The legacy <span class="mono">phase2_static_manifest.json</span> still loads theory + literature only; malformed paths or schemas fail the build visibly.</p>
+  </figure>
+
+  {{ data_table(p2.tables.phase2_arms) }}
+
+  {{ data_table(p2.tables.phase2_headline) }}
+
+  <figure class="figure-wide" id="fig-6">
+    <div class="chart-grid">
+      {{ plot_card("fig-p2-headline", "Direct-model headline accuracy (non-coincident, 3 seeds)", "Grouped bar chart of non-coincident accuracy with error bars across IID, OOD_MID and OOD_LONG for seven direct pointer-chasing conditions; chance is 16.7 percent.") }}
+    </div>
+    <figcaption class="figcaption"><span class="fig-label">Figure 6.</span> Direct-model headline accuracy across {{ p2.facts.p2_n_seeds }} seeds (mean ± sample SD, non-coincident). Bars are IID (training \(k\)), OOD_MID (9–12) and OOD_LONG (13–16). The k-conditioned oracle-horizon pairs run \(t = k\) and are therefore genuine at every \(k\); fixed-\(t\) models are shown on their non-coincident subset. Hover any bar for raw vs non-coincident values, ranges and seed values.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <ul class="clean-list">
+      <li><strong>Oracle horizon is the main driver.</strong> <span class="mono">looped_adaptive_aux</span> reaches {{ p2.facts.aa_iid_nonc }} IID, {{ p2.facts.aa_mid_nonc }} OOD_MID and {{ p2.facts.aa_long_nonc }} OOD_LONG at \(t = k\); <span class="mono">looped_adaptive</span> reaches {{ p2.facts.ad_iid_nonc }} / {{ p2.facts.ad_mid_nonc }} / {{ p2.facts.ad_long_nonc }}. These are genuine extrapolation numbers because \(t = k\) on every split, not raw numbers rescued by cycle coincidence; they are still far from mastery ({{ p2.facts.aa_long_err }} OOD_LONG errors for the best arm).</li>
+      <li><strong>Fixed depth does not genuinely extrapolate.</strong> At \(t = 8\), <span class="mono">looped_r8</span> has raw OOD_LONG {{ p2.facts.l8_long_raw }} but non-coincident {{ p2.facts.l8_long_nonc }} (gap {{ p2.facts.l8_nonc_gap_long }}); on OOD_MID the gap is {{ p2.facts.l8_nonc_gap_mid }} (raw {{ p2.facts.l8_mid_raw }}, non-coincident {{ p2.facts.l8_mid_nonc }}). The raw number is largely cycle coincidence, not extrapolated iteration. Compute-matched <span class="mono">std_c_r8</span> reaches {{ p2.facts.sc8_iid_nonc }} IID / {{ p2.facts.sc8_long_nonc }} OOD_LONG non-coincident; parameter-matched <span class="mono">std_p</span> at \(t = 1\) has raw OOD_LONG {{ p2.facts.sp_long_raw }} vs non-coincident {{ p2.facts.sp_long_nonc }} — coincident examples are {{ p2.facts.sp_long_coincident_rate }} of the split and contribute roughly {{ p2.facts.sp_long_coincident_correct_share }} of correct predictions, so this is only partly a cycle effect and the non-coincident value is still above chance.</li>
+      <li><strong>Auxiliary readouts help IID and state readability, not OOD.</strong> The paired IID gain is {{ p2.facts.aa_gain_iid }} (per-seed {{ p2.facts.aa_gain_iid_perseed }}; positive on {{ p2.facts.aa_gain_iid_seeds_positive }} of {{ p2.facts.p2_n_seeds }} seeds but concentrated), while OOD_MID {{ p2.facts.aa_gain_mid }} and OOD_LONG {{ p2.facts.aa_gain_long }} are not distinguishable at \(n = 3\). Fixed-R8 aux does not confer long-horizon transfer (non-coincident OOD_LONG {{ p2.facts.l8a_long_nonc }} vs {{ p2.facts.l8_long_nonc }} for <span class="mono">looped_r8</span>). Section 6.3 shows that loop-1 logit-lens/probe readability is much higher for aux models, but that is partly by construction because the shared readout was trained to predict the iterate.</li>
+      <li><strong>The k-conditioned+aux seed spread is uneven.</strong> IID ranges from {{ p2.facts.aa_iid_raw_rng }} (range {{ p2.facts.aa_iid_spread_pp }} pp; mean {{ p2.facts.aa_iid_nonc }}), while its OOD_MID and OOD_LONG ranges are tighter ({{ p2.facts.aa_mid_raw_rng }} and {{ p2.facts.aa_long_raw_rng }}). Means, SDs and ranges are all reported; with three seeds and one shared dataset these are descriptive, not significance tests.</li>
+    </ul>
+  </div>
+
+  <div class="comparison-explorer" id="comparison-explorer" data-comparison-explorer>
+    <div class="cmp-head">
+      <div>
+        <span class="traj-kicker">Interactive comparison explorer · companion to Figure 6</span>
+        <h4 class="cmp-title">Phase 2 accuracy–FLOPs explorer</h4>
+      </div>
+      <div class="cmp-head-note">7 direct headline conditions + CoT L2 T=8 reference · 3 seeds</div>
+    </div>
+    <div class="cmp-controls">
+      <div class="cmp-control">
+        <label class="field-label" for="p2-compare-split">Split</label>
+        <select id="p2-compare-split" aria-label="Evaluation split">
+          <option value="iid" selected>IID (k = 1–8)</option>
+          <option value="ood_mid">OOD_MID (k = 9–12)</option>
+          <option value="ood_long">OOD_LONG (k = 13–16)</option>
+        </select>
+      </div>
+      <div class="cmp-control">
+        <label class="field-label" for="p2-compare-cost">Cost basis</label>
+        <select id="p2-compare-cost" aria-label="FLOP cost basis">
+          <option value="nc" selected>No-cache (implemented accounting)</option>
+          <option value="kv">Optimistic KV cache (analytic hypothetical)</option>
+        </select>
+      </div>
+      <div class="cmp-control">
+        <label class="field-label" for="p2-compare-metric">Metric (direct rows)</label>
+        <select id="p2-compare-metric" aria-label="Accuracy metric for direct conditions">
+          <option value="nonc" selected>Non-coincident (default)</option>
+          <option value="raw">Raw</option>
+        </select>
+      </div>
+    </div>
+    <p class="cmp-state" id="p2-compare-state" aria-live="polite">Loading comparison explorer…</p>
+    <p class="visually-hidden" id="p2-compare-live" aria-live="polite"></p>
+    <div class="cmp-grid">
+      <div class="cmp-panel cmp-panel--plot">
+        <div class="plot cmp-plot" id="p2-compare-plot" role="img" aria-label="Phase 2 comparison explorer scatter plot of accuracy versus mean inference FLOPs; interactive controls and accessible readout table follow."></div>
+      </div>
+      <div class="cmp-panel cmp-panel--table">
+        <div class="table-scroll cmp-table-wrap">
+          <table class="data cmp-table" id="p2-compare-table" aria-label="Phase 2 comparison readout table">
+            <thead>
+              <tr>
+                <th scope="col" class="left">Condition</th>
+                <th scope="col" class="left">Protocol</th>
+                <th scope="col">Accuracy (mean ± SD [min, max])</th>
+                <th scope="col">Mean FLOPs</th>
+                <th scope="col">Params</th>
+              </tr>
+            </thead>
+            <tbody id="p2-compare-table-body">
+              <tr><td colspan="5" class="left">Enable JavaScript to use the live explorer; the fallback data table below contains all values.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cmp-caption"><strong>How to read.</strong> Points are 3-seed means with whiskers ± sample SD; all eight points are identified with values in the readout table below (hover any point for its exact details). The readout reports mean ± SD and [min, max] from <span class="mono">summary.json</span>. Non-coincident accuracy restricts to \(k \le t\) or \(f^t(s) \ne f^k(s)\); k-conditioned oracle-horizon rows run \(t = k\), so raw equals non-coincident for them. HRT at \(t = 12\) is genuine on IID and OOD_MID, but on OOD_LONG its raw accuracy ({{ p2.facts.hrt_long_raw }}) is inflated by cycle coincidence versus non-coincident ({{ p2.facts.hrt_long_nonc }}). CoT L2 at \(T = 8\) is a reference point using final accuracy and is unaffected by the metric toggle; on OOD_LONG early markers make that final accuracy shallow (full chain 0%). No-cache FLOPs count logical unpadded positions; optimistic KV-cache FLOPs are analytic hypotheticals, not measured runtime (Phase 2 prefill uses a last-position-only LM head when budget &gt; 0).</p>
+        <p class="visually-hidden" id="p2-compare-desc">Interactive comparison of seven direct pointer-chasing headline conditions and a CoT L2 T=8 reference. Controls select split IID, OOD_MID or OOD_LONG; cost basis no-cache or optimistic KV cache; and accuracy metric non-coincident or raw for direct rows. The scatter plots 3-seed mean accuracy against mean FLOPs on a log scale with ±1 sample SD error bars; the accessible table below updates with the same values.</p>
+      </div>
+    </div>
+    <details class="data-details" id="p2-comparison-fallback">
+      <summary>View fallback data (all conditions, splits and metrics)</summary>
+      <div class="details-table-wrap">
+        <table class="details-table" aria-label="Fallback data for the Phase 2 comparison explorer">
+          <thead><tr>{% for col in p2.comparison_fallback.columns %}<th scope="col">{{ col }}</th>{% endfor %}</tr></thead>
+          <tbody>{% for row in p2.comparison_fallback.rows %}<tr>{% for c in row %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+        </table>
+      </div>
+    </details>
+    <noscript><p class="cmp-caption">The comparison explorer needs JavaScript. The fallback data table above lists all conditions, splits, metrics and both cost bases.</p></noscript>
+  </div>
+
+  <figure class="figure-wide" id="fig-7">
+    <div class="chart-grid">
+      {{ plot_card("fig-p2-byk", "Non-coincident accuracy by exponent k", "Line chart of non-coincident accuracy versus exponent k from 1 to 16 for six direct conditions; shaded boundaries mark IID, OOD_MID and OOD_LONG.") }}
+    </div>
+    <figcaption class="figcaption"><span class="fig-label">Figure 7.</span> Non-coincident accuracy by exponent \(k\) (3-seed mean) at each condition's headline setting. The k-conditioned arms use \(t = k\); fixed-\(t\) models use their headline depth (Looped R8 and Std_c R8 at \(t = 8\), HRT at \(t = 12\), Std_p at \(t = 1\)). The flat k-conditioned+aux profile across OOD_LONG ({{ p2.facts.aa_long_byk }}) contrasts with the collapse of fixed-depth non-coincident curves after their training horizon. Chance is {{ p2.facts.p2_chance }}.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h4 id="sec-6-2-hrt">Horizon-randomised training (HRT) — exploratory</h4>
+    <p>HRT samples \(R_{\mathrm{eff}} \sim \mathrm{Uniform}\{ k, \ldots, 12 \}\) during training and is run at fixed \(t\) at evaluation. At the headline \(t = 12\), IID (\(t \ge k\)) and OOD_MID (\(k \le 12\)) are genuine ({{ p2.facts.hrt_iid_nonc }} and {{ p2.facts.hrt_t12_mid_nonc }}), whereas OOD_LONG raw {{ p2.facts.hrt_long_raw }} is inflated by cycle coincidence (non-coincident {{ p2.facts.hrt_long_nonc }}, gap {{ p2.facts.hrt_nonc_gap_long }}). At the extrapolated endpoint \(t = 16\), every split has \(t \ge k\): HRT reaches {{ p2.facts.hrt_t16_iid_nonc }} IID, {{ p2.facts.hrt_t16_mid_nonc }} OOD_MID and {{ p2.facts.hrt_t16_long_nonc }} OOD_LONG. Like-for-like at fixed \(t = 16\), plain k-conditioned adaptive reaches {{ p2.facts.ad_t16_iid_short }} IID and k-conditioned+aux {{ p2.facts.aa_t16_iid_short }}; HRT does not beat <span class="mono">looped_adaptive_aux</span> and at matched OOD accuracy is not cheaper (adaptive_aux at \(t = k\): {{ p2.facts.aa_long_nocache }} no-cache OOD_LONG vs HRT at \(t = 16\): {{ p2.facts.hrt_t16_long_nocache }}). Fixed-depth and HRT non-coincident baselines remain above chance (roughly 31–39%), so the result is not “only k-conditioned variants solve OOD”. {{ p2.facts.hrt_t16_sweep_note }}</p>
+  </div>
+
+  {{ data_table(p2.tables.phase2_hrt) }}
+
+  <figure class="figure-wide" id="fig-8">
+    <div class="chart-grid">
+      {{ plot_card("fig-p2-hrt", "HRT: raw vs non-coincident accuracy across t = 1…16", "Line chart of raw dashed and solid accuracy for HRT on IID, OOD_MID and OOD_LONG across inference loop counts 1 to 16, with markers at t=12 and t=16.") }}
+    </div>
+    <figcaption class="figcaption"><span class="fig-label">Figure 8.</span> HRT raw (solid, markers) versus non-coincident (dashed) accuracy across fixed evaluation depth \(t = 1 \ldots 16\). At the headline \(t = 12\), OOD_LONG raw and non-coincident diverge sharply; at \(t = 16\) (all \(t \ge k\)) the curves meet. The sweep is exploratory and fixed-\(t\) = 16 includes loop/position extrapolation; the k-conditioned arms' headline remains \(t = k\).</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h4 id="sec-6-2-cot">Explicit CoT baselines — strong IID, shallow OOD</h4>
+    <p>The 2-layer CoT model (<span class="mono">cot_l2</span>, {{ p2.facts.p2_n_heads }} heads, \(d_{\mathrm{model}} = {{ p2.facts.p2_d_model }}\)) reaches {{ p2.facts.cot2_t8_iid }} on IID at \(T = 8\) with {{ p2.facts.cot2_t8_iid_prefix }} prefix exact / {{ p2.facts.cot2_t8_iid_full }} full-trace exact and {{ p2.facts.cot2_t8_iid_step }} step accuracy; mean IID trace length is {{ p2.facts.cot2_t8_iid_trace }} (the exact \(k - 1\)). The 1-layer CoT baseline (<span class="mono">cot_l1</span>) reaches only {{ p2.facts.cot1_t8_iid }} IID at \(T = 8\) ({{ p2.facts.cot1_t8_prefix }} prefix exact).</p>
+    <p>OOD is much weaker and partly an artifact of early stopping. On OOD_MID at \(T = 8\), <span class="mono">cot_l2</span> reaches {{ p2.facts.cot2_t8_mid }} ({{ p2.facts.cot2_t8_mid_rng }}; spread {{ p2.facts.cot2_t8_mid_spread }}) with mean trace {{ p2.facts.cot2_t8_mid_trace }} compared with per-example required traces of {{ p2.facts.cot2_mid_trace_needed }} for \(k = 9–12\), marker emitted {{ p2.facts.cot2_t8_mid_marker }}, prefix exact {{ p2.facts.cot2_t8_mid_prefix }}, step accuracy {{ p2.facts.cot2_t8_mid_step }}, full exact {{ p2.facts.cot2_t8_mid_full }}. On OOD_LONG it emits an early marker after a mean {{ p2.facts.cot2_t8_long_trace }} trace tokens compared with per-example required traces of {{ p2.facts.cot2_long_trace_needed }} for \(k = 13–16\) (marker emitted {{ p2.facts.cot2_t8_long_marker }}, forced {{ p2.facts.cot2_t8_long_forced }}), with prefix exact {{ p2.facts.cot2_t8_long_prefix }} (non-empty {{ p2.facts.cot2_t8_long_prefix_nonempty }}), step accuracy {{ p2.facts.cot2_t8_long_step }}, and full chain exact {{ p2.facts.cot2_t8_long_full }}; its raw OOD_LONG final accuracy {{ p2.facts.cot2_t8_long }} ({{ p2.facts.cot2_t8_long_rng }}) is therefore partly cycle coincidence and not a full-chain solution. CoT saw only IID prompts with \(k \le {{ p2.facts.cot2_train_k_hi }}\) and full traces of at most {{ p2.facts.cot2_kmax_train_tokens }} tokens, so OOD is length/position extrapolation combined with the known train/inference marker mismatch. At \(T = 0\) the empty emitted trace makes prefix exact 100% and full exact 12.5% vacuous (only \(k = 1\)); those T=0 trace flags are not performance.</p>
+  </div>
+
+  {{ data_table(p2.tables.phase2_cot) }}
+
+  <div class="prose">
+    <h4 id="sec-6-2-cost">Cost–accuracy trade-off under two accounting bases</h4>
+    <p>Table 13 and Figure 9 compare headline settings on IID and OOD_LONG under both FLOP conventions. Under the implemented no-cache accounting, k-conditioned+aux is cheaper than <span class="mono">cot_l2</span> \(T=8\) on IID ({{ p2.facts.aa_iid_nocache }} vs {{ p2.facts.cot2_iid_nc }}; CoT/direct {{ p2.facts.ratio_cot_aa_iid_nc }}) with higher genuine OOD_LONG accuracy ({{ p2.facts.aa_long_nonc }} vs {{ p2.facts.cot2_t8_long }} raw, shallow chain). On OOD_LONG no-cache, the early CoT marker makes CoT <em>cheaper</em> in raw FLOPs ({{ p2.facts.cot2_long_nc }} vs {{ p2.facts.aa_long_nocache }}; ratio {{ p2.facts.ratio_cot_aa_long_nc }}) precisely because it terminates after {{ p2.facts.cot2_t8_long_trace }} tokens rather than solving 15 steps. Under the optimistic analytic KV cache the IID ordering flips: <span class="mono">cot_l2</span> costs {{ p2.facts.cot2_iid_kv }} vs {{ p2.facts.aa_iid_kv }} (ratio {{ p2.facts.ratio_cot_aa_iid_kv }}), while OOD_LONG is {{ p2.facts.cot2_long_kv }} vs {{ p2.facts.aa_long_kv }} (ratio {{ p2.facts.ratio_cot_aa_long_kv }}). Neither accounting changes the accuracy caveat: the CoT OOD number is not a full-chain solve.</p>
+  </div>
+
+  {{ data_table(p2.tables.phase2_cost_compare) }}
+
+  <figure class="figure-wide" id="fig-9">
+    <div class="chart-grid chart-grid--2">
+      {{ plot_card("fig-p2-cost-iid-nc", "(a) IID · no KV cache", "Scatter chart of IID non-coincident accuracy versus mean no-cache FLOPs for direct pointer-chasing models and the CoT budget curve.") }}
+      {{ plot_card("fig-p2-cost-iid-kv", "(b) IID · optimistic KV cache", "Scatter chart of IID non-coincident accuracy versus mean optimistic KV-cache FLOPs for direct pointer-chasing models and the CoT budget curve.") }}
+      {{ plot_card("fig-p2-cost-long-nc", "(c) OOD_LONG · no KV cache", "Scatter chart of OOD_LONG non-coincident (or raw CoT) accuracy versus mean no-cache FLOPs.") }}
+      {{ plot_card("fig-p2-cost-long-kv", "(d) OOD_LONG · optimistic KV cache", "Scatter chart of OOD_LONG accuracy versus mean optimistic KV-cache FLOPs.") }}
+    </div>
+    <figcaption class="figcaption"><span class="fig-label">Figure 9.</span> Cost–accuracy trade-off on pointer chasing (3-seed means): <strong>(a–b)</strong> IID and <strong>(c–d)</strong> OOD_LONG, under no-cache and optimistic KV-cache accounting. Direct points use non-coincident accuracy (raw equals non-coincident for \(t = k\)); the CoT L2 dotted curve spans budgets \(T \in \{0,1,2,4,8,12,16\}\) and plots raw final accuracy. {{ p2.facts.p2_cost_convention_no_cache }} {{ p2.facts.p2_cost_convention_kv }} Fixed-\(t=16\) sweep points include loop/position extrapolation. Hover for exact values and trace caveats.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <div class="callout callout--warn">
+      <span class="callout-label">What the pointer-chasing results do and do not show</span>
+      <ul>
+        <li><strong>Genuine iterative extrapolation is possible in latent space</strong> when the loop count is supplied as the oracle horizon: k-conditioned+aux reaches {{ p2.facts.aa_long_nonc }} on \(k = 13–16\), far above the fixed-\(t\) non-coincident baselines. This is a conditional empirical finding, not evidence of learned halting.</li>
+        <li><strong>Fixed-depth looping does not extrapolate genuinely</strong> (Looped R8 non-coincident OOD_LONG {{ p2.facts.l8_long_nonc }}); raw numbers at \(t &lt; k\) must be read with cycle coincidence and non-coincident subsets.</li>
+        <li><strong>Auxiliary supervision improves IID accuracy and loop-state readability,</strong> but OOD gains are not distinguishable at \(n = 3\) and early-loop readability is partly by construction.</li>
+        <li><strong>CoT is the strongest IID solver by far</strong> ({{ p2.facts.cot2_t8_iid }}) but its OOD behaviour is shallow and seed-variable, and cost ordering depends on cache accounting. Latent loops are not universally cheaper or more accurate; they trade different resources under different protocols.</li>
+      </ul>
+    </div>
+  </div>
+{% else %}
+  <div class="prose">
+    <div class="pending-card">
+      <div class="pending-head">
+        <h4>Pointer-chasing results not loaded</h4>
+        <span class="chip pending">Pending</span>
+      </div>
+      <p>Build with <span class="mono">--phase2-manifest phase2/paper/phase2_manifest.json</span> to load the official Phase 2 results. No Phase 2 empirical number is reported in this legacy build.</p>
+      <div class="pending-meta"><code>optional manifest key → results</code><span>· summary.json not supplied</span></div>
+    </div>
+  </div>
+{% endif %}

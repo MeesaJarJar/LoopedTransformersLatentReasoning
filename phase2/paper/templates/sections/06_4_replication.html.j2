@@ -1,0 +1,79 @@
+{% from "macros.html.j2" import data_table, plot_card with context %}
+  <div class="prose">
+    <h3 id="sec-6-4"><span class="subsec-num">6.4</span>Three-seed replication and cache-aware cost on graph colouring <span class="chip {% if p2.evidence.replication %}done{% else %}pending{% endif %}">{% if p2.evidence.replication %}Integrated{% else %}Pending{% endif %}</span></h3>
+  </div>
+{% if p2.evidence.replication %}
+  <div class="prose">
+    <p class="lede">Phase 1's geometry and colouring results came from a single training seed per condition. Phase 2 adds two replication seeds ({{ p2.facts.rep_seed_new }}) to the original official seed ({{ p2.facts.rep_seed_official }}), giving {{ p2.facts.rep_n_seeds }} seeds for the colouring task only — geometry was not re-run. The replication also re-evaluates every saved colouring checkpoint to compute an optimistic, analytic KV-cache sensitivity alongside the original no-cache accounting. It does not modify Phase 1 artifacts.</p>
+
+    <ul class="clean-list">
+      <li><strong>Seeds and scope.</strong> Seeds {{ p2.facts.rep_seeds }}; configs differ only in seed/name/output directory (replication runs used CUDA and skipped geometry). Each seed also gets its own colouring train/test split (<span class="mono">seed + 22000</span>), so colouring validity differences partly reflect data sampling, unlike the pointer-chasing experiment where every seed shares one dataset. Direct analytic FLOPs are identical across seeds; CoT rows can also vary through path-dependent greedy decoding.</li>
+      <li><strong>Statistics.</strong> {{ p2.facts.rep_n_seeds }} seeds are summarised by mean, sample SD ({{ p2.facts.rep_sd_definition }}), min, max and per-seed values. These are descriptive summaries, not high-powered confidence intervals.</li>
+      <li><strong>Run ledger.</strong> {{ p2.facts.rep_seed_rows }}.</li>
+    </ul>
+  </div>
+
+  {{ data_table(p2.tables.phase2_repl_coloring) }}
+
+  <div class="prose">
+    <h4 id="sec-6-4-cost">Matched-validity cost: no cache versus optimistic KV cache</h4>
+    <p>Table 16 and Figure 13 report the cost of reaching 50% and 80% validity at matched validity. The three-seed no-cache mean is <strong>{{ p2.facts.rep_nc_50pct_loop_rng }}</strong> at 50% (aggregate mean-curve {{ p2.facts.rep_nc_50pct_loop_agg }}) and <strong>{{ p2.facts.rep_nc_80pct_loop_rng }}</strong> for CoT/Looped at 80% (aggregate {{ p2.facts.rep_nc_80pct_loop_agg }}); against Std_c at 80% it is <strong>{{ p2.facts.rep_nc_80pct_std_rng }}</strong> (aggregate {{ p2.facts.rep_nc_80pct_std_agg }}). The Phase 1 official seed's 10.91× at 50% is the <em>maximum</em> of the three seeds ({{ p2.facts.rep_50_official_position }}), not a typical value. At 80%, Std_c/Looped is {{ p2.facts.rep_nc_80pct_stdc_loop_rng }} (aggregate {{ p2.facts.rep_nc_80pct_stdc_loop_agg }}), so the official seed's 0.931 is not a robust Std_c advantage.</p>
+
+    <p>Under the optimistic KV cache, the 50% ratio is {{ p2.facts.rep_kv_50pct_loop_rng }} (aggregate {{ p2.facts.rep_kv_50pct_loop_agg }}) — the cached/no-cache factor is {{ p2.facts.rep_change_50pct_loop }} ({{ p2.facts.rep_change_50pct_loop_pct }} of no-cache), only about {{ p2.facts.rep_change_50pct_loop_pct_below }} below the no-cache ratio. At 80% caching matters much more: CoT/Looped falls to {{ p2.facts.rep_kv_80pct_loop_rng }} (aggregate {{ p2.facts.rep_kv_80pct_loop_agg }}), a factor of {{ p2.facts.rep_change_80pct_loop }} ({{ p2.facts.rep_change_80pct_loop_pct_below }} below no-cache; roughly {{ p2.facts.rep_change_80pct_loop_inverse }} smaller), while CoT/Std_c is {{ p2.facts.rep_kv_80pct_std_rng }} (aggregate {{ p2.facts.rep_kv_80pct_std_agg }}). As an official-seed illustration, the 80% CoT/Looped ratio goes from {{ p2.facts.rep_official_80pct_loop_nc }} no-cache to {{ p2.facts.rep_official_80pct_loop_kv }} cached (CoT/Std_c {{ p2.facts.rep_official_80pct_std_nc }} to {{ p2.facts.rep_official_80pct_std_kv }}); at 50% the official-seed values are {{ p2.facts.rep_official_50pct_loop_nc }} and {{ p2.facts.rep_official_50pct_loop_kv }}. {{ p2.facts.rep_50_boundary_note }}</p>
+  </div>
+
+  {{ data_table(p2.tables.phase2_repl_cost) }}
+
+  <figure class="figure-wide" id="fig-13">
+    <div class="chart-grid">
+      {{ plot_card("fig-p2-repl-cost", "Matched-validity CoT/direct cost ratios: no-cache vs optimistic KV", "Grouped bar chart of CoT-to-direct FLOP ratios at 50 and 80 percent validity for CoT over Looped and CoT over Std_c, under no-cache and optimistic KV-cache accounting, with error bars for min and max across three seeds.") }}
+    </div>
+    <figcaption class="figcaption"><span class="fig-label">Figure 13.</span> Matched-validity cost ratios (3-seed mean; error bars span [min, max] across seeds): no-cache ({{ p2.facts.rep_nc_50pct_loop_rng }} at 50%; {{ p2.facts.rep_nc_80pct_loop_rng }} at 80% CoT/Looped) versus optimistic analytic KV cache ({{ p2.facts.rep_kv_50pct_loop_rng }}; {{ p2.facts.rep_kv_80pct_loop_rng }}). Bars are per-seed means; the 3-seed mean-curve aggregates are lower in the hover data (e.g. 80% no-cache {{ p2.facts.rep_nc_80pct_loop_agg }}, cached {{ p2.facts.rep_kv_80pct_loop_agg }}). Caching barely changes the 50% ratio but cuts the 80% ratio roughly {{ p2.facts.rep_change_80pct_loop_inverse }}.</figcaption>
+  </figure>
+
+  <figure class="figure-wide" id="fig-14">
+    <div class="chart-grid">
+      {{ plot_card("fig-p2-repl-curves", "Colouring validity vs mean analytic inference FLOPs, both accounting bases", "Line chart of mean validity versus mean analytic inference FLOPs for Looped, Std_c and CoT colouring rows; solid lines are no-cache accounting and dashed lines are optimistic KV-cache accounting, with 50 and 80 percent validity guides.") }}
+    </div>
+    <figcaption class="figcaption"><span class="fig-label">Figure 14.</span> Three-seed mean validity versus analytic FLOPs per graph for Looped, Std_c and CoT rows, under no-cache (solid) and optimistic KV-cache (dashed) accounting. CoT budgets \(T \in \{0, 8, 16, 32, 64\}\); direct loop counts \(R \in \{1, 2, 4, 8\}\). Dotted guides mark 50% and 80% validity. No-cache counts logical unpadded positions; cached counts are analytic hypotheticals, not measured runtime. {{ p2.facts.rep_kv_prefill_note }}</figcaption>
+  </figure>
+
+  <div class="prose">
+    <div class="callout callout--warn">
+      <span class="callout-label">KV-cache verification and caveats</span>
+      <ul>
+        <li><strong>Re-evaluation verified.</strong> All {{ p2.facts.rep_verify_n_checkpoints }} saved colouring checkpoints ({{ p2.facts.rep_verify_n_conditions }} conditions × 3 seeds) were re-evaluated greedily; validity and no-cache FLOPs match the saved per-seed JSONs with maximum absolute difference 0 ({{ p2.facts.rep_verify_flags_passed }}/{{ p2.facts.rep_verify_flags_total }} verification flags passed, {{ p2.facts.rep_verify_diffs_total }} zero-difference checks). {{ p2.facts.rep_verify_n_paths }} example paths were cross-checked, with cached ≤ no-cache on all {{ p2.facts.rep_verify_n_cached_checks }} comparisons (minimum saving {{ p2.facts.rep_verify_min_saving }} FLOPs). Re-evaluation used {{ p2.facts.rep_verify_device }} ({{ p2.facts.rep_verify_total_s }} s).</li>
+        <li><strong>Cached FLOPs are an optimistic analytic hypothetical.</strong> They assume an exact KV cache, one prefill, single-token decode passes, and they ignore cache memory, memory bandwidth, kernel overhead and sampling. They are not an implemented decoder or a measured speed-up. {{ p2.facts.rep_kv_prefill_note }}</li>
+        <li><strong>Implementation and baseline dependence.</strong> Phase 1 no-cache ratios are inflated by re-running the full growing prefix for every generated token. The CoT baseline is an 8-layer untied model with oracle DFS traces, so part of the cost gap reflects baseline depth and oracle supervision, not looping versus serial computation alone. Each seed has its own colouring split, and {{ p2.facts.rep_sd_definition }} is descriptive over {{ p2.facts.rep_n_seeds }} seeds.</li>
+        <li><strong>Boundary values.</strong> {{ p2.facts.rep_50_boundary_note }} No extrapolation is used.</li>
+      </ul>
+    </div>
+
+    <h4 id="sec-6-4-diversity">Replication of conditional diversity and probes</h4>
+    <p>Table 17 and Figure 15 replicate the Phase 1 conditional-diversity comparison across three seeds. The conditional ranking persists: among collected valid colourings, <span class="mono">looped_r1</span> averages {{ p2.facts.rep_div_l1_unique }} unique valid colourings versus {{ p2.facts.rep_div_std_c_r8_unique }} for <span class="mono">std_c_r8</span> and {{ p2.facts.rep_div_cot_t32_unique }} for CoT \(T = 32\) ({{ p2.facts.rep_div_cot_t64_unique }} at \(T = 64\)). But <span class="mono">std_p</span> reaches {{ p2.facts.rep_div_std_p_unique }} with raw validity {{ p2.facts.rep_div_std_p_raw }}, close to <span class="mono">looped_r1</span>'s raw validity {{ p2.facts.rep_div_l1_raw }}, while CoT's raw validity is much higher ({{ p2.facts.rep_div_cot_t32_raw }} at \(T = 32\)). Conditional means are computed only over graphs with at least one valid sample under the fixed-valid protocol; raw validity and reach are not matched. This is a narrow, finite-solution diversity signal, not a novelty or creativity measure.</p>
+
+    {{ data_table(p2.tables.phase2_repl_diversity) }}
+
+    <figure class="figure-wide" id="fig-15">
+      <div class="chart-grid">
+        {{ plot_card("fig-p2-repl-diversity", "Conditional unique valid colourings vs raw validity (3 seeds)", "Scatter plot of conditional unique valid colourings against raw validity across three seeds for eleven colouring rows, with error bars and point labels.") }}
+      </div>
+      <figcaption class="figcaption"><span class="fig-label">Figure 15.</span> Three-seed conditional diversity versus raw validity on graph colouring. Horizontal axis: raw validity rate over all samples; vertical axis: mean unique valid colourings among collected valid samples (first \(K = 8\) valid draws per graph). Error bars span [min, max] across seeds. Looped R1 and Std_p sit high in conditional uniqueness while CoT rows move right in validity and down in uniqueness; raw validity is not matched, so the panel is descriptive, not a causal ranking.</figcaption>
+    </figure>
+
+    <p>Table 18 replicates the toy linear probes on the final-layer hidden state after the complete candidate answer. Validity AUROC stays in the same narrow band across loop counts and architectures ({{ p2.facts.rep_probe_l1_auroc }} for Looped R1, {{ p2.facts.rep_probe_l2_auroc }} for R2, {{ p2.facts.rep_probe_l4_auroc }} for R4, {{ p2.facts.rep_probe_l8_auroc }} for R8; {{ p2.facts.rep_probe_std_p_auroc }} for Std_p; CoT T0 {{ p2.facts.rep_probe_cot_t0_auroc }} to T64 {{ p2.facts.rep_probe_cot_t64_auroc }}), with no consistent degradation as loop count grows. These probes read one final-layer state on controlled, non-balanced candidates; they are not internal loop-state probes, online monitors, or safety evaluations. {{ p2.facts.rep_probe_candidates_note }}</p>
+
+    {{ data_table(p2.tables.phase2_repl_probes) }}
+  </div>
+{% else %}
+  <div class="prose">
+    <div class="pending-card">
+      <div class="pending-head">
+        <h4>Replication and cache-aware cost not loaded</h4>
+        <span class="chip pending">Pending</span>
+      </div>
+      <p>Build with the full manifest to load the three-seed colouring replication and the optimistic KV-cache sensitivity. This legacy build reports no replication numbers.</p>
+      <div class="pending-meta"><code>optional manifest key → replication</code><span>· replication_summary.json / kv_sensitivity.json not supplied</span></div>
+    </div>
+  </div>
+{% endif %}

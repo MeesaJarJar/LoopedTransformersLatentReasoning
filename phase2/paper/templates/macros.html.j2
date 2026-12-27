@@ -1,0 +1,95 @@
+{# Reusable paper components. Imported with context in paper.html.j2. #}
+
+{% macro data_table(tbl) %}
+<figure class="table-frame table-wide" id="{{ tbl.id }}">
+  <figcaption class="table-caption">
+    <span class="tbl-label">{{ tbl.number }}.</span> {{ tbl.caption }}
+    {% if tbl.sortable %}<span class="table-hint no-print">Click a column heading to sort</span>{% endif %}
+  </figcaption>
+  <div class="table-scroll">
+    <table class="data"{% if tbl.sortable %} data-sortable{% endif %} aria-label="{{ tbl.caption }}">
+      <thead>
+        <tr>
+          {% for h in tbl.headers %}
+            {% if tbl.sortable %}
+            <th scope="col" class="{{ 'left ' if h.align == 'left' else '' }}sortable" data-sort-key="{{ loop.index0 }}" data-sort-type="{{ h.sort_type }}">
+              <button type="button" title="{{ h.tip }}. Click to sort.">{{ h.label }}</button>
+            </th>
+            {% else %}
+            <th scope="col" class="{{ 'left' if h.align == 'left' else '' }}" title="{{ h.tip }}">{{ h.label }}</th>
+            {% endif %}
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in tbl.rows %}
+        <tr data-kind="{{ row.kind }}"{% if row.cls %} class="{{ row.cls }}"{% endif %}>
+          {% for c in row.cells %}
+            <td class="{{ c.cls }}" data-sort="{{ c.sort }}">{% if c.strong %}<strong>{{ c.text }}</strong>{% else %}{{ c.text }}{% endif %}{% if c.sub %}<span class="cell-sub">{{ c.sub }}</span>{% endif %}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">{{ tbl.note }}</p>
+</figure>
+{% endmacro %}
+
+{% macro plot_card(key, title, aria) %}
+{% set fb = fallbacks[key] %}
+<div class="chart-card">
+  {% if title %}<p class="chart-title">{{ title }}</p>{% endif %}
+  <div class="plot" data-figure="{{ key }}" role="img" aria-label="{{ aria }}"></div>
+  <details class="data-details">
+    <summary>View plotted data</summary>
+    <div class="details-table-wrap">
+      <table class="details-table" aria-label="Data table for: {{ aria }}">
+        <thead>
+          <tr>{% for col in fb.columns %}<th scope="col">{{ col }}</th>{% endfor %}</tr>
+        </thead>
+        <tbody>
+          {% for row in fb.rows %}
+          <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</div>
+{% endmacro %}
+
+{%- macro cite(key) -%}
+<a class="cite" href="#ref-{{ key }}" data-tip="{{ ref_tips[key] }}">[{{ ref_numbers[key] }}]</a>
+{%- endmacro %}
+
+{%- macro cites(keys) -%}
+<span class="cite-group">[{% for k in keys %}<a class="cite" href="#ref-{{ k }}" data-tip="{{ ref_tips[k] }}">{{ ref_numbers[k] }}</a>{% if not loop.last %}, {% endif %}{% endfor %}]</span>
+{%- endmacro %}
+
+{% macro toc_items(toc, mobile=False) %}
+<ul class="{{ 'mobile-toc-list' if mobile else 'toc-list' }}" role="list">
+  {% for item in toc %}
+  <li class="toc-item">
+    {% if mobile %}
+    <a class="mobile-toc-link" href="#{{ item.id }}"><span>{{ item.num }}</span><span>{{ item.title }}</span></a>
+    {% else %}
+    <a class="toc-link" href="#{{ item.id }}" data-toc-target="{{ item.id }}">
+      <span class="toc-num">{{ item.num }}</span>
+      <span class="toc-title">{{ item.title }}</span>
+      <span class="toc-bar" aria-hidden="true"><i data-toc-progress="{{ item.id }}"></i></span>
+    </a>
+    {% endif %}
+    {% if item.subs %}
+      {% for sub in item.subs %}
+        {% if mobile %}
+        <a class="mobile-toc-link mobile-toc-sub" href="#{{ sub.id }}"><span>{{ sub.num }}</span><span>{{ sub.title }}</span></a>
+        {% else %}
+        <a class="toc-sub-link" href="#{{ sub.id }}"><span class="toc-sub-num">{{ sub.num }}</span><span>{{ sub.title }}</span></a>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}

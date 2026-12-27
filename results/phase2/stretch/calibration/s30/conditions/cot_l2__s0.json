@@ -1,0 +1,709 @@
+{
+  "condition_id": "cot_l2",
+  "run_id": "cot_l2__s0",
+  "seed": 20261226,
+  "seed_index": 0,
+  "condition_config": {
+    "id": "cot_l2",
+    "label": "standard 2 untied blocks trained on CoT target",
+    "variant": "standard",
+    "n_layers": 2,
+    "target": "cot",
+    "adaptive": false,
+    "aux_lambda": 0.0,
+    "headline": "T=8 / T=16 (CoT)"
+  },
+  "model_spec": {
+    "task": "d4_word",
+    "variant": "standard",
+    "vocab_size": 13,
+    "max_seq_len": 48,
+    "d_model": 64,
+    "n_heads": 4,
+    "d_ff": 128,
+    "n_layers": 2,
+    "dropout": 0.0,
+    "loop_enc_scale": 0.1
+  },
+  "n_parameters": 68736,
+  "target": "cot",
+  "adaptive": false,
+  "aux_lambda": 0.0,
+  "epochs": 20,
+  "sample_stats": {
+    "n_examples": 3000,
+    "n_samples": 4515,
+    "n_full": 3000,
+    "n_truncated": 1515,
+    "truncation_fraction": 0.5,
+    "cutoff_budgets": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "cutoff_histogram": {
+      "0": 538,
+      "1": 548,
+      "2": 429
+    }
+  },
+  "train": {
+    "epochs": 20,
+    "batch_size": 128,
+    "steps": 720,
+    "steps_per_epoch": 36,
+    "n_samples": 4515,
+    "seed": 20261226,
+    "device": "cpu",
+    "lr": 0.002,
+    "weight_decay": 0.01,
+    "warmup_frac": 0.05,
+    "min_lr_frac": 0.05,
+    "grad_clip": 1.0,
+    "adaptive": false,
+    "aux_lambda": 0.0,
+    "train_seconds": 5.353778900000179,
+    "final_loss": 1.694609757926729,
+    "loss_history": [
+      {
+        "epoch": 1,
+        "mean_loss": 2.30286298195521,
+        "lr": 0.002,
+        "epoch_seconds": 0.2675928000026033
+      },
+      {
+        "epoch": 2,
+        "mean_loss": 1.8383584651682112,
+        "lr": 0.0019870432382325864,
+        "epoch_seconds": 0.2717439000007289
+      },
+      {
+        "epoch": 3,
+        "mean_loss": 1.7846033804946475,
+        "lr": 0.0019485263796156027,
+        "epoch_seconds": 0.26687220000167144
+      },
+      {
+        "epoch": 4,
+        "mean_loss": 1.7741411626338959,
+        "lr": 0.0018855000636461645,
+        "epoch_seconds": 0.2661475999993854
+      },
+      {
+        "epoch": 5,
+        "mean_loss": 1.7690309253003862,
+        "lr": 0.001799683483926574,
+        "epoch_seconds": 0.2680706999999529
+      },
+      {
+        "epoch": 6,
+        "mean_loss": 1.7216081122557323,
+        "lr": 0.0016934174930444542,
+        "epoch_seconds": 0.26593810000122176
+      },
+      {
+        "epoch": 7,
+        "mean_loss": 1.6984828909238179,
+        "lr": 0.0015696007502163057,
+        "epoch_seconds": 0.2646797000015795
+      },
+      {
+        "epoch": 8,
+        "mean_loss": 1.698431349462933,
+        "lr": 0.0014316106534203214,
+        "epoch_seconds": 0.26802129999850877
+      },
+      {
+        "epoch": 9,
+        "mean_loss": 1.698170976506339,
+        "lr": 0.0012832112127837594,
+        "epoch_seconds": 0.26973310000175843
+      },
+      {
+        "epoch": 10,
+        "mean_loss": 1.6973447236749861,
+        "lr": 0.0011284503781987159,
+        "epoch_seconds": 0.2674692000000505
+      },
+      {
+        "epoch": 11,
+        "mean_loss": 1.6961608694659338,
+        "lr": 0.0009715496218012843,
+        "epoch_seconds": 0.2666716000021552
+      },
+      {
+        "epoch": 12,
+        "mean_loss": 1.6965214245849185,
+        "lr": 0.0008167887872162408,
+        "epoch_seconds": 0.26930060000086087
+      },
+      {
+        "epoch": 13,
+        "mean_loss": 1.6963682969411213,
+        "lr": 0.0006683893465796792,
+        "epoch_seconds": 0.27048809999905643
+      },
+      {
+        "epoch": 14,
+        "mean_loss": 1.695877042081621,
+        "lr": 0.0005303992497836946,
+        "epoch_seconds": 0.2676686000013433
+      },
+      {
+        "epoch": 15,
+        "mean_loss": 1.6957156128353543,
+        "lr": 0.00040658250695554623,
+        "epoch_seconds": 0.26140920000034384
+      },
+      {
+        "epoch": 16,
+        "mean_loss": 1.695566972096761,
+        "lr": 0.00030031651607342625,
+        "epoch_seconds": 0.27161249999699066
+      },
+      {
+        "epoch": 17,
+        "mean_loss": 1.69514376256201,
+        "lr": 0.0002144999363538355,
+        "epoch_seconds": 0.26860859999942477
+      },
+      {
+        "epoch": 18,
+        "mean_loss": 1.6955289112197027,
+        "lr": 0.0001514736203843971,
+        "epoch_seconds": 0.2691740000009304
+      },
+      {
+        "epoch": 19,
+        "mean_loss": 1.6949668029944103,
+        "lr": 0.0001129567617674138,
+        "epoch_seconds": 0.2654158999976062
+      },
+      {
+        "epoch": 20,
+        "mean_loss": 1.694609757926729,
+        "lr": 0.0001,
+        "epoch_seconds": 0.2627333999989787
+      }
+    ]
+  },
+  "device": "cpu",
+  "d4_axioms_summary": {
+    "closure_pairs_checked": 64,
+    "associativity_triples_checked": 512,
+    "noncommuting_example": {
+      "word_[1,4]": 7,
+      "word_[4,1]": 6
+    }
+  },
+  "artifacts": {
+    "checkpoint": "results\\phase2\\stretch\\checkpoints\\cot_l2__s0.pt",
+    "per_example_npz": "results\\phase2\\stretch\\conditions\\cot_l2__s0.npz"
+  },
+  "cot": {
+    "budgets": [
+      8,
+      16
+    ],
+    "protocol": "greedy, trace allowed {ELEM(0..7), ANSWER_MARK}; voluntary marker ends trace; if T trace tokens emitted, force ANSWER_MARK; then final ELEM from ELEM ids. by_L metrics: final_accuracy, mean_trace_len, marker_emitted_rate, forced_marker_rate, early_marker_rate (voluntary marker with trace_len < L-1), trace_prefix_exact_rate (empty prefix counts exact), trace_prefix_exact_nonempty_rate, trace_full_exact_rate, trace_step_accuracy_micro, early_marker_oracle_prefix_equals_final_rate (oracle x_ell==x_L).",
+    "splits_by_budget": {
+      "8": {
+        "iid": {
+          "budget": 8,
+          "n": 1500,
+          "overall": {
+            "n": 1500,
+            "final_accuracy": 0.11,
+            "mean_trace_len": 2.7786666666666666,
+            "marker_emitted_rate": 1.0,
+            "forced_marker_rate": 0.0,
+            "early_marker_rate": 0.0,
+            "trace_prefix_exact_rate": 0.006,
+            "trace_prefix_exact_nonempty_rate": 0.0033422459893048127,
+            "trace_full_exact_rate": 0.006,
+            "trace_step_accuracy_micro": 0.11828214971209212,
+            "trace_step_fraction_mean_nonempty": 0.11775846702317291,
+            "mean_steps_correct": 0.32866666666666666,
+            "mean_steps_emitted": 2.7786666666666666,
+            "early_marker_final_accuracy": null,
+            "early_marker_oracle_prefix_equals_final_rate": null,
+            "early_marker_mean_trace_len": null
+          },
+          "by_L": {
+            "1": {
+              "n": 4,
+              "final_accuracy": 0.0,
+              "mean_trace_len": 0.0,
+              "marker_emitted_rate": 1.0,
+              "forced_marker_rate": 0.0,
+              "early_marker_rate": 0.0,
+              "trace_prefix_exact_rate": 1.0,
+              "trace_prefix_exact_nonempty_rate": null,
+              "trace_full_exact_rate": 1.0,
+              "trace_step_accuracy_micro": null,
+              "trace_step_fraction_mean_nonempty": null,
+              "mean_steps_correct": 0.0,
+              "mean_steps_emitted": 0.0,
+              "early_marker_final_accuracy": null,
+              "early_marker_oracle_prefix_equals_final_rate": null,
+              "early_marker_mean_trace_len": null
+            },
+            "2": {
+              "n": 32,
+              "final_accuracy": 0.125,
+              "mean_trace_len": 1.0,
+              "marker_emitted_rate": 1.0,
+              "forced_marker_rate": 0.0,
+              "early_marker_rate": 0.0,
+              "trace_prefix_exact_rate": 0.125,
+              "trace_prefix_exact_nonempty_rate": 0.125,
+              "trace_full_exact_rate": 0.125,
+              "trace_step_accuracy_micro": 0.125,
+              "trace_step_fraction_mean_nonempty": 0.125,
+              "mean_steps_correct": 0.125,
+              "mean_steps_emitted": 1.0,
+              "early_marker_final_accuracy": null,
+              "early_marker_oracle_prefix_equals_final_rate": null,
+              "early_marker_mean_trace_len": null
+            },
+            "3": {
+              "n": 256,
+              "final_accuracy": 0.1171875,
+              "mean_trace_len": 2.0,
+              "marker_emitted_rate": 1.0,
+              "forced_marker_rate": 0.0,
+              "early_marker_rate": 0.0,
+              "trace_prefix_exact_rate": 0.00390625,
+              "trace_prefix_exact_nonempty_rate": 0.00390625,
+              "trace_full_exact_rate": 0.00390625,
+              "trace_step_accuracy_micro": 0.107421875,
+              "trace_step_fraction_mean_nonempty": 0.107421875,
+              "mean_steps_correct": 0.21484375,
+              "mean_steps_emitted": 2.0,
+              "early_marker_final_accuracy": null,
+              "early_marker_oracle_prefix_equals_final_rate": null,
+              "early_marker_mean_trace_len": null
+            },
+            "4": {
+              "n": 1208,
+              "final_accuracy": 0.10844370860927152,
+              "mean_trace_len": 3.0,
+              "marker_emitted_rate": 1.0,
+              "forced_marker_rate": 0.0,
+              "early_marker_rate": 0.0,
+              "trace_prefix_exact_rate": 0.0,
+              "trace_prefix_exact_nonempty_rate": 0.0,
+              "trace_full_exact_rate": 0.0,
+              "trace_step_accuracy_micro": 0.11975717439293598,
+              "trace_step_fraction_mean_nonempty": 0.11975717439293597,
+              "mean_steps_correct": 0.35927152317880795,
+              "mean_steps_emitted": 3.0,
+              "early_marker_final_accuracy": null,
+              "early_marker_oracle_prefix_equals_final_rate": null,
+              "early_marker_mean_trace_len": null
+            }
+          },
+          "cost": {
+            "no_kv_cache_actual": 5736589.653333333,
+            "kv_cache_optimistic_hypothetical": 1433281.8773333333,
+            "no_kv_cache_total": 8604884480.0,
+            "kv_cache_total": 2149922816.0,
+            "flop_convention": "analytic matmul FLOPs (phase2.core.costs); KV-cache is hypothetical, not implemented"
+          },
+          "marker_emitted_total": 1500,
+          "forced_marker_total": 0
+        },
+        "ood_mid": {
+          "budget": 8,
+          "n": 1500,
+          "overall": {
+            "n": 1500,
+            "final_accuracy": 0.12666666666666668,
+            "mean_trace_len": 8.0,
+            "marker_emitted_rate": 0.0,
+            "forced_marker_rate": 1.0,
+            "early_marker_rate": 0.0,
+            "trace_prefix_exact_rate": 0.0,
+            "trace_prefix_exact_nonempty_rate": 0.0,
+            "trace_full_exact_rate": 0.0,
+            "trace_step_accuracy_micro": 0.07,
+            "trace_step_fraction_mean_nonempty": 0.07,
+            "mean_steps_correct": 0.56,
+            "mean_steps_emitted": 8.0,
+            "early_marker_final_accuracy": null,
+            "early_marker_oracle_prefix_equals_final_rate": null,
+            "early_marker_mean_trace_len": null
+          },
+          "by_L": {
+            "5": {
+              "n": 750,
+              "final_accuracy": 0.12666666666666668,
+              "mean_trace_len": 8.0,
+              "marker_emitted_rate": 0.0,
+              "forced_marker_rate": 1.0,
+              "early_marker_rate": 0.0,
+              "trace_prefix_exact_rate": 0.0,
+              "trace_prefix_exact_nonempty_rate": 0.0,
+              "trace_full_exact_rate": 0.0,
+              "trace_step_accuracy_micro": 0.060833333333333336,
+              "trace_step_fraction_mean_nonempty": 0.060833333333333336,
+              "mean_steps_correct": 0.4866666666666667,
+              "mean_steps_emitted": 8.0,
+              "early_marker_final_accuracy": null,
+              "early_marker_oracle_prefix_equals_final_rate": null,
+              "early_marker_mean_trace_len": null
+            },
+            "6": {
+              "n": 750,
+              "final_accuracy": 0.12666666666666668,
+              "mean_trace_len": 8.0,
+              "marker_emitted_rate": 0.0,
+              "forced_marker_rate": 1.0,
+              "early_marker_rate": 0.0,
+              "trace_prefix_exact_rate": 0.0,
+              "trace_prefix_exact_nonempty_rate": 0.0,
+              "trace_full_exact_rate": 0.0,
+              "trace_step_accuracy_micro": 0.07916666666666666,
+              "trace_step_fraction_mean_nonempty": 0.07916666666666666,
+              "mean_steps_correct": 0.6333333333333333,
+              "mean_steps_emitted": 8.0,
+              "early_marker_final_accuracy": null,
+              "early_marker_oracle_prefix_equals_final_rate": null,
+              "early_marker_mean_trace_len": null
+            }
+          },
+          "cost": {
+            "no_kv_cache_actual": 15834816.0,
+            "kv_cache_optimistic_hypothetical": 2408064.0,
+            "no_kv_cache_total": 23752224000.0,
+            "kv_cache_total": 3612096000.0,
+            "flop_convention": "analytic matmul FLOPs (phase2.core.costs); KV-cache is hypothetical, not implemented"
+          },
+          "marker_emitted_total": 0,
+          "forced_marker_total": 1500
+        },
+        "ood_long": {
+          "budget": 8,
+          "n": 1500,
+          "overall": {
+            "n": 1500,
+            "final_accuracy": 0.11733333333333333,
+            "mean_trace_len": 7.113333333333333,
+            "marker_emitted_rate": 0.44333333333333336,
+            "forced_marker_rate": 0.5566666666666666,
+            "early_marker_rate": 0.44333333333333336,
+            "trace_prefix_exact_rate": 0.0,
+            "trace_prefix_exact_nonempty_rate": 0.0,
+            "trace_full_exact_rate": 0.0,
+            "trace_step_accuracy_micro": 0.1098406747891284,
+            "trace_step_fraction_mean_nonempty": 0.11255555555555555,
+            "mean_steps_correct": 0.7813333333333333,
+            "mean_steps_emitted": 7.113333333333333,
+            "early_marker_final_accuracy": 0.10526315789473684,
+            "early_marker_oracle_prefix_equals_final_rate": 0.12330827067669173,
+            "early_marker_mean_trace_len": 6.0
+          },
+          "by_L": {
+            "7": {
+              "n": 750,
+              "final_accuracy": 0.132,
+              "mean_trace_len": 8.0,
+              "marker_emitted_rate": 0.0,
+              "forced_marker_rate": 1.0,
+              "early_marker_rate": 0.0,
+              "trace_prefix_exact_rate": 0.0,
+              "trace_prefix_exact_nonempty_rate": 0.0,
+              "trace_full_exact_rate": 0.0,
+              "trace_step_accuracy_micro": 0.09416666666666666,
+              "trace_step_fraction_mean_nonempty": 0.09416666666666666,
+              "mean_steps_correct": 0.7533333333333333,
+              "mean_steps_emitted": 8.0,
+              "early_marker_final_accuracy": null,
+              "early_marker_oracle_prefix_equals_final_rate": null,
+              "early_marker_mean_trace_len": null
+            },
+            "8": {
+              "n": 750,
+              "final_accuracy": 0.10266666666666667,
+              "mean_trace_len": 6.226666666666667,
+              "marker_emitted_rate": 0.8866666666666667,
+              "forced_marker_rate": 0.11333333333333333,
+              "early_marker_rate": 0.8866666666666667,
+              "trace_prefix_exact_rate": 0.0,
+              "trace_prefix_exact_nonempty_rate": 0.0,
+              "trace_full_exact_rate": 0.0,
+              "trace_step_accuracy_micro": 0.12997858672376875,
+              "trace_step_fraction_mean_nonempty": 0.13094444444444445,
+              "mean_steps_correct": 0.8093333333333333,
+              "mean_steps_emitted": 6.226666666666667,
+              "early_marker_final_accuracy": 0.10526315789473684,
+              "early_marker_oracle_prefix_equals_final_rate": 0.12330827067669173,
+              "early_marker_mean_trace_len": 6.0
+            }
+          },
+          "cost": {
+            "no_kv_cache_actual": 17207223.466666665,
+            "kv_cache_optimistic_hypothetical": 2573072.64,
+            "no_kv_cache_total": 25810835200.0,
+            "kv_cache_total": 3859608960.0,
+            "flop_convention": "analytic matmul FLOPs (phase2.core.costs); KV-cache is hypothetical, not implemented"
+          },
+          "marker_emitted_total": 665,
+          "forced_marker_total": 835
+        }
+      },
+      "16": {
+        "iid": {
+          "budget": 16,
+          "n": 1500,
+          "overall": {
+            "n": 1500,
+            "final_accuracy": 0.11,
+            "mean_trace_len": 2.7786666666666666,
+            "marker_emitted_rate": 1.0,
+            "forced_marker_rate": 0.0,
+            "early_marker_rate": 0.0,
+            "trace_prefix_exact_rate": 0.006,
+            "trace_prefix_exact_nonempty_rate": 0.0033422459893048127,
+            "trace_full_exact_rate": 0.006,
+            "trace_step_accuracy_micro": 0.11828214971209212,
+            "trace_step_fraction_mean_nonempty": 0.11775846702317291,
+            "mean_steps_correct": 0.32866666666666666,
+            "mean_steps_emitted": 2.7786666666666666,
+            "early_marker_final_accuracy": null,
+            "early_marker_oracle_prefix_equals_final_rate": null,
+            "early_marker_mean_trace_len": null
+          },
+          "by_L": {
+            "1": {
+              "n": 4,
+              "final_accuracy": 0.0,
+              "mean_trace_len": 0.0,
+              "marker_emitted_rate": 1.0,
+              "forced_marker_rate": 0.0,
+              "early_marker_rate": 0.0,
+              "trace_prefix_exact_rate": 1.0,
+              "trace_prefix_exact_nonempty_rate": null,
+              "trace_full_exact_rate": 1.0,
+              "trace_step_accuracy_micro": null,
+              "trace_step_fraction_mean_nonempty": null,
+              "mean_steps_correct": 0.0,
+              "mean_steps_emitted": 0.0,
+              "early_marker_final_accuracy": null,
+              "early_marker_oracle_prefix_equals_final_rate": null,
+              "early_marker_mean_trace_len": null
+            },
+            "2": {
+              "n": 32,
+              "final_accuracy": 0.125,
+              "mean_trace_len": 1.0,
+              "marker_emitted_rate": 1.0,
+              "forced_marker_rate": 0.0,
+              "early_marker_rate": 0.0,
+              "trace_prefix_exact_rate": 0.125,
+              "trace_prefix_exact_nonempty_rate": 0.125,
+              "trace_full_exact_rate": 0.125,
+              "trace_step_accuracy_micro": 0.125,
+              "trace_step_fraction_mean_nonempty": 0.125,
+              "mean_steps_correct": 0.125,
+              "mean_steps_emitted": 1.0,
+              "early_marker_final_accuracy": null,
+              "early_marker_oracle_prefix_equals_final_rate": null,
+              "early_marker_mean_trace_len": null
+            },
+            "3": {
+              "n": 256,
+              "final_accuracy": 0.1171875,
+              "mean_trace_len": 2.0,
+              "marker_emitted_rate": 1.0,
+              "forced_marker_rate": 0.0,
+              "early_marker_rate": 0.0,
+              "trace_prefix_exact_rate": 0.00390625,
+              "trace_prefix_exact_nonempty_rate": 0.00390625,
+              "trace_full_exact_rate": 0.00390625,
+              "trace_step_accuracy_micro": 0.107421875,
+              "trace_step_fraction_mean_nonempty": 0.107421875,
+              "mean_steps_correct": 0.21484375,
+              "mean_steps_emitted": 2.0,
+              "early_marker_final_accuracy": null,
+              "early_marker_oracle_prefix_equals_final_rate": null,
+              "early_marker_mean_trace_len": null
+            },
+            "4": {
+              "n": 1208,
+              "final_accuracy": 0.10844370860927152,
+              "mean_trace_len": 3.0,
+              "marker_emitted_rate": 1.0,
+              "forced_marker_rate": 0.0,
+              "early_marker_rate": 0.0,
+              "trace_prefix_exact_rate": 0.0,
+              "trace_prefix_exact_nonempty_rate": 0.0,
+              "trace_full_exact_rate": 0.0,
+              "trace_step_accuracy_micro": 0.11975717439293598,
+              "trace_step_fraction_mean_nonempty": 0.11975717439293597,
+              "mean_steps_correct": 0.35927152317880795,
+              "mean_steps_emitted": 3.0,
+              "early_marker_final_accuracy": null,
+              "early_marker_oracle_prefix_equals_final_rate": null,
+              "early_marker_mean_trace_len": null
+            }
+          },
+          "cost": {
+            "no_kv_cache_actual": 5736589.653333333,
+            "kv_cache_optimistic_hypothetical": 1433281.8773333333,
+            "no_kv_cache_total": 8604884480.0,
+            "kv_cache_total": 2149922816.0,
+            "flop_convention": "analytic matmul FLOPs (phase2.core.costs); KV-cache is hypothetical, not implemented"
+          },
+          "marker_emitted_total": 1500,
+          "forced_marker_total": 0
+        },
+        "ood_mid": {
+          "budget": 16,
+          "n": 1500,
+          "overall": {
+            "n": 1500,
+            "final_accuracy": 0.11733333333333333,
+            "mean_trace_len": 16.0,
+            "marker_emitted_rate": 0.0,
+            "forced_marker_rate": 1.0,
+            "early_marker_rate": 0.0,
+            "trace_prefix_exact_rate": 0.0,
+            "trace_prefix_exact_nonempty_rate": 0.0,
+            "trace_full_exact_rate": 0.0,
+            "trace_step_accuracy_micro": 0.035,
+            "trace_step_fraction_mean_nonempty": 0.035,
+            "mean_steps_correct": 0.56,
+            "mean_steps_emitted": 16.0,
+            "early_marker_final_accuracy": null,
+            "early_marker_oracle_prefix_equals_final_rate": null,
+            "early_marker_mean_trace_len": null
+          },
+          "by_L": {
+            "5": {
+              "n": 750,
+              "final_accuracy": 0.108,
+              "mean_trace_len": 16.0,
+              "marker_emitted_rate": 0.0,
+              "forced_marker_rate": 1.0,
+              "early_marker_rate": 0.0,
+              "trace_prefix_exact_rate": 0.0,
+              "trace_prefix_exact_nonempty_rate": 0.0,
+              "trace_full_exact_rate": 0.0,
+              "trace_step_accuracy_micro": 0.030416666666666668,
+              "trace_step_fraction_mean_nonempty": 0.030416666666666668,
+              "mean_steps_correct": 0.4866666666666667,
+              "mean_steps_emitted": 16.0,
+              "early_marker_final_accuracy": null,
+              "early_marker_oracle_prefix_equals_final_rate": null,
+              "early_marker_mean_trace_len": null
+            },
+            "6": {
+              "n": 750,
+              "final_accuracy": 0.12666666666666668,
+              "mean_trace_len": 16.0,
+              "marker_emitted_rate": 0.0,
+              "forced_marker_rate": 1.0,
+              "early_marker_rate": 0.0,
+              "trace_prefix_exact_rate": 0.0,
+              "trace_prefix_exact_nonempty_rate": 0.0,
+              "trace_full_exact_rate": 0.0,
+              "trace_step_accuracy_micro": 0.03958333333333333,
+              "trace_step_fraction_mean_nonempty": 0.03958333333333333,
+              "mean_steps_correct": 0.6333333333333333,
+              "mean_steps_emitted": 16.0,
+              "early_marker_final_accuracy": null,
+              "early_marker_oracle_prefix_equals_final_rate": null,
+              "early_marker_mean_trace_len": null
+            }
+          },
+          "cost": {
+            "no_kv_cache_actual": 39971520.0,
+            "kv_cache_optimistic_hypothetical": 3560064.0,
+            "no_kv_cache_total": 59957280000.0,
+            "kv_cache_total": 5340096000.0,
+            "flop_convention": "analytic matmul FLOPs (phase2.core.costs); KV-cache is hypothetical, not implemented"
+          },
+          "marker_emitted_total": 0,
+          "forced_marker_total": 1500
+        },
+        "ood_long": {
+          "budget": 16,
+          "n": 1500,
+          "overall": {
+            "n": 1500,
+            "final_accuracy": 0.11733333333333333,
+            "mean_trace_len": 11.283333333333333,
+            "marker_emitted_rate": 0.5,
+            "forced_marker_rate": 0.5,
+            "early_marker_rate": 0.44333333333333336,
+            "trace_prefix_exact_rate": 0.0,
+            "trace_prefix_exact_nonempty_rate": 0.0,
+            "trace_full_exact_rate": 0.0,
+            "trace_step_accuracy_micro": 0.06924667651403249,
+            "trace_step_fraction_mean_nonempty": 0.0874002525252525,
+            "mean_steps_correct": 0.7813333333333333,
+            "mean_steps_emitted": 11.283333333333333,
+            "early_marker_final_accuracy": 0.10526315789473684,
+            "early_marker_oracle_prefix_equals_final_rate": 0.12330827067669173,
+            "early_marker_mean_trace_len": 6.0
+          },
+          "by_L": {
+            "7": {
+              "n": 750,
+              "final_accuracy": 0.132,
+              "mean_trace_len": 16.0,
+              "marker_emitted_rate": 0.0,
+              "forced_marker_rate": 1.0,
+              "early_marker_rate": 0.0,
+              "trace_prefix_exact_rate": 0.0,
+              "trace_prefix_exact_nonempty_rate": 0.0,
+              "trace_full_exact_rate": 0.0,
+              "trace_step_accuracy_micro": 0.04708333333333333,
+              "trace_step_fraction_mean_nonempty": 0.04708333333333333,
+              "mean_steps_correct": 0.7533333333333333,
+              "mean_steps_emitted": 16.0,
+              "early_marker_final_accuracy": null,
+              "early_marker_oracle_prefix_equals_final_rate": null,
+              "early_marker_mean_trace_len": null
+            },
+            "8": {
+              "n": 750,
+              "final_accuracy": 0.10266666666666667,
+              "mean_trace_len": 6.566666666666666,
+              "marker_emitted_rate": 1.0,
+              "forced_marker_rate": 0.0,
+              "early_marker_rate": 0.8866666666666667,
+              "trace_prefix_exact_rate": 0.0,
+              "trace_prefix_exact_nonempty_rate": 0.0,
+              "trace_full_exact_rate": 0.0,
+              "trace_step_accuracy_micro": 0.12324873096446701,
+              "trace_step_fraction_mean_nonempty": 0.1277171717171717,
+              "mean_steps_correct": 0.8093333333333333,
+              "mean_steps_emitted": 6.566666666666666,
+              "early_marker_final_accuracy": 0.10526315789473684,
+              "early_marker_oracle_prefix_equals_final_rate": 0.12330827067669173,
+              "early_marker_mean_trace_len": 6.0
+            }
+          },
+          "cost": {
+            "no_kv_cache_actual": 30897115.733333334,
+            "kv_cache_optimistic_hypothetical": 3176718.933333333,
+            "no_kv_cache_total": 46345673600.0,
+            "kv_cache_total": 4765078400.0,
+            "flop_convention": "analytic matmul FLOPs (phase2.core.costs); KV-cache is hypothetical, not implemented"
+          },
+          "marker_emitted_total": 750,
+          "forced_marker_total": 750
+        }
+      }
+    }
+  },
+  "timings": {
+    "train_seconds": 5.353778900000179,
+    "eval_seconds": 2.0557644000000437,
+    "wall_seconds": 7.423525099999097
+  },
+  "eval_batch_size": 256
+}

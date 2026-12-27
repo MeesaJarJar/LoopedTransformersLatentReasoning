@@ -1,0 +1,30 @@
+{
+  "data_seconds": 0.10939060000237077,
+  "looped_adaptive": {
+    "train_seconds": 46.39263889999711,
+    "eval_seconds": 0.41018090000216034,
+    "wall_seconds": 47.836449799997354
+  },
+  "looped_adaptive_aux": {
+    "train_seconds": 58.64179899999726,
+    "eval_seconds": 0.39305400000012014,
+    "wall_seconds": 59.0443821000008
+  },
+  "looped_r8": {
+    "train_seconds": 71.54223949999869,
+    "eval_seconds": 1.2295882000034908,
+    "wall_seconds": 72.78134090000094
+  },
+  "std_c_r8": {
+    "train_seconds": 86.78655770000114,
+    "eval_seconds": 1.2352731999999378,
+    "wall_seconds": 88.03712369999994
+  },
+  "cot_l2": {
+    "train_seconds": 67.54300810000132,
+    "eval_seconds": 0.7319251999979315,
+    "wall_seconds": 68.28950450000048
+  },
+  "total_seconds": 336.2691947000021,
+  "summary_seconds": 0.02738350000072387
+}

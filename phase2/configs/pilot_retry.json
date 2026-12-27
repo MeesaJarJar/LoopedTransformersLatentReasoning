@@ -1,0 +1,87 @@
+{
+  "name": "pilot_retry",
+  "seed": 20261226,
+  "seed_stride": 10007,
+  "seeds": [0],
+  "device": "auto",
+  "cuda_min_free_gb": 8.0,
+  "cuda_max_utilization_pct": 10,
+  "cuda_speed_check": true,
+  "output_dir": "results/phase2/iteration/pilot_retry",
+  "model": {
+    "d_model": 64,
+    "n_heads": 4,
+    "d_ff": 128,
+    "dropout": 0.0,
+    "max_seq_len": 48,
+    "loop_enc_scale": 0.1
+  },
+  "data": {
+    "m": 6,
+    "train_k": [1, 2, 3, 4, 5, 6, 7, 8],
+    "train_size": 6000,
+    "eval_sizes": {"iid": 2000, "ood_mid": 2000, "ood_long": 2000},
+    "eval_k_ranges": {"iid": [1, 8], "ood_mid": [9, 12], "ood_long": [13, 16]},
+    "data_seed_offset": 0
+  },
+  "training": {
+    "epochs": 40,
+    "batch_size": 128,
+    "lr": 0.002,
+    "weight_decay": 0.01,
+    "warmup_frac": 0.05,
+    "min_lr_frac": 0.05,
+    "grad_clip": 1.0,
+    "eval_batch_size": 512,
+    "cot_eval_batch_size": 256,
+    "log_every": 5
+  },
+  "cot": {
+    "truncation_fraction": 0.5,
+    "cutoff_budgets": [0, 1, 2, 4, 8, 12, 16]
+  },
+  "evaluation": {
+    "direct_loop_sweep": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+    "hrt_loop_sweep": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+    "cot_budgets": [0, 1, 2, 4, 8, 12, 16]
+  },
+  "conditions": [
+    {
+      "id": "looped_adaptive",
+      "arch": "looped_adaptive",
+      "n_layers": 8,
+      "target": "direct",
+      "seed_offset": 8,
+      "loop_sweep": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    },
+    {
+      "id": "looped_r8_aux",
+      "arch": "looped_aux",
+      "n_layers": 8,
+      "aux_lambda": 1.0,
+      "target": "direct",
+      "seed_offset": 8,
+      "loop_sweep": [1, 2, 3, 4, 5, 6, 7, 8]
+    },
+    {
+      "id": "looped_adaptive_aux",
+      "arch": "looped_adaptive_aux",
+      "n_layers": 8,
+      "aux_lambda": 1.0,
+      "target": "direct",
+      "seed_offset": 8,
+      "loop_sweep": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    }
+  ],
+  "diagnostics": {
+    "enabled": true,
+    "targets": [
+      {"condition": "looped_adaptive", "seed_index": 0},
+      {"condition": "looped_r8_aux", "seed_index": 0},
+      {"condition": "looped_adaptive_aux", "seed_index": 0}
+    ],
+    "n_examples": 16,
+    "include_ood_examples": true,
+    "probe_train_fraction": 0.7
+  }
+}
